@@ -5,6 +5,7 @@ import rocketIllustration from "@/assets/startup-rocket-illustration.png";
 import faqCommentsIllustration from "@/assets/startup-faq-comments.png";
 import erthalokaImage from "../assets/logos/erthaloka2.png";
 import craventImage from "../assets/logos/cravent.png";
+import challengeBg from "../assets/bg/branding_startup_challenge_bg.png";
 import "@/styles/startup-branding.css";
 
 const services = [
@@ -181,40 +182,13 @@ function StartupBrandingPage() {
         </section>
 
         <section className="challenge-section section-pad" id="challenge">
-          <div className="content-wrap">
+          <div className="content-wrap bg-center bg-cover bg-no-repeat" style={{ backgroundImage: `url(${challengeBg})` }}>
             <p className="eyebrow section-eyebrow challenge-eyebrow">The challenge</p>
             <h2>
               Your product runs ahead <span className="challenge-accent">of your brand</span>
             </h2>
 
             <div className="challenge-cards-stage">
-              <svg
-                className="challenge-squiggle challenge-squiggle-left"
-                viewBox="0 0 120 56"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 38C18 14 34 14 32 34C30 48 16 42 26 24C36 8 56 10 54 30C52 46 38 40 48 22C58 6 78 8 76 28C74 44 62 38 72 20C82 6 102 10 114 26"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <svg
-                className="challenge-squiggle challenge-squiggle-right"
-                viewBox="0 0 120 56"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 38C18 14 34 14 32 34C30 48 16 42 26 24C36 8 56 10 54 30C52 46 38 40 48 22C58 6 78 8 76 28C74 44 62 38 72 20C82 6 102 10 114 26"
-                  stroke="currentColor"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
-
               <div className="challenge-cards-grid">
                 <article className="challenge-card">
                   <span className="challenge-card-num">1.</span>
