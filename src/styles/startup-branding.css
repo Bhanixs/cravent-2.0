@@ -418,6 +418,10 @@
   gap: 14px;
   align-items: stretch;
 }
+.service-grid-7 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 14px;
+}
 .service-tile {
   position: relative;
   display: flex;
