@@ -1,614 +1,444 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonicalLink } from "@/lib/seo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Btn, Reveal, Section, SectionHeading } from "@/components/site/kit";
-import {
-  ArrowRight,
-  Compass,
-  FileText,
-  Laptop,
-  Rocket,
-  Cpu,
-  Layers,
-  ShieldCheck,
-} from "lucide-react";
-import imgStrategy from "@/assets/showcase/service-strategy.jpg";
-import logoErthaloka from "@/assets/logos/erthaloka.png";
+﻿import { createFileRoute } from "@tanstack/react-router";
+import brandSystemImage from "@/assets/startup-brand-system.jpg";
+import servicesIllustration from "@/assets/startup-services-illustration.png";
+import rocketIllustration from "@/assets/startup-rocket-illustration.png";
+import faqCommentsIllustration from "@/assets/startup-faq-comments.png";
+import erthalokaImage from "../assets/logos/erthaloka2.png";
+import craventImage from "../assets/logos/cravent.png";
+import "@/styles/startup-branding.css";
 
-const title = "Branding Agency for Startups: Identity to Launch | Cravent";
-const description =
-  "A branding agency for startups: positioning, identity, pitch material, website and launch marketing, built to your stage by senior people.";
-
-const faqs = [
+const services = [
+  { title: "Foundation.", copy: "Positioning, messaging and brand strategy." },
   {
-    q: "What does a branding agency for startups do?",
-    a: "It defines how a new company positions itself and builds the identity, website and launch material that make it credible. The better agencies also connect that work to marketing and sales.",
+    title: "Identity.",
+    copy: "A logo system, colour, typography and guidelines your team can use without us.",
   },
   {
-    q: "When should a startup invest in branding?",
-    a: "Before the first investor meeting or public launch, because people form their first impression then. Start with the foundation and add the rest as you grow.",
+    title: "Pitch and investor material.",
+    copy: "A deck that explains the business and carries the brand.",
   },
   {
-    q: "Can we start with the identity alone?",
-    a: "Yes. Many startups begin with positioning, identity and a website, then add marketing and systems later. A Growth Audit shows the right order.",
+    title: "Website and product UI/UX.",
+    copy: "The first place customers meet you, designed to convert.",
   },
-  {
-    q: "How does a connected practice differ from a freelancer or a design studio?",
-    a: "One team covers brand, marketing, strategy and technology, so you brief once and tell your story once.",
-  },
-];
-
-const deliverables = [
-  {
-    num: "01",
-    title: "Foundation",
-    desc: "Positioning, messaging and brand strategy.",
-    icon: Compass,
-  },
-  {
-    num: "02",
-    title: "Identity",
-    desc: "A logo system, colour, typography and guidelines your team can use without us.",
-    icon: Layers,
-  },
-  {
-    num: "03",
-    title: "Pitch and investor material",
-    desc: "A deck that explains the business and carries the brand.",
-    icon: FileText,
-  },
-  {
-    num: "04",
-    title: "Website and product UI/UX",
-    desc: "The first place customers meet you, designed to convert.",
-    icon: Laptop,
-  },
-  {
-    num: "05",
-    title: "Launch marketing",
-    desc: "Meta, Google and content that win your first customers.",
-    icon: Rocket,
-  },
-  {
-    num: "06",
-    title: "Growth systems",
-    desc: "CRM, sales process and technology that scale with you.",
-    icon: Cpu,
-  },
+  { title: "Launch marketing.", copy: "Meta, Google and content that win your first customers." },
+  { title: "Growth systems.", copy: "CRM, sales process and technology that scale with you." },
 ];
 
 const stages = [
   {
-    stage: "Stage 01",
-    name: "Pre-launch",
-    desc: "Positioning, identity and a website that make the idea credible.",
-    highlight: "Seed & Angel Stage",
+    title: "Pre-launch.",
+    copy: "Positioning, identity and a website that make the idea credible.",
   },
   {
-    stage: "Stage 02",
-    name: "Launch",
-    desc: "Campaigns, content and pitch material that bring in your first customers and conversations.",
-    highlight: "Go-to-Market Traction",
+    title: "Launch.",
+    copy: "Campaigns, content and pitch material that bring in your first customers and conversations.",
   },
   {
-    stage: "Stage 03",
-    name: "Growth",
-    desc: "Sales systems, CRM and technology that let you scale without a rebuild.",
-    highlight: "Series A & Expansion",
+    title: "Growth.",
+    copy: "Sales systems, CRM and technology that let you scale without a rebuild.",
   },
 ];
 
-const checklist = [
-  {
-    title: "They ask about your customers and your constraint before they show logos.",
-    note: "If logos come first, keep looking.",
-  },
-  {
-    title: "Senior people do the work.",
-    note: "Ask who will design and write.",
-  },
-  {
-    title: "The scope fits your stage.",
-    note: "A seed-stage startup has no use for an enterprise brand.",
-  },
-  {
-    title: "Brand, marketing and technology connect.",
-    note: "Four vendors mean four briefs and four versions of your story.",
-  },
-  {
-    title: "They show finished systems.",
-    note: "Ask for guidelines, collateral and live work.",
-  },
+const evaluationPoints = [
+  "They ask about your customers and your constraint before they show logos. If logos come first, keep looking.",
+  "Senior people do the work. Ask who will design and write.",
+  "The scope fits your stage. A seed-stage startup has no use for an enterprise brand.",
+  "Brand, marketing and technology connect. Four vendors mean four briefs and four versions of your story.",
+  "They show finished systems. Ask for guidelines, collateral and live work.",
 ];
 
 const processSteps = [
   {
-    step: "01",
-    title: "Understand",
-    body: "We study your product, customers, market and competitors, and find what holds growth back.",
+    title: "Understand.",
+    copy: "We study your product, customers, market and competitors, and find what holds growth back.",
   },
   {
-    step: "02",
-    title: "Define",
-    body: "We choose the position and the smallest brand that makes it believable.",
+    title: "Define.",
+    copy: "We choose the position and the smallest brand that makes it believable.",
+  },
+  { title: "Build.", copy: "We produce the identity, website, pitch material and launch assets." },
+  { title: "Launch.", copy: "We take the brand to customers, investors and partners." },
+  { title: "Improve.", copy: "We read the results and add what the next stage needs." },
+];
+
+const pageFaqs = [
+  {
+    question: "What does a branding agency for startups do?",
+    answer:
+      "It defines how a new company positions itself and builds the identity, website and launch material that make it credible. The better agencies also connect that work to marketing and sales.",
   },
   {
-    step: "03",
-    title: "Build",
-    body: "We produce the identity, website, pitch material and launch assets.",
+    question: "When should a startup invest in branding?",
+    answer:
+      "Before the first investor meeting or public launch, because people form their first impression then. Start with the foundation and add the rest as you grow.",
   },
   {
-    step: "04",
-    title: "Launch",
-    body: "We take the brand to customers, investors and partners.",
+    question: "Can we start with the identity alone?",
+    answer:
+      "Yes. Many startups begin with positioning, identity and a website, then add marketing and systems later. A Growth Audit shows the right order.",
   },
   {
-    step: "05",
-    title: "Improve",
-    body: "We read the results and add what the next stage needs.",
+    question: "How does a connected practice differ from a freelancer or a design studio?",
+    answer:
+      "One team covers brand, marketing, strategy and technology, so you brief once and tell your story once.",
   },
 ];
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Cravent",
-    url: "https://cravent.in/branding-agency-for-startups",
-    description,
-    telephone: "+91 87783 45901",
-    email: "info@cravent.in",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Puducherry",
-      addressCountry: "IN",
-    },
-    serviceType: "Branding Agency for Startups",
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
-  },
-];
+const pageTitle = "Branding Agency for Startups: Identity to Launch | Cravent";
+const pageDescription =
+  "A branding agency for startups: positioning, identity, pitch material, website and launch marketing, built to your stage by senior people.";
 
 export const Route = createFileRoute("/branding-agency-for-startups")({
+  component: StartupBrandingPage,
   head: () => ({
-    links: [canonicalLink("/branding-agency-for-startups")],
     meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { title: pageTitle },
+      { name: "description", content: pageDescription },
+      { property: "og:title", content: pageTitle },
+      { property: "og:description", content: pageDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/branding-agency-for-startups" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "/branding-agency-for-startups" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Cravent",
+          description: pageDescription,
+          serviceType: "Startup branding, identity and launch marketing",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: pageFaqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }),
+      },
+    ],
   }),
-  component: StartupsBrandingPage,
 });
 
-function StartupsBrandingPage() {
-  const scrollToProof = () => {
-    const el = document.getElementById("proof");
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
-
+function StartupBrandingPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <div className="startup-page" id="top">
+      <main>
+        <section className="startup-hero" aria-labelledby="page-title">
+          <div className="hero-inner">
+            <nav className="section-jumps" aria-label="On this page">
+              <a href="#challenge">The challenge</a>
+              <a href="#services">Our services</a>
+              <a href="#stages">Who we work with</a>
+              <a href="#work">Our work</a>
+              <a href="#process">Our process</a>
+            </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-background pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <Reveal>
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-primary" />
-                  <span className="eyebrow">Startup Growth Practice</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    [ Identity to Launch ]
-                  </span>
-                </div>
-              </Reveal>
-
-              <Reveal delay={0.06}>
-                <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.75rem)] font-bold uppercase leading-[1.08] tracking-tight">
+            <div className="hero-grid">
+              <div className="hero-copy">
+                <p className="eyebrow hero-eyebrow">BRANDING AGENCY FOR STARTUPS</p>
+                <h1 id="page-title">
                   A branding agency for startups that need credibility from day one.
                 </h1>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
+                <p className="hero-subhead">
                   Cravent builds the brand, pitch material, website and launch plan for startups.
                   Senior people do the work, and we build what your stage requires.
                 </p>
-              </Reveal>
-
-              <Reveal delay={0.14}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Btn to="/contact" size="md">
-                    Book a Growth Audit
-                  </Btn>
-                  <Btn onClick={scrollToProof} variant="outline" size="md">
+                <div className="hero-actions">
+                  <a className="button button-light" href="#contact">
+                    Book a Growth Audit <span aria-hidden="true">↗</span>
+                  </a>
+                  <a className="button button-outline" href="#work">
                     See our work
-                  </Btn>
+                  </a>
                 </div>
-              </Reveal>
+              </div>
+
+              <div className="hero-image-card">
+                <img
+                  src={brandSystemImage}
+                  alt="A startup brand identity system with blue and navy printed materials and a mobile product interface"
+                  width={1504}
+                  height={1104}
+                  fetchPriority="high"
+                />
+              </div>
             </div>
 
-            <div className="relative">
-              <Reveal delay={0.16}>
-                <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-2 shadow-2xl">
-                  <img
-                    src={imgStrategy}
-                    alt="Startups Brand & Strategy Showcase"
-                    className="h-[340px] w-full rounded-xl object-cover sm:h-[420px]"
-                  />
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl border border-border/80 bg-background/90 p-4 backdrop-blur-md">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-primary-bright">
-                        Venture Architecture
-                      </p>
-                      <p className="mt-0.5 font-display text-sm font-bold uppercase tracking-tight text-foreground">
-                        Credibility For Capital & Customers
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Stage Aligned
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
+            <a className="scroll-hint" href="#challenge">
+              Scroll for more <span aria-hidden="true">↓</span>
+            </a>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Problem / Insight Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Market Reality"
-            title={<>Your product runs ahead of your brand.</>}
-            className="mb-8"
-          />
-          <div className="grid gap-6 text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            <Reveal delay={0.08}>
-              <p>
-                Early customers, investors, partners and first hires judge a startup in seconds, from
-                its name, logo and website. A template logo and a half-built site make a good idea
-                look unfinished.
-              </p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <p>
-                Too much brand costs you as well: you spend budget before the market has shown you
-                what works. A startup needs the amount of brand that fits its stage.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </Section>
+        <section className="challenge-section section-pad" id="challenge">
+          <div className="content-wrap">
+            <p className="eyebrow section-eyebrow challenge-eyebrow">The challenge</p>
+            <h2>
+              Your product runs ahead <span className="challenge-accent">of your brand</span>
+            </h2>
 
-      {/* Deliverables Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Deliverables & Systems"
-            index="[ 06 disciplines ]"
-            title={<>What we build.</>}
-            lead="The complete growth and brand stack designed to move you from initial pitch to market dominance."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Systematic Scope
-          </span>
-        </div>
+            <div className="challenge-cards-stage">
+              <svg
+                className="challenge-squiggle challenge-squiggle-left"
+                viewBox="0 0 120 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 38C18 14 34 14 32 34C30 48 16 42 26 24C36 8 56 10 54 30C52 46 38 40 48 22C58 6 78 8 76 28C74 44 62 38 72 20C82 6 102 10 114 26"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <svg
+                className="challenge-squiggle challenge-squiggle-right"
+                viewBox="0 0 120 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 38C18 14 34 14 32 34C30 48 16 42 26 24C36 8 56 10 54 30C52 46 38 40 48 22C58 6 78 8 76 28C74 44 62 38 72 20C82 6 102 10 114 26"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {deliverables.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.num} delay={i * 0.05} className="h-full">
-                <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-surface/30 p-6 transition-all duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-primary-bright">
-                        {item.num}
-                      </span>
-                      <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary-bright" />
-                    </div>
-                    <div className="mt-4 h-px w-full bg-border">
-                      <div className="h-px w-1/4 bg-primary transition-all duration-300 group-hover:w-full" />
-                    </div>
-                    <h3 className="mt-4 font-display text-base font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-lg">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* Built to your stage Section */}
-      <Section className="border-b border-border bg-surface/10" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Lifecycle Alignment"
-            index="[ 03 stages ]"
-            title={<>Built to your stage.</>}
-            lead="We do not sell enterprise retainers to pre-revenue founders. We engineer the exact asset stack your milestone demands."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Agile Scope
-          </span>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {stages.map((st, i) => (
-            <Reveal key={st.stage} delay={i * 0.06} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-border bg-surface/30 p-6 sm:p-7 transition-all duration-300 hover:border-primary hover:bg-surface/60">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-bright">
-                      {st.stage}
-                    </span>
-                    <span className="rounded-full border border-border bg-background px-2.5 py-1 font-mono text-[9px] uppercase text-muted-foreground">
-                      {st.highlight}
-                    </span>
-                  </div>
-                  <h3 className="mt-4 font-display text-xl font-bold uppercase tracking-tight text-foreground group-hover:text-primary-bright transition-colors">
-                    {st.name}
-                  </h3>
-                  <div className="my-4 h-px w-full bg-border" />
-                  <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                    {st.desc}
+              <div className="challenge-cards-grid">
+                <article className="challenge-card">
+                  <span className="challenge-card-num">1.</span>
+                  <p>
+                    Early customers, investors, partners and first hires judge a startup in seconds,
+                    from its name, logo and website. A template logo and a half-built site make a
+                    good idea look unfinished.
                   </p>
-                </div>
+                </article>
+                <article className="challenge-card">
+                  <span className="challenge-card-num">2.</span>
+                  <p>
+                    Too much brand costs you as well: you spend budget before the market has shown
+                    you what works. A startup needs the amount of brand that fits its stage.
+                  </p>
+                </article>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* Choosing a branding agency for your startup (Checklist) */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Agency Evaluation"
-            title={<>Choosing a branding agency for your startup.</>}
-            lead="Check five things before you hire."
-            className="mb-8"
-          />
-
-          <div className="grid gap-3">
-            {checklist.map((item, i) => (
-              <Reveal key={i} delay={i * 0.05}>
-                <div className="flex items-start gap-4 rounded-xl border border-border/80 bg-surface/30 p-4 sm:p-5 transition-all duration-300 hover:border-primary">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs font-bold text-primary-bright">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-sans text-sm font-semibold text-foreground sm:text-base">
-                      {item.title}
-                    </h3>
-                    <p className="mt-1 font-mono text-xs text-muted-foreground">{item.note}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={0.25}>
-            <div className="mt-8 rounded-2xl border border-primary/30 bg-primary/5 p-6 backdrop-blur-sm sm:p-8">
-              <div className="flex items-center gap-3">
-                <ShieldCheck className="h-5 w-5 text-primary-bright" />
-                <span className="font-mono text-xs uppercase tracking-wider text-primary-bright font-bold">
-                  The Cravent Standard
-                </span>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-base">
-                We work this way: <strong>diagnosis first</strong>,{" "}
-                <strong>senior execution</strong>, and{" "}
-                <strong>one connected practice</strong> across branding, marketing, strategy and
-                technology.
-              </p>
             </div>
-          </Reveal>
-        </div>
-      </Section>
 
-      {/* Proof From Our Work (Erthaloka) */}
-      <Section id="proof" className="border-b border-border bg-surface/10" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Verified Evidence"
-            title={<>Proof from our work.</>}
-            lead="Deep-tech, planetary platforms, and venture systems launched to global stakeholders."
-          />
-          <Btn to="/work" variant="outline" size="md">
-            All Case Studies
-          </Btn>
-        </div>
+            <div className="challenge-banner">
+              A startup needs the amount of brand that fits its stage.
+            </div>
+          </div>
+        </section>
 
-        <div className="mt-8 flex items-center mx-auto w-[90%] max-w-xl">
-          <Reveal delay={0.05}>
-            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
+        <section className="services-section section-pad" id="services">
+          <div className="content-wrap">
+            <div className="section-heading-row services-heading-row">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={logoErthaloka}
-                      alt="Erthaloka Logo"
-                      className="h-10 w-auto object-contain brightness-95"
-                    />
-                    <div>
-                      <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-foreground">
-                        Erthaloka
-                      </h3>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Sustainability & Planetary Deep-Tech
-                      </p>
-                    </div>
+                <p className="eyebrow section-eyebrow section-eyebrow-light">Our services</p>
+                <h2>What we build</h2>
+              </div>
+              <img
+                className="services-illustration"
+                src={servicesIllustration}
+                alt=""
+                aria-hidden="true"
+                width={382}
+                height={382}
+              />
+            </div>
+            <div className="service-grid">
+              {services.map((service) => (
+                <article className="service-tile" key={service.title}>
+                  <div className="service-tile-body">
+                    <h3>{service.title}</h3>
+                    <p>{service.copy}</p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Strategy
-                    </span>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Identity
-                    </span>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      UI/UX
-                    </span>
+                  <div className="service-tile-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                      <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5a2.5 2.5 0 0 1 0 5H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.5 2.5 0 0 1 5 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z" />
+                    </svg>
                   </div>
-                </div>
+                </article>
+              ))}
+            </div>
+            <p className="services-bottom-note">Built to your stage.</p>
+          </div>
+        </section>
 
-                <div className="mt-6 h-px w-full bg-border" />
+        <section className="stages-section section-pad" id="stages">
+          <div className="content-wrap">
+            <p className="eyebrow section-eyebrow">Who we work with</p>
+            <h2>Built to your stage</h2>
+            <div className="stage-pills-stage">
+              {stages.map((stage, index) => (
+                <article className={`stage-pill stage-pill-${index + 1}`} key={stage.title}>
+                  <span className="stage-pill-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                      <path d="M12 22v-8m0 0c0-4 3-7 7-7-1 4-3 7-7 7zm0 0c0-4-3-7-7-7 1 4 3 7 7 7z" />
+                    </svg>
+                  </span>
+                  <div className="stage-pill-text">
+                    <h3>{stage.title}</h3>
+                    <p>{stage.copy}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Erthaloka is a planetary performance platform that makes nature’s economic value
-                  measurable and actionable. The branding blends nature, technology, and finance
-                  through a modern, credible visual system—covering strategy, logo, identity,
-                  digital assets, and motion storytelling. The result positions Erthaloka as a
-                  forward-looking deep-tech platform for natural-capital intelligence and sustainable
-                  decision-making.
+        <section className="choosing-section section-pad" id="choosing">
+          <div className="content-wrap choosing-layout">
+            <div className="choosing-intro">
+              <p className="eyebrow section-eyebrow">Before you hire</p>
+              <h2>Choosing a branding agency for your startup</h2>
+              <p className="choosing-lead">Check five things before you hire.</p>
+            </div>
+            <ol className="check-list">
+              {evaluationPoints.map((point, index) => (
+                <li key={point}>
+                  <span className="check-number">0{index + 1}</span>
+                  <p>{point}</p>
+                </li>
+              ))}
+              <li className="working-note">
+                <span className="check-number" aria-hidden="true">
+                  06.
+                </span>
+                <p>
+                  We work this way: diagnosis first, senior execution and one connected practice
+                  across branding, marketing, strategy and technology.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section className="work-section section-pad" id="work">
+          <div className="content-wrap">
+            <p className="eyebrow section-eyebrow section-eyebrow-light">Proof from our work</p>
+            <h2>Erthaloka</h2>
+            <div className="work-card">
+              <div className="work-card-mark" aria-hidden="true">
+                <img
+                  src={erthalokaImage}
+                  alt="Erthaloka Image"
+                  className="w-full h-full object-contain p-8"
+                />
+              </div>
+              <div className="work-card-copy">
+                <p className="work-lead">
+                  Erthaloka, a planetary performance platform that makes nature's economic value
+                  measurable and actionable.
+                </p>
+                <p>
+                  The branding blends nature, technology, and finance through a modern, credible
+                  visual system—covering strategy, logo, identity, digital assets, and motion
+                  storytelling. The result positions Erthaloka as a forward-looking deep-tech
+                  platform for natural-capital intelligence and sustainable decision-making.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="mt-8 pt-4 border-t border-border/60">
-                <Link
-                  to="/work/$slug"
-                  params={{ slug: "erthaloka-branding" }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary-bright transition-colors hover:text-foreground"
-                >
-                  Open the Erthaloka case study <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+        <section className="process-section section-pad" id="process">
+          <div className="content-wrap">
+            <div className="process-header">
+              <div>
+                <p className="eyebrow section-eyebrow">Our process</p>
+                <h2>
+                  How <span className="process-accent">we do it</span>
+                </h2>
+              </div>
+              <div className="rocket-stage" aria-hidden="true">
+                <img
+                  className="rocket-img"
+                  src={rocketIllustration}
+                  alt=""
+                  width={152}
+                  height={415}
+                />
               </div>
             </div>
-          </Reveal>
-        </div>
-      </Section>
 
-      {/* Process Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Delivery Pipeline"
-            index="[ 05 steps ]"
-            title={<>Our process.</>}
-            lead="A disciplined, five-step delivery pipeline engineered to turn commercial opportunities into compounding assets."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Methodology
-          </span>
-        </div>
+            <div className="process-split">
+              <ol className="process-list">
+                {processSteps.map((step, index) => (
+                  <li key={step.title}>
+                    <span className="process-number">{index + 1}.</span>
+                    <div>
+                      <h3>{step.title}</h3>
+                      <p>{step.copy}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
 
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {processSteps.map((step, i) => (
-            <Reveal key={step.step} delay={i * 0.05} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-5 transition-all duration-300 hover:border-primary hover:bg-background hover:shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-primary-bright">
-                      {step.step}
+              <div className="process-brand-panel" aria-hidden="true">
+                <img src={craventImage} className="process-brand-wordmark" alt="Cravent Image" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="faq-section section-pad" id="faq">
+          <div className="content-wrap">
+            <div className="faq-heading">
+              <div>
+                <p className="eyebrow section-eyebrow section-eyebrow-light">Questions</p>
+                <h2>FAQs</h2>
+              </div>
+              <img
+                className="faq-comments-img"
+                src={faqCommentsIllustration}
+                alt=""
+                aria-hidden="true"
+                width={402}
+                height={245}
+              />
+            </div>
+            <div className="faq-list">
+              {pageFaqs.map(({ question, answer }) => (
+                <details className="faq-item" key={question}>
+                  <summary>
+                    <span>{question}</span>
+                    <span className="faq-toggle" aria-hidden="true">
+                      +
                     </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary transition-transform duration-300 group-hover:scale-150" />
-                  </div>
-                  <div className="mt-3 h-px w-full bg-border">
-                    <div className="h-px w-1/3 bg-primary" />
-                  </div>
-                  <h3 className="mt-3 font-display text-sm font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-base">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* FAQ Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="mx-auto max-w-3xl py-6">
-          <SectionHeading
-            eyebrow="Clarity & Answers"
-            title={<>Frequently Asked Questions.</>}
-            lead="Straightforward answers about startup branding, stage alignment, and investor readiness."
-            className="mb-8"
-          />
-
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={i} value={`item-${i}`} className="border-border">
-                <AccordionTrigger className="py-5 font-display text-base font-bold uppercase text-foreground hover:no-underline hover:text-primary-bright sm:text-lg">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </Section>
-
-      {/* Final CTA Section */}
-      <Section className="relative overflow-hidden" fullScreen={false}>
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-4xl py-12 text-center sm:py-20">
-          <Reveal>
-            <div className="inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-primary" />
-              <span className="eyebrow">Scale From Day One</span>
-              <span className="h-px w-8 bg-primary" />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
             </div>
-          </Reveal>
+          </div>
+        </section>
 
-          <Reveal delay={0.06}>
-            <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-              Build a brand your startup can grow into.
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-              Tell us what you are building and where you are stuck. We start with a Growth Audit.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.14}>
-            <div className="mt-8 flex justify-center">
-              <Btn to="/contact" size="lg" className="shadow-[0_0_30px_rgba(37,99,235,0.4)]">
-                Book a Growth Audit
-              </Btn>
+        <section className="contact-section" id="contact">
+          <div className="contact-inner">
+            <div>
+              <p className="eyebrow hero-eyebrow">Let's make it happen</p>
+              <h2>Build a brand your startup can grow into.</h2>
+              <p>
+                Tell us what you are building and where you are stuck. We start with a Growth Audit.
+              </p>
             </div>
-          </Reveal>
-        </div>
-      </Section>
-    </>
+            <a className="button button-light" href="#contact">
+              Book a Growth Audit <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
