@@ -12,12 +12,18 @@ import processStep2 from "@/assets/process/step-2.jpg";
 import processStep3 from "@/assets/process/step-3.jpg";
 import processStep4 from "@/assets/process/step-4.jpg";
 import processStep5 from "@/assets/process/step-5.jpg";
+import iconStartup1 from "@/assets/icons/startup-1.png";
+import iconStartup2 from "@/assets/icons/startup-2.png";
+import iconStartup3 from "@/assets/icons/startup-3.png";
+import iconStartup4 from "@/assets/icons/startup-4.png";
+import iconStartup5 from "@/assets/icons/startup-5.png";
+import iconStartup6 from "@/assets/icons/startup-6.png";
 import "@/styles/startup-branding.css";
 
 interface ServiceItem {
   title: string;
   description: ReactNode;
-  icon: ReactNode;
+  iconSrc: string;
 }
 
 const services: ServiceItem[] = [
@@ -25,50 +31,25 @@ const services: ServiceItem[] = [
     title: "Brand strategy and positioning",
     description:
       "The one clear idea, audience and message that make your startup easy to remember and easy to explain.",
-    icon: (
-      <svg viewBox="0 0 64 64" fill="currentColor" width="52" height="52" aria-hidden="true">
-        <path d="M27 12a5 5 0 0 1 5 5v3h6a3 3 0 0 1 3 3v8h-4.5a4.5 4.5 0 1 0 0 9H41v8a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V23a3 3 0 0 1 3-3h7v-3a5 5 0 0 1 5-5zm16 14h5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H39v-5a4.5 4.5 0 1 1 0-9v-10h4z" />
-      </svg>
-    ),
+    iconSrc: iconStartup1,
   },
   {
     title: "Logo and brand identity",
     description:
       "A logo system with colour, typography and guidelines your team can use without calling us.",
-    icon: (
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" width="52" height="52" aria-hidden="true">
-        <path d="M12 18h40M12 46h40M18 12v40M46 12v40" />
-        <path d="M25 26h10M30 26v12" />
-        <path d="M35 42l14-14 3 3-14 14-5 2 2-5z" fill="currentColor" stroke="none" />
-      </svg>
-    ),
+    iconSrc: iconStartup2,
   },
   {
     title: "Pitch deck and investor material",
     description:
       "A deck that explains the business, the market and the ask the way investors read them.",
-    icon: (
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" width="52" height="52" aria-hidden="true">
-        <rect x="12" y="16" width="40" height="28" rx="3" />
-        <path d="M24 52l8-8 8 8M32 44v8M20 35l7-7 6 5 11-11" />
-        <path d="M38 22h6v6" />
-      </svg>
-    ),
+    iconSrc: iconStartup3,
   },
   {
     title: "Website and product UI/UX design",
     description:
       "Sites and product screens designed to turn visitors into sign-ups, demos and enquiries.",
-    icon: (
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" width="52" height="52" aria-hidden="true">
-        <rect x="12" y="16" width="38" height="30" rx="4" />
-        <path d="M12 24h38" />
-        <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <circle cx="24" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <circle cx="30" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <path d="M32 34l14 14 4-4-14-14-6-2 2 6z" fill="currentColor" stroke="none" />
-      </svg>
-    ),
+    iconSrc: iconStartup4,
   },
   {
     title: "Launch marketing",
@@ -81,15 +62,7 @@ const services: ServiceItem[] = [
         .
       </>
     ),
-    icon: (
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" width="52" height="52" aria-hidden="true">
-        <path d="M14 36l18-10v18L14 36z" />
-        <path d="M14 36h-4v6h4M20 39l3 9h4l-2-8" />
-        <circle cx="42" cy="22" r="5" fill="currentColor" stroke="none" />
-        <circle cx="46" cy="38" r="5" fill="currentColor" stroke="none" />
-        <path d="M34 29l4-4M34 36l7 2" />
-      </svg>
-    ),
+    iconSrc: iconStartup5,
   },
   {
     title: "Product and systems build",
@@ -102,17 +75,7 @@ const services: ServiceItem[] = [
         .
       </>
     ),
-    icon: (
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" width="52" height="52" aria-hidden="true">
-        <rect x="12" y="16" width="40" height="32" rx="4" />
-        <path d="M12 24h40" />
-        <circle cx="18" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <circle cx="24" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <circle cx="30" cy="20" r="1.5" fill="currentColor" stroke="none" />
-        <circle cx="27" cy="37" r="4" />
-        <circle cx="38" cy="34" r="5" />
-      </svg>
-    ),
+    iconSrc: iconStartup6,
   },
 ];
 
@@ -519,7 +482,7 @@ function StartupBrandingPage() {
                     <p>{service.description}</p>
                   </div>
                   <div className="sb-service-icon-box" aria-hidden="true">
-                    {service.icon}
+                    <img src={service.iconSrc} alt="" />
                   </div>
                 </article>
               ))}
