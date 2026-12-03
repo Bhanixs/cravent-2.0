@@ -18,6 +18,11 @@ import iconHosp3 from "@/assets/icons/hospitality-3.png";
 import iconHosp4 from "@/assets/icons/hospitality-4.png";
 import iconHosp5 from "@/assets/icons/hospitality-5.png";
 import iconHosp6 from "@/assets/icons/hospitality-6.png";
+import whowe_restaurant from "@/assets/icons/whowe/restaurant.svg";
+import whowe_resort from "@/assets/icons/whowe/resort.svg";
+import whowe_hotel from "@/assets/icons/whowe/hotel.svg";
+import whowe_travel from "@/assets/icons/whowe/travel.svg";
+import whowe_beverage from "@/assets/icons/whowe/beverage.svg";
 import "@/styles/startup-branding.css";
 
 interface ServiceItem {
@@ -337,6 +342,7 @@ function HospitalityBrandingPage() {
 
               <div className="sb-hero-illustration sb-hero-illustration--hospitality">
                 <img
+                  className="sb-motion"
                   src={heroIllustration}
                   alt="Guests and hospitality founders connecting through brand touchpoints"
                   width={1024}
@@ -453,7 +459,7 @@ function HospitalityBrandingPage() {
                 <h2 className="sb-services-title">WHAT WE DO</h2>
               </div>
               <img
-                className="sb-services-illustration"
+                className="sb-services-illustration sb-motion"
                 src={servicesIllustration}
                 alt=""
                 aria-hidden="true"
@@ -488,18 +494,14 @@ function HospitalityBrandingPage() {
               <div className="sb-whowe-row">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M4 19h16v2H4v-2zm1-11h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8zm11 2h2a2 2 0 0 1 0 4h-2v-4zM8 3h2v3H8V3zm4 0h2v3h-2V3z" />
-                    </svg>
+                    <img src={whowe_restaurant} alt="" width={48} height={48} />
                   </span>
                   <span>Restaurants and cafes</span>
                 </div>
 
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M12 3a8 8 0 0 1 8 7H4a8 8 0 0 1 8-7zm-1 7h2v10h-2V10zm-6 8h14v2H5v-2z" />
-                    </svg>
+                    <img src={whowe_resort} alt="" width={48} height={48} />
                   </span>
                   <span>Resorts and homestays</span>
                 </div>
@@ -508,9 +510,7 @@ function HospitalityBrandingPage() {
               <div className="sb-whowe-row sb-whowe-row--center">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M3 6h2v8h14v-4a3 3 0 0 1 3 3v7h-2v-2H5v2H3V6zm5 4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zm4-1h7a2 2 0 0 1 2 2v2h-9V9z" />
-                    </svg>
+                    <img src={whowe_hotel} alt="" width={48} height={48} />
                   </span>
                   <span>Hotels</span>
                 </div>
@@ -519,18 +519,14 @@ function HospitalityBrandingPage() {
               <div className="sb-whowe-row">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
-                    </svg>
+                    <img src={whowe_travel} alt="" width={48} height={48} />
                   </span>
                   <span>Travel and experience brands</span>
                 </div>
 
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M5 4h14l-6 7v7h4v2H7v-2h4v-7L5 4z" />
-                    </svg>
+                    <img src={whowe_beverage} alt="" width={48} height={48} />
                   </span>
                   <span>Food and beverage brands</span>
                 </div>
@@ -666,7 +662,7 @@ function HospitalityBrandingPage() {
                 <h2 className="sb-faqs-title">FAQS</h2>
               </div>
               <img
-                className="sb-faqs-comments-img"
+                className="sb-faqs-comments-img sb-motion"
                 src={faqCommentsIllustration}
                 alt=""
                 aria-hidden="true"
@@ -703,19 +699,18 @@ function HospitalityBrandingPage() {
             <p className="sb-cta-desc">
               Tell us about your place. We will show you how to stand out.
             </p>
-            <div className="sb-cta-pill">
-              <Link to="/contact">BOOK A GROWTH AUDIT</Link>
-              <span aria-hidden="true">·</span>
-              <span>ALSO:</span>
+            <div className="sb-hero-actions">
+              <Link className="sb-btn-primary" to="/contact">
+                Book a Growth Audit
+              </Link>
               <a
+                className="sb-btn-outline"
                 href="https://wa.me/918778345901"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WHATSAPP US
+                WhatsApp us, call +91 87783 45901
               </a>
-              <span>,</span>
-              <a href="tel:+918778345901">CALL +91 87783 45901</a>
             </div>
           </div>
         </section>

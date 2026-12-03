@@ -29,7 +29,7 @@
 }
 
 .sb-wrap {
-  width: min(1160px, calc(100% - 48px));
+  width: min(1528px, calc(100% - 2 * clamp(24px, 7vw, 100px)));
   margin-inline: auto;
 }
 
@@ -39,7 +39,7 @@
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: 16px;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -68,7 +68,7 @@
    ========================================================= */
 .sb-hero {
   position: relative;
-  padding-top: 176px;
+  padding-top: 260px;
   padding-bottom: 44px;
   color: var(--sb-white-1);
   background:
@@ -96,15 +96,10 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 14px;
-  background: linear-gradient(
-    135deg,
-    rgba(13, 28, 43, 0.48) 0%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(0, 76, 224, 0.26) 100%
-  );
+  gap: clamp(12px, 3vw, 43px);
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(13, 28, 43, 0.88) 0%, rgba(0, 76, 224, 0.82) 100%);
   border: 1px solid rgba(255, 255, 255, 0.38);
   backdrop-filter: blur(18px) saturate(180%);
   -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -122,13 +117,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 18px;
-  border-radius: 999px;
-  background: rgba(0, 76, 224, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 8px 24px;
+  border-radius: 16px;
+  background: var(--sb-blue-1);
+  border: 1px solid #f0f1f3;
   color: #ffffff;
   font-family: var(--font-mono-sb);
-  font-size: 9.5px;
+  font-size: clamp(12px, 1.1vw, 16px);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -211,7 +206,7 @@
   border-radius: 10px;
   color: #f9fafc;
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -226,7 +221,7 @@
 
 .sb-hero-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 2.1fr 1fr;
   gap: 36px;
   align-items: center;
 }
@@ -239,10 +234,11 @@
 .sb-hero-copy--hospitality {
   position: relative;
   z-index: 2;
+  min-width: 0; /* long headline overlaps the art (as in Figma) instead of widening the column */
 }
 
 .sb-hero-copy--hospitality .sb-hero-title {
-  width: min(760px, 125%);
+  width: min(1100px, 125%);
 }
 
 .sb-hero-illustration--hospitality {
@@ -251,12 +247,12 @@
 }
 
 .sb-hero-illustration--hospitality img {
-  width: min(460px, 100%);
+  width: min(546px, 100%);
 }
 
 .sb-hero-eyebrow {
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: 16px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(249, 250, 252, 0.78);
@@ -265,7 +261,7 @@
 
 .sb-hero-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4.2vw, 52px);
+  font-size: clamp(36px, 4.63vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -274,13 +270,21 @@
   margin: 0 0 18px;
 }
 
+/* Figma keeps each hero headline line on one row; it may spill into the grid gap */
+@media (min-width: 901px) {
+  .sb-hero-title,
+  .sb-cta-title {
+    white-space: nowrap;
+  }
+}
+
 .sb-hero-desc {
   font-family: var(--font-sans-sb);
-  font-size: 15px;
+  font-size: clamp(17px, 1.7vw, 24px);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.5;
   color: rgba(249, 250, 252, 0.86);
-  max-width: 560px;
+  max-width: 909px;
   margin: 0 0 28px;
 }
 
@@ -294,12 +298,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  border-radius: 10px;
+  padding: 16px 40px;
+  border-radius: 16px;
   background: var(--sb-blue-1);
+  border: 2px solid var(--sb-blue-3);
   color: #ffffff;
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -315,13 +320,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
-  border-radius: 10px;
-  background: rgba(13, 28, 43, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  color: #ffffff;
+  padding: 16px 40px;
+  border-radius: 16px;
+  background: transparent;
+  border: 2px solid var(--sb-blue-4);
+  color: var(--sb-blue-4);
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -340,7 +345,7 @@
 }
 
 .sb-hero-illustration img {
-  width: min(440px, 100%);
+  width: min(528px, 100%);
   height: auto;
   display: block;
   object-fit: contain;
@@ -349,10 +354,10 @@
 .sb-marquee-box {
   margin-top: 36px;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 8px;
+  border-radius: 16px;
   background: rgba(8, 20, 38, 0.42);
   overflow: hidden;
-  padding: 13px 0;
+  padding: 30px 0;
 }
 
 .sb-marquee-track {
@@ -371,7 +376,7 @@
   gap: 18px;
   padding-right: 18px;
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: clamp(14px, 1.4vw, 20px);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -398,7 +403,7 @@
 
 .sb-challenge-header {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 36px;
   align-items: start;
   margin-bottom: 48px;
@@ -406,7 +411,7 @@
 
 .sb-challenge-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.06;
   text-transform: uppercase;
@@ -421,7 +426,7 @@
 
 .sb-challenge-intro {
   font-family: var(--font-sans-sb);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 500;
   line-height: 1.6;
   color: #334155;
@@ -430,7 +435,7 @@
 
 .sb-challenge-stage {
   position: relative;
-  max-width: 1020px;
+  max-width: 1420px;
   margin: 0 auto 44px;
 }
 
@@ -467,9 +472,9 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 20px 36px;
-  gap: 28px;
-  min-height: 144px;
+  padding: 24px 48px;
+  gap: 32px;
+  min-height: 155px;
   background: var(--sb-black);
   border: 2px solid var(--sb-border-ice);
   border-radius: 16px;
@@ -492,7 +497,7 @@
   grid-column: 1 / -1;
   grid-row: 2;
   justify-self: center;
-  width: min(490px, 100%);
+  width: min(520px, 100%);
 }
 
 .sb-challenge-card:hover {
@@ -524,7 +529,7 @@
 .sb-challenge-num {
   font-family: var(--font-display-sb);
   font-weight: 600;
-  font-size: clamp(64px, 6vw, 88px);
+  font-size: clamp(64px, 6.7vw, 96px);
   line-height: 1;
   color: var(--sb-gray-2);
   flex-shrink: 0;
@@ -539,7 +544,7 @@
 .sb-challenge-card-body h3 {
   font-family: var(--font-display-sb);
   font-weight: 700;
-  font-size: clamp(20px, 2vw, 26px);
+  font-size: clamp(22px, 2.1vw, 30px);
   line-height: 1.2;
   color: var(--sb-white-1);
   margin: 0;
@@ -548,7 +553,7 @@
 .sb-challenge-card-body p {
   font-family: var(--font-sans-sb);
   font-weight: 500;
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.45;
   color: var(--sb-gray-2);
   margin: 0;
@@ -557,11 +562,11 @@
 .sb-challenge-banner {
   background: var(--sb-blue-1);
   border-radius: 16px;
-  padding: 28px 36px;
+  padding: 48px 48px;
   text-align: center;
   color: #ffffff;
   font-family: var(--font-display-sb);
-  font-size: clamp(16px, 2vw, 24px);
+  font-size: clamp(20px, 2.65vw, 38px);
   line-height: 1.35;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -595,7 +600,7 @@
 
 .sb-services-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
@@ -604,7 +609,7 @@
 }
 
 .sb-services-illustration {
-  width: min(260px, 42vw);
+  width: min(382px, 36vw);
   height: auto;
   display: block;
   margin-top: -16px;
@@ -613,7 +618,7 @@
 .sb-services-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -633,8 +638,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 20px 16px 60px;
-  gap: 12px;
+  padding: 24px 18px 96px;
+  gap: 16px;
   background: var(--sb-blue-4);
   border: 2px solid var(--sb-blue-1);
   border-radius: 16px;
@@ -653,8 +658,8 @@
 .sb-service-card-top h3 {
   font-family: var(--font-display-sb);
   font-weight: 600;
-  font-size: 18px;
-  line-height: 1.22;
+  font-size: clamp(20px, 1.8vw, 26px);
+  line-height: 1.2;
   color: var(--sb-black);
   margin: 0;
 }
@@ -662,7 +667,7 @@
 .sb-service-card-top p {
   font-family: var(--font-sans-sb);
   font-weight: 600;
-  font-size: 13px;
+  font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.45;
   color: var(--sb-blue-2);
   margin: 0;
@@ -681,9 +686,9 @@
 .sb-service-icon-box {
   position: relative;
   z-index: 2;
-  width: calc(100% - 20px);
-  height: 116px;
-  margin-top: -38px;
+  width: calc(100% - 36px);
+  height: 180px;
+  margin-top: -72px;
   background: var(--sb-blue-2);
   border-radius: 16px;
   display: flex;
@@ -699,8 +704,8 @@
 
 .sb-service-icon-box svg,
 .sb-service-icon-box img {
-  width: 54px;
-  height: 54px;
+  width: 94px;
+  height: 94px;
   object-fit: contain;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -726,7 +731,7 @@
 
 .sb-whowe-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
@@ -738,7 +743,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 940px;
+  max-width: 1528px;
   margin-inline: auto;
 }
 
@@ -756,13 +761,13 @@
 .sb-whowe-pill {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 32px;
   background: var(--sb-blue-1);
   color: #ffffff;
-  border-radius: 12px;
-  padding: 16px 26px;
-  min-height: 62px;
-  width: min(410px, 100%);
+  border-radius: 16px;
+  padding: 32px 40px;
+  min-height: 135px;
+  width: min(692px, calc(50% - 14px));
   box-shadow: 0 8px 20px rgba(0, 76, 224, 0.16);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
 }
@@ -777,13 +782,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
+}
+
+.sb-whowe-pill-icon img {
+  width: 48px;
+  height: 48px;
 }
 
 .sb-whowe-pill span {
   font-family: var(--font-sans-sb);
-  font-size: 14px;
+  font-size: clamp(18px, 1.7vw, 24px);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -799,7 +809,7 @@
 
 .sb-work-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
@@ -815,8 +825,8 @@
   background: #0d234a;
   border: 1px solid #1e4d9b;
   border-radius: 16px;
-  padding: 36px 40px;
-  margin-bottom: 24px;
+  padding: 28px 56px;
+  margin-bottom: 48px;
 }
 
 .sb-work-featured--reversed {
@@ -825,7 +835,7 @@
 
 .sb-work-card-title {
   font-family: var(--font-display-sb);
-  font-size: 20px;
+  font-size: clamp(24px, 2.1vw, 30px);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -835,7 +845,7 @@
 
 .sb-work-tags {
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: clamp(15px, 1.4vw, 20px);
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -845,23 +855,24 @@
 
 .sb-work-desc {
   font-family: var(--font-sans-sb);
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.55;
   color: #e2e8f0;
-  margin: 0 0 22px;
-  max-width: 600px;
+  margin: 0 0 24px;
+  max-width: 895px;
 }
 
 .sb-work-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px 20px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 16px clamp(20px, 2.3vw, 40px);
+  border-radius: 16px;
+  border: 2px solid var(--sb-blue-4);
   color: #ffffff;
   font-family: var(--font-mono-sb);
-  font-size: 10px;
+  font-size: clamp(13px, 1.04vw, 18px);
+  white-space: nowrap;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -880,7 +891,7 @@
 }
 
 .sb-work-logo-erthaloka {
-  max-width: 280px;
+  max-width: 470px;
   width: 100%;
   height: auto;
   object-fit: contain;
@@ -889,14 +900,14 @@
 .sb-work-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 34px;
 }
 
 .sb-work-card {
   background: #0d234a;
   border: 1px solid #1e4d9b;
   border-radius: 16px;
-  padding: 28px 32px;
+  padding: 24px 32px;
   display: flex;
   align-items: center;
   gap: 28px;
@@ -910,7 +921,8 @@
 }
 
 .sb-work-logo-mofra {
-  width: 130px;
+  width: 267px;
+  max-width: 40%;
   height: auto;
   object-fit: contain;
   flex-shrink: 0;
@@ -938,7 +950,7 @@
 
 .sb-process-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
@@ -952,7 +964,7 @@
 
 .sb-rocket-wrap {
   position: relative;
-  width: 112px;
+  width: 152px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -962,7 +974,7 @@
 }
 
 .sb-rocket-img {
-  width: 100px;
+  width: 152px;
   height: auto;
   display: block;
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -974,8 +986,8 @@
 
 .sb-process-split {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 32px;
+  grid-template-columns: 1.47fr 1fr;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -992,36 +1004,57 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 16px 32px;
-  gap: 28px;
-  min-height: 102px;
+  padding: 16px 40px;
+  gap: 32px;
+  min-height: 116px;
   background: rgba(58, 114, 223, 0.2);
   border: 1px solid var(--sb-blue-1);
   border-radius: 16px;
   cursor: pointer;
-  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  transition: background-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
 }
 
 .sb-process-card:hover,
 .sb-process-card.is-active {
-  background: rgba(58, 114, 223, 0.32);
+  background: var(--sb-blue-1);
   transform: translateX(4px);
-  box-shadow: 0 8px 24px rgba(0, 76, 224, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 76, 224, 0.24);
+}
+
+.sb-process-card .sb-process-num,
+.sb-process-card h3,
+.sb-process-card p {
+  transition: color 300ms ease;
+}
+
+.sb-process-card:hover .sb-process-num,
+.sb-process-card.is-active .sb-process-num {
+  color: var(--sb-blue-4);
+}
+
+.sb-process-card:hover h3,
+.sb-process-card.is-active h3 {
+  color: var(--sb-white-1);
+}
+
+.sb-process-card:hover p,
+.sb-process-card.is-active p {
+  color: var(--sb-border-ice);
 }
 
 .sb-process-num {
   font-family: var(--font-display-sb);
   font-weight: 700;
-  font-size: 44px;
+  font-size: clamp(48px, 5.6vw, 80px);
   line-height: 1;
   color: var(--sb-blue-1);
-  min-width: 46px;
+  min-width: 70px;
 }
 
 .sb-process-card-body h3 {
   font-family: var(--font-display-sb);
   font-weight: 700;
-  font-size: 16px;
+  font-size: clamp(22px, 2.1vw, 30px);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--sb-black);
@@ -1030,7 +1063,7 @@
 
 .sb-process-card-body p {
   font-family: var(--font-sans-sb);
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.45;
   color: #334155;
@@ -1042,7 +1075,7 @@
   border-radius: 16px;
   overflow: hidden;
   background: #100e2e;
-  min-height: 460px;
+  min-height: 660px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1105,7 +1138,7 @@
 
 .sb-faqs-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
@@ -1114,7 +1147,7 @@
 }
 
 .sb-faqs-comments-img {
-  width: min(230px, 40vw);
+  width: min(402px, 36vw);
   height: auto;
   display: block;
   transform: rotate(6deg);
@@ -1145,9 +1178,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 28px;
+  padding: 32px 40px;
   font-family: var(--font-sans-sb);
-  font-size: 16px;
+  font-size: clamp(20px, 2.1vw, 30px);
   font-weight: 500;
   color: var(--sb-black);
 }
@@ -1157,15 +1190,15 @@
 }
 
 .sb-faq-plus {
-  width: 28px;
-  height: 28px;
+  width: 48px;
+  height: 48px;
   border-radius: 999px;
-  border: 1.5px solid var(--sb-blue-1);
+  border: 2px solid var(--sb-blue-1);
   color: var(--sb-blue-1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 28px;
   font-weight: 500;
   line-height: 1;
   flex-shrink: 0;
@@ -1179,9 +1212,9 @@
 }
 
 .sb-faq-answer {
-  padding: 0 28px 20px;
+  padding: 0 40px 32px;
   font-family: var(--font-sans-sb);
-  font-size: 14px;
+  font-size: clamp(16px, 1.4vw, 20px);
   line-height: 1.65;
   color: #334155;
   margin: 0;
@@ -1200,56 +1233,47 @@
 
 .sb-cta-title {
   font-family: var(--font-display-sb);
-  font-size: clamp(32px, 4.2vw, 50px);
+  font-size: clamp(40px, 5.6vw, 80px);
   font-weight: 800;
   line-height: 1.08;
   text-transform: uppercase;
   color: var(--sb-white-1);
-  max-width: 720px;
-  margin: 0 0 18px;
+  max-width: 1218px;
+  margin: 0 0 24px;
 }
 
 .sb-cta-desc {
   font-family: var(--font-sans-sb);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.6;
   color: rgba(249, 250, 252, 0.86);
-  max-width: 580px;
+  max-width: 920px;
   margin: 0 0 32px;
 }
 
-.sb-cta-pill {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  background: var(--sb-blue-1);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 14px 26px;
-  font-family: var(--font-mono-sb);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+/* Figma "gentle drift + hover": loop a ~3px drift, scale up on hover */
+.sb-motion {
+  animation: sb-drift 1.6s ease-in-out infinite alternate;
+  transition: scale 500ms ease-in-out;
 }
 
-.sb-cta-pill a {
-  color: #ffffff;
-  transition: opacity 160ms ease;
+.sb-motion:hover {
+  scale: 1.035;
 }
 
-.sb-cta-pill a:hover {
-  opacity: 0.82;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@keyframes sb-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -2px -3px;
+  }
 }
 
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
   .sb-services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px 18px;
@@ -1312,7 +1336,7 @@
   }
 
   .sb-hero-title {
-    font-size: clamp(28px, 7.5vw, 38px);
+    font-size: clamp(32px, 8vw, 44px);
   }
 
   .sb-hero-desc {
@@ -1480,13 +1504,6 @@
     font-size: 13.5px;
   }
 
-  .sb-cta-pill {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    padding: 14px 16px;
-    font-size: 10px;
-  }
 }
 
 @media (max-width: 520px) {
@@ -1506,7 +1523,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sb-challenge-card:hover,
-  .sb-marquee-track {
+  .sb-marquee-track,
+  .sb-motion {
     animation: none;
   }
 }

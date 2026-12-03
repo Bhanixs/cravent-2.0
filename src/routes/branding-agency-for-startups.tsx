@@ -18,6 +18,11 @@ import iconStartup3 from "@/assets/icons/startup-3.png";
 import iconStartup4 from "@/assets/icons/startup-4.png";
 import iconStartup5 from "@/assets/icons/startup-5.png";
 import iconStartup6 from "@/assets/icons/startup-6.png";
+import whowe_sprout from "@/assets/icons/whowe/sprout.svg";
+import whowe_graph_bar_increase from "@/assets/icons/whowe/graph-bar-increase.svg";
+import whowe_startup from "@/assets/icons/whowe/startup.svg";
+import whowe_screen from "@/assets/icons/whowe/screen.svg";
+import whowe_archive_box from "@/assets/icons/whowe/archive-box.svg";
 import "@/styles/startup-branding.css";
 
 interface ServiceItem {
@@ -121,7 +126,7 @@ const pageFaqs = [
   {
     question: "What does a branding agency for startups do?",
     answer:
-      "It defines how a new company positions itself and builds the identity, website and launch material that make it credible. The better agencies also connect that work to marketing and sales.",
+      "It defines how your company is positioned, then designs the identity and materials that express it: messaging, logo system, pitch deck, website and launch campaigns. Cravent also connects marketing and technology so the brand works in sales, not just on slides.",
   },
   {
     question: "When should a startup invest in branding?",
@@ -342,6 +347,7 @@ function StartupBrandingPage() {
 
               <div className="sb-hero-illustration">
                 <img
+                  className="sb-motion"
                   src={heroIllustration}
                   alt="Founder organizing brand identity and digital product interface"
                   width={528}
@@ -465,7 +471,7 @@ function StartupBrandingPage() {
                 <h2 className="sb-services-title">WHAT WE DO</h2>
               </div>
               <img
-                className="sb-services-illustration"
+                className="sb-services-illustration sb-motion"
                 src={servicesIllustration}
                 alt=""
                 aria-hidden="true"
@@ -500,19 +506,14 @@ function StartupBrandingPage() {
               <div className="sb-whowe-row">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M12 22v-8m0 0c0-4.2 3.2-7.2 7.5-7.2-1 4.2-3.2 7.2-7.5 7.2zm0 0c0-4.2-3.2-7.2-7.5-7.2 1 4.2 3.2 7.2 7.5 7.2z" />
-                      <path d="M7 20h10v2H7z" />
-                    </svg>
+                    <img src={whowe_sprout} alt="" width={48} height={48} />
                   </span>
                   <span>Pre-launch founders (seed and angel)</span>
                 </div>
 
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M4 20h3v-6H4v6zm5 0h3V11H9v9zm5 0h3V8h-3v12zm5 0h3V5h-3v15zM3 11l6-5 4 2 7-5v3l-7 5-4-2-6 4z" />
-                    </svg>
+                    <img src={whowe_graph_bar_increase} alt="" width={48} height={48} />
                   </span>
                   <span>Growth-stage companies</span>
                 </div>
@@ -521,9 +522,7 @@ function StartupBrandingPage() {
               <div className="sb-whowe-row sb-whowe-row--center">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M12 2c3.5 2.5 5 6.5 5 10l3 3v2l-4-1.5L14 18h-4l-2-2.5L4 17v-2l3-3c0-3.5 1.5-7.5 5-10zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 19l-2 3h3l1-2-2-1zm10 0l-2 1 1 2h3l-2-3z" />
-                    </svg>
+                    <img src={whowe_startup} alt="" width={48} height={48} />
                   </span>
                   <span>Launch-stage startups</span>
                 </div>
@@ -532,19 +531,14 @@ function StartupBrandingPage() {
               <div className="sb-whowe-row">
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" width="24" height="24">
-                      <rect x="3" y="4" width="18" height="12" rx="2" />
-                      <path d="M8 20h8M12 16v4" />
-                    </svg>
+                    <img src={whowe_screen} alt="" width={48} height={48} />
                   </span>
                   <span>Tech and deep-tech ventures</span>
                 </div>
 
                 <div className="sb-whowe-pill">
                   <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
-                      <path d="M3 5h18v3H3V5zm1 4h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9zm5 4v2h6v-2H9z" />
-                    </svg>
+                    <img src={whowe_archive_box} alt="" width={48} height={48} />
                   </span>
                   <span>Consumer and D2C startups, including food and wellness brands</span>
                 </div>
@@ -687,7 +681,7 @@ function StartupBrandingPage() {
                 <h2 className="sb-faqs-title">FAQS</h2>
               </div>
               <img
-                className="sb-faqs-comments-img"
+                className="sb-faqs-comments-img sb-motion"
                 src={faqCommentsIllustration}
                 alt=""
                 aria-hidden="true"
@@ -725,19 +719,18 @@ function StartupBrandingPage() {
               Tell us what you are building and where you are stuck. We start with a Growth Audit
               and tell you plainly what to build first.
             </p>
-            <div className="sb-cta-pill">
-              <Link to="/contact">BOOK A GROWTH AUDIT</Link>
-              <span aria-hidden="true">·</span>
-              <span>ALSO:</span>
+            <div className="sb-hero-actions">
+              <Link className="sb-btn-primary" to="/contact">
+                Book a Growth Audit
+              </Link>
               <a
+                className="sb-btn-outline"
                 href="https://wa.me/918778345901"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                WHATSAPP US
+                WhatsApp us, call +91 87783 45901
               </a>
-              <span>,</span>
-              <a href="tel:+918778345901">CALL +91 87783 45901</a>
             </div>
           </div>
         </section>
