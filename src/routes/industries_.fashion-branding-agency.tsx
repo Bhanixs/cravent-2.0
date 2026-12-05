@@ -1,544 +1,695 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonicalLink } from "@/lib/seo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Btn, Reveal, Section, SectionHeading } from "@/components/site/kit";
-import {
-  ArrowRight,
-  Sparkles,
-  Camera,
-  ShoppingBag,
-  TrendingUp,
-  Palette,
-  Phone,
-  MessageCircle,
-  Compass,
-} from "lucide-react";
-import imgFashion from "@/assets/showcase/industry-fashion.jpg";
-import logoValonk from "@/assets/logos/valonk.png";
-import logoVivium from "@/assets/logos/vivium.png";
-import logoMofra from "@/assets/logos/mofra.png";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import heroIllustration from "@/assets/fashion-hero-illustration.png";
+import servicesIllustration from "@/assets/startup-services-illustration-v2.png";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import faqCommentsIllustration from "@/assets/startup-faq-comments-v2.png";
+import valonkImage from "@/assets/logos/valonk.png";
+import craventImage from "@/assets/logos/cravent.png";
+import processStep1 from "@/assets/process-fashion/step-1.jpg";
+import processStep2 from "@/assets/process-fashion/step-2.jpg";
+import processStep3 from "@/assets/process-fashion/step-3.jpg";
+import processStep4 from "@/assets/process-fashion/step-4.jpg";
+import processStep5 from "@/assets/process-fashion/step-5.jpg";
+import icon1 from "@/assets/icons/fashion-1.png";
+import icon2 from "@/assets/icons/fashion-2.png";
+import icon3 from "@/assets/icons/fashion-3.png";
+import icon4 from "@/assets/icons/fashion-4.png";
+import icon5 from "@/assets/icons/fashion-5.png";
+import icon6 from "@/assets/icons/fashion-6.png";
+import whowe_label from "@/assets/icons/whowe/fashion-label.svg";
+import whowe_apparel from "@/assets/icons/whowe/apparel.svg";
+import whowe_boutique from "@/assets/icons/whowe/boutique.svg";
+import whowe_jewellery from "@/assets/icons/whowe/jewellery.svg";
+import whowe_d2c from "@/assets/icons/whowe/d2c.svg";
+import "@/styles/startup-branding.css";
 
-const title = "Fashion Branding Agency | Clothing & Lifestyle | Cravent";
-const description =
-  "A fashion branding agency for clothing, accessories, beauty and lifestyle labels: identity, art direction, storefronts and campaigns, from Puducherry.";
+interface ServiceItem {
+  title: string;
+  description: ReactNode;
+  iconSrc: string;
+}
 
-const faqs = [
+const services: ServiceItem[] = [
   {
-    q: "What is the difference between a logo and fashion branding?",
-    a: "A logo is one asset. Branding adds the position, identity, photography style, packaging and voice that let customers recognise a label without seeing the logo.",
-  },
-  {
-    q: "Do you work with small or new labels?",
-    a: "Yes. We scope the work to the label's stage. A new label may need identity and a storefront first, and an established one may need repositioning.",
-  },
-  {
-    q: "Can you run our ads after the brand is built?",
-    a: "Yes. Marketing and Growth is one of our four disciplines, so your campaigns use the same identity and message.",
-  },
-  {
-    q: "Who writes the photography guidelines?",
-    a: "We do. We set the art direction so any photographer you hire delivers images that fit the brand.",
-  },
-];
-
-const deliverables = [
-  {
-    num: "01",
     title: "Positioning and brand strategy",
-    desc: "Decide who the label is for and what voice it uses.",
-    icon: Compass,
+    description: "Who you dress, what you stand for and where you sit in the market.",
+    iconSrc: icon1,
   },
   {
-    num: "02",
-    title: "Identity system",
-    desc: "Logo, colour, typography, labels, tags and packaging that hold together across touchpoints.",
-    icon: Palette,
+    title: "Naming and identity",
+    description: "Name, logo, colours and type that suit your pieces.",
+    iconSrc: icon2,
   },
   {
-    num: "03",
-    title: "Art direction and photography guidelines",
-    desc: "Written rules that make each shoot, with any photographer, look like the same brand.",
-    icon: Camera,
+    title: "Packaging, tags and labels",
+    description: "The details a customer holds and photographs.",
+    iconSrc: icon3,
   },
   {
-    num: "04",
-    title: "Digital storefront",
-    desc: "An online store built around your identity and your customers' shopping habits.",
-    icon: ShoppingBag,
+    title: "Lookbooks and brand photography direction",
+    description: "A consistent visual language for every collection.",
+    iconSrc: icon4,
   },
   {
-    num: "05",
-    title: "Campaigns and launches",
-    desc: "Collection and seasonal campaigns with a clear idea behind them.",
-    icon: Sparkles,
+    title: "Digital marketing",
+    description: (
+      <>
+        Reach and convert the right shoppers. See our{" "}
+        <Link to="/marketing-agency-fashion" className="sb-service-inline-link">
+          fashion marketing
+        </Link>
+        .
+      </>
+    ),
+    iconSrc: icon5,
   },
   {
-    num: "06",
-    title: "Performance marketing",
-    desc: "Meta and Google campaigns that send the right customers to a brand they recognise.",
-    icon: TrendingUp,
+    title: "Ecommerce and website",
+    description: (
+      <>
+        A store that carries the brand. See our{" "}
+        <Link to="/web-app-development-fashion" className="sb-service-inline-link">
+          fashion ecommerce development
+        </Link>
+        .
+      </>
+    ),
+    iconSrc: icon6,
   },
-];
-
-const audience = [
-  "Apparel and clothing labels",
-  "Accessories and lifestyle brands",
-  "Beauty and wellness brands",
-  "Premium and design-led fashion",
-  "Sustainable and ethical fashion",
 ];
 
 const processSteps = [
   {
-    step: "01",
-    title: "Understand",
-    body: "We study your customers, competitors, current product and sales sources.",
+    num: "1.",
+    title: "UNDERSTAND",
+    copy: "Your customer, pieces and competitors.",
+    image: processStep1,
+    imageAlt: "Studying garments and the customer they are made for",
   },
   {
-    step: "02",
-    title: "Define",
-    body: "We choose the position the label can own and set the scope of work.",
+    num: "2.",
+    title: "DEFINE",
+    copy: "The point of view and personality.",
+    image: processStep2,
+    imageAlt: "Fashion moodboard of fabrics and references",
   },
   {
-    step: "03",
-    title: "Build",
-    body: "We produce the identity, art direction, storefront and campaign assets.",
+    num: "3.",
+    title: "BUILD",
+    copy: "Name, identity and touchpoints.",
+    image: processStep3,
+    imageAlt: "Branded tags and labels for a clothing collection",
   },
   {
-    step: "04",
-    title: "Launch",
-    body: "The collection and campaign go live across your store and channels.",
+    num: "4.",
+    title: "LAUNCH",
+    copy: "Tags, packaging, social and store.",
+    image: processStep4,
+    imageAlt: "Branded packaging ready for a collection launch",
   },
   {
-    step: "05",
-    title: "Improve",
-    body: "We read the sales and engagement data and refine the work.",
+    num: "5.",
+    title: "IMPROVE",
+    copy: "Refine as collections grow.",
+    image: processStep5,
+    imageAlt: "A new collection on the rail as the label grows",
   },
 ];
 
-const structuredData = [
+const pageFaqs = [
   {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Cravent",
-    url: "https://cravent.in/industries/fashion-branding-agency",
-    description,
-    telephone: "+91 87783 45901",
-    email: "info@cravent.in",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Puducherry",
-      addressCountry: "IN",
-    },
-    serviceType: "Fashion Branding Agency",
+    question: "What does fashion branding include?",
+    answer:
+      "Positioning, naming, logo and identity, tags, labels and packaging, lookbook and photography direction, and the online store, so every piece reads as one label.",
   },
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
+    question: "Can you help a new label before the first collection?",
+    answer:
+      "Yes. Starting before the first drop lets us set the name, identity, tags, packaging and store together, so the label launches looking complete.",
+  },
+  {
+    question: "Do you work with boutiques and multi-brand stores?",
+    answer:
+      "Yes. Boutiques need a store identity, signage, bags and a social presence that draw people in, whichever labels they stock.",
+  },
+  {
+    question: "Do you work outside Puducherry?",
+    answer:
+      "Yes. We are based in Puducherry and work with fashion labels, boutiques and apparel startups across India.",
+  },
+  {
+    question: "Can you also run our marketing and online store?",
+    answer:
+      "Yes. Brand, marketing and ecommerce sit in one team, so your campaigns and your store use the same identity and message.",
+  },
+  {
+    question: "How long does it take?",
+    answer:
+      "It depends on scope, from a focused identity and tag system to a full launch with packaging, lookbook and store. We map the exact schedule during your Growth Audit.",
   },
 ];
+
+const sectionLinks = [
+  { id: "challenge", label: "The challenge", href: "#challenge" },
+  { id: "services", label: "Our services", href: "#services" },
+  { id: "who-we-work-with", label: "Who we work with", href: "#who-we-work-with" },
+  { id: "work", label: "Our work", href: "#work" },
+  { id: "process", label: "Our process", href: "#process" },
+];
+
+const pageTitle = "Fashion Branding Agency: Labels, Boutiques, Apparel | Cravent";
+const pageDescription =
+  "Cravent builds identities for fashion labels, boutiques and apparel startups. We shape the name, the look and the story so your collection reads as one brand, in store and online.";
 
 export const Route = createFileRoute("/industries_/fashion-branding-agency")({
+  component: FashionBrandingPage,
   head: () => ({
-    links: [canonicalLink("/industries/fashion-branding-agency")],
     meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { title: pageTitle },
+      { name: "description", content: pageDescription },
+      { property: "og:title", content: pageTitle },
+      { property: "og:description", content: pageDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/industries/fashion-branding-agency" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      { rel: "canonical", href: "/industries/fashion-branding-agency" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Cravent",
+          description: pageDescription,
+          serviceType: "Fashion branding, identity, packaging and ecommerce",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: pageFaqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }),
+      },
+    ],
   }),
-  component: FashionBrandingPage,
 });
 
 function FashionBrandingPage() {
-  const scrollToProof = () => {
-    const el = document.getElementById("proof");
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [activeSectionId, setActiveSectionId] = useState<string>("challenge");
+  const [navMenuOpen, setNavMenuOpen] = useState(false);
+  const jumpBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handlePointerDown = (e: MouseEvent) => {
+      if (jumpBarRef.current && !jumpBarRef.current.contains(e.target as Node)) {
+        setNavMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setNavMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = sectionLinks
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveSectionId(visible.target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const activeSection =
+    sectionLinks.find((s) => s.id === activeSectionId) ?? sectionLinks[0]!;
+  const otherSections = sectionLinks.filter((s) => s.id !== activeSection.id);
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <div className="startup-page" id="top">
+      <div className="sb-jump-bar-wrap" ref={jumpBarRef}>
+        <nav className="sb-jump-bar sb-jump-bar--desktop" aria-label="On this page">
+          {sectionLinks.map((sec) => (
+            <a key={sec.id} className="sb-jump-pill" href={sec.href}>
+              {sec.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-background pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <Reveal>
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-primary" />
-                  <span className="eyebrow">Fashion & Lifestyle</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    [ Sector Specialization ]
-                  </span>
-                </div>
-              </Reveal>
+        <nav className="sb-jump-bar sb-jump-bar--mobile" aria-label="On this page">
+          <a
+            className="sb-jump-pill"
+            href={activeSection.href}
+            onClick={() => setNavMenuOpen(false)}
+          >
+            {activeSection.label}
+          </a>
+          <button
+            type="button"
+            className={`sb-jump-toggle${navMenuOpen ? " is-open" : ""}`}
+            aria-expanded={navMenuOpen}
+            aria-haspopup="menu"
+            aria-label="Select another section"
+            onClick={() => setNavMenuOpen((prev) => !prev)}
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+        </nav>
 
-              <Reveal delay={0.06}>
-                <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.75rem)] font-bold uppercase leading-[1.08] tracking-tight">
-                  A fashion branding agency for labels that want customers to remember them.
-                </h1>
-              </Reveal>
-
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-                  Cravent develops brand identities, digital storefronts and campaigns for fashion,
-                  apparel, accessories, beauty, wellness and lifestyle brands.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.14}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Btn to="/contact" size="md">
-                    Book a Growth Audit
-                  </Btn>
-                  <Btn onClick={scrollToProof} variant="outline" size="md">
-                    See Valonk
-                  </Btn>
-                </div>
-              </Reveal>
-            </div>
-
-            <div className="relative">
-              <Reveal delay={0.16}>
-                <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-2 shadow-2xl">
-                  <img
-                    src={imgFashion}
-                    alt="Fashion & Lifestyle Branding Showcase"
-                    className="h-[340px] w-full rounded-xl object-cover sm:h-[420px]"
-                  />
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl border border-border/80 bg-background/90 p-4 backdrop-blur-md">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-primary-bright">
-                        Editorial Craft
-                      </p>
-                      <p className="mt-0.5 font-display text-sm font-bold uppercase tracking-tight text-foreground">
-                        Built For Brand Equity
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Timeless Aesthetics
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Problem / Insight Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Market Reality"
-            title={<>Good product, forgettable brand.</>}
-            className="mb-8"
-          />
-          <div className="grid gap-6 text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            <Reveal delay={0.08}>
-              <p>
-                Fashion buyers decide in seconds from a photo, a name and a feed. Many labels with a
-                strong product look like a template: a stock logo, product shots in three different
-                styles, and a store that bears no resemblance to the Instagram page.
-              </p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <p>
-                Customers who can&apos;t tell what a label stands for compare it on price. A clear
-                brand gives them a reason to pay yours.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </Section>
-
-      {/* Deliverables Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Deliverables & Systems"
-            index="[ 06 disciplines ]"
-            title={<>What we build.</>}
-            lead="Complete creative and commerce infrastructure engineered to elevate apparel and lifestyle labels."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Systematic Scope
-          </span>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {deliverables.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.num} delay={i * 0.05} className="h-full">
-                <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-surface/30 p-6 transition-all duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-primary-bright">
-                        {item.num}
-                      </span>
-                      <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary-bright" />
-                    </div>
-                    <div className="mt-4 h-px w-full bg-border">
-                      <div className="h-px w-1/4 bg-primary transition-all duration-300 group-hover:w-full" />
-                    </div>
-                    <h3 className="mt-4 font-display text-base font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-lg">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {item.desc}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* Target Audience Section */}
-      <Section className="border-b border-border bg-surface/10" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Client Alignment"
-            title={<>Who this is for.</>}
-            lead="From independent luxury ateliers to fast-growing direct-to-consumer labels."
-            className="mb-8"
-          />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {audience.map((item, i) => (
-              <Reveal key={item} delay={i * 0.04}>
-                <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-background/80 p-4 transition-all duration-300 hover:border-primary">
-                  <div className="h-2 w-2 rounded-full bg-primary" />
-                  <span className="font-sans text-sm font-medium text-foreground">{item}</span>
-                </div>
-              </Reveal>
+        {navMenuOpen && (
+          <div className="sb-jump-dropdown" role="menu" aria-label="Other sections">
+            {otherSections.map((sec) => (
+              <a
+                key={sec.id}
+                role="menuitem"
+                className="sb-jump-dropdown-item"
+                href={sec.href}
+                onClick={() => {
+                  setActiveSectionId(sec.id);
+                  setNavMenuOpen(false);
+                }}
+              >
+                {sec.label}
+              </a>
             ))}
           </div>
-        </div>
-      </Section>
+        )}
+      </div>
 
-      {/* Proof From Our Work */}
-      <Section id="proof" className="border-b border-border" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Verified Evidence"
-            title={<>Proof from our work.</>}
-            lead="Timeless identity systems built for lifestyle, luxury apparel, and wellness labels."
-          />
-          <Btn to="/work" variant="outline" size="md">
-            All Case Studies
-          </Btn>
-        </div>
-
-        <div className="mt-8 flex items-center mx-auto w-[90%] max-w-xl">
-          {/* Valonk Card */}
-          <Reveal delay={0.05}>
-            <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
-              <div>
-                <div className="flex items-center justify-between">
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <img
-                      src={logoValonk}
-                      alt="Valonk Logo"
-                      className="h-10 w-auto object-contain brightness-95"
-                    />
-
-                    <div className="flex-1">
-                      <h3 className="font-display text-xl font-bold uppercase tracking-tight text-foreground">
-                        Valonk
-                      </h3>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Fashion & Lifestyle
-                      </p>
-                    </div>
-
-                    <span className="m-0 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Branding & Media
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-6 h-px w-full bg-border" />
-
-                <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Valonk is a fashion and lifestyle brand. We built its full identity system, from
-                  visual direction and logo design to product photography guidelines and marketing
-                  communication, and kept the look timeless and elegant.
+      <main>
+        {/* 1. HERO SECTION */}
+        <section className="sb-hero" aria-labelledby="page-title">
+          <div className="sb-wrap">
+            <div className="sb-hero-grid sb-hero-grid--hospitality">
+              <div className="sb-hero-copy--hospitality">
+                <p className="sb-hero-eyebrow">
+                  FASHION BRANDING AGENCY · PUDUCHERRY &amp; INDIA
                 </p>
+                <h1 className="sb-hero-title" id="page-title">
+                  TURN A COLLECTION
+                  <br />
+                  INTO A LABEL PEOPLE REMEMBER
+                </h1>
+                <p className="sb-hero-desc">
+                  Cravent builds identities for fashion labels, boutiques and apparel startups. We
+                  shape the name, the look and the story so your collection reads as one brand, in
+                  store and online.
+                </p>
+                <div className="sb-hero-actions">
+                  <Link className="sb-btn-primary" to="/contact">
+                    Book a Growth Audit
+                  </Link>
+                  <a className="sb-btn-outline" href="#work">
+                    See our work
+                  </a>
+                </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-border/60">
+              <div className="sb-hero-illustration sb-hero-illustration--hospitality">
+                <img
+                  className="sb-motion"
+                  src={heroIllustration}
+                  alt="A designer hanging a shirt beside a phone showing an online clothing store"
+                  width={1024}
+                  height={986}
+                  fetchPriority="high"
+                />
+              </div>
+            </div>
+
+            <div className="sb-marquee-box" aria-label="Agency highlights">
+              <div className="sb-marquee-track">
+                {[0, 1].map((dup) => (
+                  <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
+                    <span>BASED IN PUDUCHERRY</span>
+                    <span>•</span>
+                    <span>WORKING ACROSS INDIA</span>
+                    <span>•</span>
+                    <span>VALONK CASE STUDY</span>
+                    <span>•</span>
+                    <span>BRAND, MARKETING AND TECHNOLOGY IN ONE TEAM</span>
+                    <span>•</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. THE CHALLENGE SECTION */}
+        <section className="sb-challenge" id="challenge">
+          <div className="sb-wrap">
+            <div className="sb-challenge-header" style={{ gridTemplateColumns: "1fr" }}>
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-blue">THE CHALLENGE</p>
+                <h2 className="sb-challenge-title">
+                  GOOD CLOTHES DON&apos;T SELL THEMSELVES.
+                  <span className="sb-challenge-title-accent">A CLEAR LABEL DOES.</span>
+                </h2>
+                <p className="sb-challenge-intro" style={{ maxWidth: "680px" }}>
+                  Shoppers scroll past dozens of labels a day. A distinct name, look and story is
+                  what makes them stop, remember and come back.
+                </p>
+              </div>
+            </div>
+
+            <div className="sb-challenge-stage">
+              <svg
+                className="sb-squiggle-left"
+                viewBox="0 0 110 70"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M8 58c16-4 24-22 14-28-9-5-14 9-2 13 15 5 30-13 22-24-7-9-17 4-6 12 13 9 32-8 28-23" />
+              </svg>
+
+              <svg
+                className="sb-squiggle-right"
+                viewBox="0 0 110 70"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M10 12c4 16 22 24 28 14 5-9-9-14-13-2-5 15 13 30 24 22 9-7-4-17-12-6-9 13 8 32 23 28" />
+              </svg>
+
+              <div className="sb-challenge-grid">
+                <article className="sb-challenge-card sb-challenge-card--1">
+                  <span className="sb-challenge-num">1.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>Looks like every other label</h3>
+                    <p>Similar logos and photos make it hard to be remembered.</p>
+                  </div>
+                </article>
+
+                <article className="sb-challenge-card sb-challenge-card--3">
+                  <span className="sb-challenge-num">3.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>Inconsistent everywhere</h3>
+                    <p>Tags, packaging, social and website do not match.</p>
+                  </div>
+                </article>
+
+                <article className="sb-challenge-card sb-challenge-card--2">
+                  <span className="sb-challenge-num">2.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>Collection without a story</h3>
+                    <p>Pieces sell once but do not build a following.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div className="sb-challenge-banner">
+              <strong>ONE POINT OF VIEW.</strong> <span>CARRIED FROM TAG TO TIMELINE.</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. WHAT WE DO SECTION */}
+        <section className="sb-services" id="services">
+          <div className="sb-wrap">
+            <div className="sb-services-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-light">OUR SERVICES</p>
+                <h2 className="sb-services-title">WHAT WE DO</h2>
+              </div>
+              <img
+                className="sb-services-illustration sb-motion"
+                src={servicesIllustration}
+                alt=""
+                aria-hidden="true"
+                width={382}
+                height={382}
+              />
+            </div>
+
+            <div className="sb-services-grid">
+              {services.map((service) => (
+                <article className="sb-service-card" key={service.title}>
+                  <div className="sb-service-card-top">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
+                  <div className="sb-service-icon-box" aria-hidden="true">
+                    <img src={service.iconSrc} alt="" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. WHO WE WORK WITH SECTION */}
+        <section className="sb-whowe" id="who-we-work-with">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-blue">WHO WE WORK WITH</p>
+            <h2 className="sb-whowe-title">WHO WE WORK WITH</h2>
+
+            <div className="sb-whowe-rows">
+              <div className="sb-whowe-row">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_label} alt="" width={48} height={48} />
+                  </span>
+                  <span>Fashion labels and designers</span>
+                </div>
+
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_apparel} alt="" width={48} height={48} />
+                  </span>
+                  <span>Apparel startups</span>
+                </div>
+              </div>
+
+              <div className="sb-whowe-row sb-whowe-row--center">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_boutique} alt="" width={48} height={48} />
+                  </span>
+                  <span>Boutiques and multi-brand stores</span>
+                </div>
+              </div>
+
+              <div className="sb-whowe-row">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_jewellery} alt="" width={48} height={48} />
+                  </span>
+                  <span>Accessories and jewellery brands</span>
+                </div>
+
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_d2c} alt="" width={48} height={48} />
+                  </span>
+                  <span>Direct-to-consumer brands</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. OUR WORK SECTION */}
+        <section className="sb-work" id="work">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-light">OUR WORK</p>
+            <h2 className="sb-work-title">OUR WORK</h2>
+
+            <article className="sb-work-featured sb-work-featured--reversed">
+              <div className="sb-work-logo-box">
+                <img
+                  className="sb-work-logo-erthaloka"
+                  style={{
+                    maxWidth: "300px",
+                    aspectRatio: "2 / 1",
+                    objectFit: "cover",
+                    background: "#f0f1f3",
+                    borderRadius: "10px",
+                  }}
+                  src={valonkImage}
+                  alt="Valonk logo"
+                />
+              </div>
+              <div>
+                <h3 className="sb-work-card-title">VALONK</h3>
+                <p className="sb-work-tags">
+                  STRATEGY, LOGO, IDENTITY, DIGITAL ASSETS, UI/UX, MOTION STORYTELLING
+                </p>
+                <p className="sb-work-desc">Valonk, a fashion brand Cravent built.</p>
                 <Link
+                  className="sb-work-btn"
                   to="/work/$slug"
                   params={{ slug: "valonk-branding" }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary-bright transition-colors hover:text-foreground"
                 >
-                  Open the Valonk case study <ArrowRight className="h-3.5 w-3.5" />
+                  SEE THE VALONK CASE STUDY
                 </Link>
               </div>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
+            </article>
+          </div>
+        </section>
 
-      {/* Puducherry Local Spotlight Section */}
-      <Section className="border-b border-border bg-surface/30" fullScreen={false}>
-        <div className="mx-auto max-w-4xl rounded-2xl border border-border/80 bg-background/90 p-6 sm:p-10 shadow-lg">
-          <div className="flex flex-wrap items-start justify-between gap-6">
-            <div className="max-w-xl">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-                [ Studio Location ]
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-bold uppercase tracking-tight sm:text-3xl">
-                Looking for a clothing branding company near you?
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Cravent works from Puducherry. Start a conversation by call or WhatsApp. Our Senior
-                people handle the work from first brief to launch.
-              </p>
+        {/* 6. HOW WE DO IT SECTION */}
+        <section className="sb-process" id="process">
+          <div className="sb-wrap">
+            <div className="sb-process-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-blue">OUR PROCESS</p>
+                <h2 className="sb-process-title">
+                  HOW <span>WE DO IT</span>
+                </h2>
+              </div>
+              <div className="sb-rocket-wrap" aria-hidden="true">
+                <img
+                  className="sb-rocket-img"
+                  src={rocketIllustration}
+                  alt=""
+                  width={152}
+                  height={194}
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="sb-process-split">
+              <ol className="sb-process-list" onMouseLeave={() => setHoveredStep(null)}>
+                {processSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className={`sb-process-card${hoveredStep === index ? " is-active" : ""}`}
+                    onMouseEnter={() => setHoveredStep(index)}
+                    onFocus={() => setHoveredStep(index)}
+                    onBlur={() => setHoveredStep(null)}
+                    onClick={() => setHoveredStep(hoveredStep === index ? null : index)}
+                    tabIndex={0}
+                  >
+                    <span className="sb-process-num">{step.num}</span>
+                    <div className="sb-process-card-body">
+                      <h3>{step.title}</h3>
+                      <p>{step.copy}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="sb-process-preview" aria-live="polite">
+                <div className={`sb-process-default${hoveredStep !== null ? " is-hidden" : ""}`}>
+                  <img src={craventImage} alt="Cravent" />
+                </div>
+                {processSteps.map((step, index) => (
+                  <img
+                    key={step.title}
+                    src={step.image}
+                    alt={step.imageAlt}
+                    className={`sb-process-step-img${hoveredStep === index ? " is-visible" : ""}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQS SECTION */}
+        <section className="sb-faqs" id="faq">
+          <div className="sb-wrap">
+            <div className="sb-faqs-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-light">QUESTIONS</p>
+                <h2 className="sb-faqs-title">FAQS</h2>
+              </div>
+              <img
+                className="sb-faqs-comments-img sb-motion"
+                src={faqCommentsIllustration}
+                alt=""
+                aria-hidden="true"
+                width={402}
+                height={245}
+              />
+            </div>
+
+            <div className="sb-faq-list">
+              {pageFaqs.map(({ question, answer }) => (
+                <details className="sb-faq-item" key={question}>
+                  <summary>
+                    <span>{question}</span>
+                    <span className="sb-faq-plus" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p className="sb-faq-answer">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. BOTTOM CTA SECTION */}
+        <section className="sb-cta" id="contact">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-light">LET&apos;S MAKE IT HAPPEN</p>
+            <h2 className="sb-cta-title">
+              GIVE YOUR LABEL
+              <br />
+              A POINT OF VIEW
+            </h2>
+            <p className="sb-cta-desc">
+              Tell us about your collection. We will show you how to make it a brand.
+            </p>
+            <div className="sb-hero-actions">
+              <Link className="sb-btn-primary" to="/contact">
+                Book a Growth Audit
+              </Link>
               <a
-                href="https://wa.me/918778345901?text=Hello%20Cravent%20team,%20I'm%20interested%20in%20fashion%20branding"
+                className="sb-btn-outline"
+                href="https://wa.me/918778345901"
                 target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-primary-bright transition-colors hover:bg-primary hover:text-primary-foreground"
+                rel="noopener noreferrer"
               >
-                <MessageCircle className="h-4 w-4" /> WhatsApp Us
-              </a>
-              <a
-                href="tel:8778345901"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-colors hover:border-primary hover:text-primary-bright"
-              >
-                <Phone className="h-4 w-4" /> Call Studio
+                WhatsApp us, call +91 87783 45901
               </a>
             </div>
           </div>
-        </div>
-      </Section>
-
-      {/* Process Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Delivery Pipeline"
-            index="[ 05 steps ]"
-            title={<>Our process.</>}
-            lead="A disciplined, five-step delivery pipeline engineered to turn commercial opportunities into compounding assets."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Methodology
-          </span>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {processSteps.map((step, i) => (
-            <Reveal key={step.step} delay={i * 0.05} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-5 transition-all duration-300 hover:border-primary hover:bg-background hover:shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-primary-bright">
-                      {step.step}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary transition-transform duration-300 group-hover:scale-150" />
-                  </div>
-                  <div className="mt-3 h-px w-full bg-border">
-                    <div className="h-px w-1/3 bg-primary" />
-                  </div>
-                  <h3 className="mt-3 font-display text-sm font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-base">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* FAQ Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="mx-auto max-w-3xl py-6">
-          <SectionHeading
-            eyebrow="Clarity & Answers"
-            title={<>Frequently Asked Questions.</>}
-            lead="Straightforward answers about fashion, apparel, and lifestyle branding."
-            className="mb-8"
-          />
-
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={i} value={`item-${i}`} className="border-border">
-                <AccordionTrigger className="py-5 font-display text-base font-bold uppercase text-foreground hover:no-underline hover:text-primary-bright sm:text-lg">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </Section>
-
-      {/* Final CTA Section */}
-      <Section className="relative overflow-hidden" fullScreen={false}>
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-4xl py-12 text-center sm:py-20">
-          <Reveal>
-            <div className="inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-primary" />
-              <span className="eyebrow">Ready to Launch</span>
-              <span className="h-px w-8 bg-primary" />
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.06}>
-            <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-              Make your label unmistakable.
-            </h2>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-              Tell us about the label and where you want to take it. We start with a Growth Audit.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.14}>
-            <div className="mt-8 flex justify-center">
-              <Btn to="/contact" size="lg" className="shadow-[0_0_30px_rgba(37,99,235,0.4)]">
-                Book a Growth Audit
-              </Btn>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-    </>
+        </section>
+      </main>
+    </div>
   );
 }
