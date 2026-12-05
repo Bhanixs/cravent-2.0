@@ -1,546 +1,721 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { canonicalLink } from "@/lib/seo";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Btn, Reveal, Section, SectionHeading } from "@/components/site/kit";
-import { CheckCircle2, ArrowRight, ShieldCheck, Compass, Layers, PhoneCall } from "lucide-react";
-import imgRealEstate from "@/assets/showcase/industry-realestate.jpg";
-import logoArkisan from "@/assets/logos/arkisan.png";
-import logoDivyam from "@/assets/logos/divyam.png";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import heroIllustration from "@/assets/construction-hero-illustration.png";
+import servicesIllustration from "@/assets/startup-services-illustration-v2.png";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import faqCommentsIllustration from "@/assets/startup-faq-comments-v2.png";
+import arkisanImage from "@/assets/logos/arkisan-mark.png";
+import lemurianImage from "@/assets/logos/lemurian.png";
+import craventImage from "@/assets/logos/cravent.png";
+import processStep1 from "@/assets/process-construction/step-1.jpg";
+import processStep2 from "@/assets/process-construction/step-2.jpg";
+import processStep3 from "@/assets/process-construction/step-3.jpg";
+import processStep4 from "@/assets/process-construction/step-4.jpg";
+import processStep5 from "@/assets/process-construction/step-5.jpg";
+import icon1 from "@/assets/icons/construction-1.png";
+import icon2 from "@/assets/icons/construction-2.png";
+import icon3 from "@/assets/icons/construction-3.png";
+import icon4 from "@/assets/icons/construction-4.png";
+import icon5 from "@/assets/icons/construction-5.png";
+import icon6 from "@/assets/icons/construction-6.png";
+import whowe_builders from "@/assets/icons/whowe/builders.svg";
+import whowe_interior from "@/assets/icons/whowe/interior.svg";
+import whowe_architects from "@/assets/icons/whowe/architects.svg";
+import whowe_landscape from "@/assets/icons/whowe/landscape.svg";
+import whowe_materials from "@/assets/icons/whowe/materials.svg";
+import "@/styles/startup-branding.css";
 
-const title = "Branding for Construction Companies & Real Estate | Cravent";
-const description =
-  "Branding for construction companies, developers, architects and real estate agents: identity, sales material and marketing that build buyer trust.";
+interface ServiceItem {
+  title: string;
+  description: ReactNode;
+  iconSrc: string;
+}
 
-const faqs = [
+const services: ServiceItem[] = [
   {
-    q: "What does branding for a construction company include?",
-    a: "Strategy and positioning, a logo and identity system, a brand book, project and sales material, and a website. Marketing follows once the foundation is set.",
+    title: "Positioning and strategy",
+    description: "What you build or design, for whom and why you are different.",
+    iconSrc: icon1,
   },
   {
-    q: "Do you work with real estate agents as well as developers?",
-    a: "Yes. Agents and brokers need a personal identity, a consistent profile and listing presentation, and content that earns referrals. We scope that separately from a company brand.",
+    title: "Identity and brand book",
+    description: "Name, logo and a visual system your whole team can use.",
+    iconSrc: icon2,
   },
   {
-    q: "We're a small contractor. Do we need a full brand?",
-    a: "Maybe not. We start with a Growth Audit to find what holds back your enquiries, then recommend the work that fixes it. For a small contractor that often means an identity, one strong brochure and a better website.",
+    title: "Project naming and launch branding",
+    description: "Names and identities for new projects, townships and collections.",
+    iconSrc: icon3,
   },
   {
-    q: "Can you bring in leads too?",
-    a: "Yes. Marketing and Growth is one of our four disciplines, so the brand and the campaigns come from the same team.",
-  },
-];
-
-const deliverables = [
-  {
-    num: "01",
-    title: "Positioning and brand strategy",
-    desc: "Define who you build for and why a buyer picks you over the next developer.",
-    icon: Compass,
+    title: "Sales, project and portfolio material",
+    description: "Brochures, site boards, decks and portfolios that carry your standard.",
+    iconSrc: icon4,
   },
   {
-    num: "02",
-    title: "Brand identity and brand book",
-    desc: "A logo system, colour palette, typography and rules that keep each project, hoarding and brochure recognisable.",
-    icon: Layers,
+    title: "Digital marketing",
+    description: (
+      <>
+        Turn the brand into enquiries and site visits. See our{" "}
+        <Link to="/marketing-agency-construction-architecture" className="sb-service-inline-link">
+          marketing for construction and real estate
+        </Link>
+        .
+      </>
+    ),
+    iconSrc: icon5,
   },
   {
-    num: "03",
-    title: "Sales and investor material",
-    desc: "Project brochures, investor decks and 3D visualisation direction that explain a project in minutes.",
-    icon: ShieldCheck,
+    title: "Websites and systems",
+    description: (
+      <>
+        Sites, CRMs and project tools. See our{" "}
+        <Link
+          to="/web-app-development-construction-architecture"
+          className="sb-service-inline-link"
+        >
+          software for construction and real estate
+        </Link>
+        .
+      </>
+    ),
+    iconSrc: icon6,
   },
-  {
-    num: "04",
-    title: "Website and enquiry journey",
-    desc: "A site that moves visitors toward a site visit or a call, with project pages that show your standards.",
-    icon: ArrowRight,
-  },
-  {
-    num: "05",
-    title: "Marketing",
-    desc: "Search and Meta campaigns, SEO and content that bring in qualified enquiries once the brand is set.",
-    icon: CheckCircle2,
-  },
-  {
-    num: "06",
-    title: "Personal branding",
-    desc: "Identity, profile and content direction for agents, brokers and founders who sell on their own name.",
-    icon: PhoneCall,
-  },
-];
-
-const audience = [
-  "Home builders and contractors",
-  "Boutique and architecture-led developers",
-  "Sustainability-first developers",
-  "Branded-residence and hospitality-linked developers",
-  "Design-led commercial and workspace owners",
-  "Architects and interior firms",
-  "Real estate agents and brokers",
 ];
 
 const processSteps = [
   {
-    step: "01",
-    title: "Understand",
-    body: "We study your projects, buyers and competitors, and trace how enquiries reach you today.",
+    num: "1.",
+    title: "UNDERSTAND",
+    copy: "Your work, clients and competitors.",
+    image: processStep1,
+    imageAlt: "Reviewing construction plans and site details",
   },
   {
-    step: "02",
-    title: "Define",
-    body: "We choose the position you can own and set the scope that proves it.",
+    num: "2.",
+    title: "DEFINE",
+    copy: "The positioning and the proof you can show.",
+    image: processStep2,
+    imageAlt: "Architectural materials and drawings laid out for positioning work",
   },
   {
-    step: "03",
-    title: "Build",
-    body: "We produce the identity, brand book, sales material and website.",
+    num: "3.",
+    title: "BUILD",
+    copy: "Identity, material and templates.",
+    image: processStep3,
+    imageAlt: "Brand identity applied to construction sales material",
   },
   {
-    step: "04",
-    title: "Launch",
-    body: "We take the brand to buyers through campaigns, channel partners and your sales team.",
+    num: "4.",
+    title: "LAUNCH",
+    copy: "Roll out across site, print and digital.",
+    image: processStep4,
+    imageAlt: "Completed building project showing the brand on site",
   },
   {
-    step: "05",
-    title: "Improve",
-    body: "We review your enquiries, find what buyers respond to and refine the work.",
+    num: "5.",
+    title: "IMPROVE",
+    copy: "Refine as projects and enquiries grow.",
+    image: processStep5,
+    imageAlt: "Team reviewing project progress and enquiries",
   },
 ];
 
-const structuredData = [
+const pageFaqs = [
   {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Cravent",
-    url: "https://cravent.in/industries/construction-branding-agency",
-    description,
-    telephone: "+91 87783 45901",
-    email: "info@cravent.in",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Puducherry",
-      addressCountry: "IN",
-    },
-    serviceType: "Branding for Construction Companies & Real Estate",
+    question: "What does branding for a construction or real estate company include?",
+    answer:
+      "Strategy and positioning, a logo and identity system, a brand book, project and sales material, and a website. Marketing follows once the foundation is set.",
   },
   {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
+    question: "Do you work with architects and interior designers?",
+    answer:
+      "Yes. Architects, interior designers and decorators need a portfolio that shows how they think. We build identities, portfolio material and websites for design practices as well as builders.",
+  },
+  {
+    question: "Can you brand a stone, tile or material supplier?",
+    answer:
+      "Yes. Lemurian Designers, a stone design company, is one of our clients. Suppliers need catalogues, showroom material and a website that architects and buyers trust.",
+  },
+  {
+    question: "Can you name and brand a new project or township?",
+    answer:
+      "Yes. We name projects, townships and collections, then build the identity, hoardings, brochures and launch material around the name.",
+  },
+  {
+    question: "We are a small contractor. Is this for us?",
+    answer:
+      "Maybe not all of it. We start with a Growth Audit to find what holds back your enquiries, then recommend the work that fixes it. For a small contractor that often means an identity, one strong brochure and a better website.",
+  },
+  {
+    question: "Do you work outside Puducherry?",
+    answer:
+      "Yes. We are based in Puducherry and work with builders, developers, architects and suppliers across India.",
   },
 ];
+
+const sectionLinks = [
+  { id: "challenge", label: "The challenge", href: "#challenge" },
+  { id: "services", label: "Our services", href: "#services" },
+  { id: "who-we-work-with", label: "Who we work with", href: "#who-we-work-with" },
+  { id: "work", label: "Our work", href: "#work" },
+  { id: "process", label: "Our process", href: "#process" },
+];
+
+const pageTitle = "Branding for Construction, Real Estate & Architecture | Cravent";
+const pageDescription =
+  "Cravent builds brands for builders, developers, architects, interior and exterior design firms and material suppliers. We make the quality of your work visible before anyone meets you.";
 
 export const Route = createFileRoute("/industries_/construction-branding-agency")({
+  component: ConstructionBrandingPage,
   head: () => ({
-    links: [canonicalLink("/industries/construction-branding-agency")],
     meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
+      { title: pageTitle },
+      { name: "description", content: pageDescription },
+      { property: "og:title", content: pageTitle },
+      { property: "og:description", content: pageDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "/industries/construction-branding-agency" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [
+      { rel: "canonical", href: "/industries/construction-branding-agency" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Cravent",
+          description: pageDescription,
+          serviceType: "Construction, real estate and architecture branding",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: pageFaqs.map(({ question, answer }) => ({
+            "@type": "Question",
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
+          })),
+        }),
+      },
+    ],
   }),
-  component: ConstructionBrandingPage,
 });
 
 function ConstructionBrandingPage() {
-  const scrollToProof = () => {
-    const el = document.getElementById("proof");
-    el?.scrollIntoView({ behavior: "smooth" });
-  };
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [activeSectionId, setActiveSectionId] = useState<string>("challenge");
+  const [navMenuOpen, setNavMenuOpen] = useState(false);
+  const jumpBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handlePointerDown = (e: MouseEvent) => {
+      if (jumpBarRef.current && !jumpBarRef.current.contains(e.target as Node)) {
+        setNavMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setNavMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = sectionLinks
+      .map((s) => document.getElementById(s.id))
+      .filter((el): el is HTMLElement => el !== null);
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActiveSectionId(visible.target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const activeSection =
+    sectionLinks.find((s) => s.id === activeSectionId) ?? sectionLinks[0]!;
+  const otherSections = sectionLinks.filter((s) => s.id !== activeSection.id);
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <div className="startup-page" id="top">
+      <div className="sb-jump-bar-wrap" ref={jumpBarRef}>
+        <nav className="sb-jump-bar sb-jump-bar--desktop" aria-label="On this page">
+          {sectionLinks.map((sec) => (
+            <a key={sec.id} className="sb-jump-pill" href={sec.href}>
+              {sec.label}
+            </a>
+          ))}
+        </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border bg-background pt-32 pb-20 md:pt-40 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 md:px-10">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-            <div>
-              <Reveal>
-                <div className="flex items-center gap-3">
-                  <span className="h-px w-8 bg-primary" />
-                  <span className="eyebrow">Construction & Real Estate</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    [ Sector Specialization ]
-                  </span>
-                </div>
-              </Reveal>
+        <nav className="sb-jump-bar sb-jump-bar--mobile" aria-label="On this page">
+          <a
+            className="sb-jump-pill"
+            href={activeSection.href}
+            onClick={() => setNavMenuOpen(false)}
+          >
+            {activeSection.label}
+          </a>
+          <button
+            type="button"
+            className={`sb-jump-toggle${navMenuOpen ? " is-open" : ""}`}
+            aria-expanded={navMenuOpen}
+            aria-haspopup="menu"
+            aria-label="Select another section"
+            onClick={() => setNavMenuOpen((prev) => !prev)}
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+        </nav>
 
-              <Reveal delay={0.06}>
-                <h1 className="mt-4 font-display text-[clamp(2rem,4.5vw,3.75rem)] font-bold uppercase leading-[1.08] tracking-tight">
-                  Branding for construction companies that earns buyer trust before the site visit.
-                </h1>
-              </Reveal>
+        {navMenuOpen && (
+          <div className="sb-jump-dropdown" role="menu" aria-label="Other sections">
+            {otherSections.map((sec) => (
+              <a
+                key={sec.id}
+                role="menuitem"
+                className="sb-jump-dropdown-item"
+                href={sec.href}
+                onClick={() => {
+                  setActiveSectionId(sec.id);
+                  setNavMenuOpen(false);
+                }}
+              >
+                {sec.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
 
-              <Reveal delay={0.1}>
-                <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-                  Cravent creates brand identities and marketing for construction companies,
-                  developers, architects, interior firms and real estate agents. Your brand should
-                  look as dependable as your work.
+      <main>
+        {/* 1. HERO SECTION */}
+        <section className="sb-hero" aria-labelledby="page-title">
+          <div className="sb-wrap">
+            <div className="sb-hero-grid sb-hero-grid--hospitality">
+              <div className="sb-hero-copy--hospitality">
+                <p className="sb-hero-eyebrow">
+                  BRANDING FOR CONSTRUCTION, REAL ESTATE AND DESIGN · PUDUCHERRY &amp; INDIA
                 </p>
-              </Reveal>
-
-              <Reveal delay={0.14}>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <Btn to="/contact" size="md">
+                <h1 className="sb-hero-title" id="page-title">
+                  EARN BUYER TRUST
+                  <br />
+                  BEFORE THE SITE VISIT
+                </h1>
+                <p className="sb-hero-desc">
+                  Cravent builds brands for builders, developers, architects, interior and exterior
+                  design firms and material suppliers. We make the quality of your work visible
+                  before anyone meets you.
+                </p>
+                <div className="sb-hero-actions">
+                  <Link className="sb-btn-primary" to="/contact">
                     Book a Growth Audit
-                  </Btn>
-                  <Btn onClick={scrollToProof} variant="outline" size="md">
-                    See Arkisan and Divyam
-                  </Btn>
+                  </Link>
+                  <a className="sb-btn-outline" href="#work">
+                    See our work
+                  </a>
                 </div>
-              </Reveal>
+              </div>
+
+              <div className="sb-hero-illustration sb-hero-illustration--hospitality">
+                <img
+                  className="sb-motion"
+                  src={heroIllustration}
+                  alt="A builder holding up a brand board with the Cravent mark"
+                  width={928}
+                  height={928}
+                  fetchPriority="high"
+                />
+              </div>
             </div>
 
-            <div className="relative">
-              <Reveal delay={0.16}>
-                <div className="relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-2 shadow-2xl">
-                  <img
-                    src={imgRealEstate}
-                    alt="Construction & Real Estate Branding Showcase"
-                    className="h-[340px] w-full rounded-xl object-cover sm:h-[420px]"
-                  />
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl border border-border/80 bg-background/90 p-4 backdrop-blur-md">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-primary-bright">
-                        Architectural Verification
-                      </p>
-                      <p className="mt-0.5 font-display text-sm font-bold uppercase tracking-tight text-foreground">
-                        Built For High-Ticket Trust
-                      </p>
-                    </div>
-                    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase text-primary-bright">
-                      Tier 1 Quality
-                    </span>
+            <div className="sb-marquee-box" aria-label="Agency highlights">
+              <div className="sb-marquee-track">
+                {[0, 1].map((dup) => (
+                  <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
+                    <span>BASED IN PUDUCHERRY</span>
+                    <span>•</span>
+                    <span>WORKING ACROSS INDIA</span>
+                    <span>•</span>
+                    <span>ARKISAN AND LEMURIAN DESIGNERS CASE STUDIES</span>
+                    <span>•</span>
+                    <span>BRAND, MARKETING AND TECHNOLOGY IN ONE TEAM</span>
+                    <span>•</span>
                   </div>
-                </div>
-              </Reveal>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Problem / Insight Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Market Reality"
-            title={<>Buyers can&apos;t inspect your standards.</>}
-            className="mb-8"
-          />
-          <div className="grid gap-6 text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-            <Reveal delay={0.08}>
-              <p>
-                A person choosing a builder or a home commits a large sum from a distance. They
-                can&apos;t test your standards, so they study what you show them: how clearly you
-                describe your work, whether your brochure matches your website, whether your name
-                looks like it will outlast the project.
-              </p>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <p>
-                Many construction and property brands give buyers little to go on. An old logo, a
-                brochure that differs from the website and site photos with no story leave buyers
-                guessing about work that may be excellent.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </Section>
+        {/* 2. THE CHALLENGE SECTION */}
+        <section className="sb-challenge" id="challenge">
+          <div className="sb-wrap">
+            <div className="sb-challenge-header" style={{ gridTemplateColumns: "1fr" }}>
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-blue">THE CHALLENGE</p>
+                <h2 className="sb-challenge-title">
+                  BUYERS CAN&apos;T INSPECT YOUR STANDARDS
+                  <span className="sb-challenge-title-accent">SO THEY JUDGE YOUR BRAND</span>
+                </h2>
+                <p className="sb-challenge-intro" style={{ maxWidth: "680px" }}>
+                  A home, a design or a building is a big, slow decision. Clients look for proof
+                  of quality and honesty before they ever visit.
+                </p>
+              </div>
+            </div>
 
-      {/* Deliverables Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Deliverables & Systems"
-            index="[ 06 disciplines ]"
-            title={<>What we build.</>}
-            lead="Comprehensive brand architecture built specifically for property developers, builders, and real estate professionals."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Systematic Scope
-          </span>
-        </div>
+            <div className="sb-challenge-stage">
+              <svg
+                className="sb-squiggle-left"
+                viewBox="0 0 110 70"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M8 58c16-4 24-22 14-28-9-5-14 9-2 13 15 5 30-13 22-24-7-9-17 4-6 12 13 9 32-8 28-23" />
+              </svg>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {deliverables.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <Reveal key={item.num} delay={i * 0.05} className="h-full">
-                <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-surface/30 p-6 transition-all duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-primary-bright">
-                        {item.num}
-                      </span>
-                      <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary-bright" />
-                    </div>
-                    <div className="mt-4 h-px w-full bg-border">
-                      <div className="h-px w-1/4 bg-primary transition-all duration-300 group-hover:w-full" />
-                    </div>
-                    <h3 className="mt-4 font-display text-base font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-lg">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {item.desc}
+              <svg
+                className="sb-squiggle-right"
+                viewBox="0 0 110 70"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M10 12c4 16 22 24 28 14 5-9-9-14-13-2-5 15 13 30 24 22 9-7-4-17-12-6-9 13 8 32 23 28" />
+              </svg>
+
+              <div className="sb-challenge-grid">
+                <article className="sb-challenge-card sb-challenge-card--1">
+                  <span className="sb-challenge-num">1.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>Strong work, weak presentation</h3>
+                    <p>Good projects hidden behind dated brochures and sites.</p>
+                  </div>
+                </article>
+
+                <article className="sb-challenge-card sb-challenge-card--3">
+                  <span className="sb-challenge-num">3.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>Hard to stand out</h3>
+                    <p>
+                      Many firms say &quot;quality&quot; and &quot;trust&quot;; few show what
+                      makes them different.
                     </p>
                   </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Section>
+                </article>
 
-      {/* Target Audience Section */}
-      <Section className="border-b border-border bg-surface/10" fullScreen={false}>
-        <div className="mx-auto max-w-4xl py-6">
-          <SectionHeading
-            eyebrow="Client Alignment"
-            title={<>Who this is for.</>}
-            lead="Tailored brand systems built for companies where project credibility drives high-value commitments."
-            className="mb-8"
-          />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {audience.map((item, i) => (
-              <Reveal key={item} delay={i * 0.04}>
-                <div className="flex items-center gap-3 rounded-lg border border-border/80 bg-background/80 p-4 transition-all duration-300 hover:border-primary">
-                  <div className="h-2 w-2 rounded-full bg-primary" />
-                  <span className="font-sans text-sm font-medium text-foreground">{item}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </Section>
-
-      {/* Proof From Our Work */}
-      <Section id="proof" className="border-b border-border" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Verified Evidence"
-            title={<>Proof from our work.</>}
-            lead="Real brand systems engineered for architecture, luxury spaces, and precision home construction."
-          />
-          <Btn to="/work" variant="outline" size="md">
-            All Case Studies
-          </Btn>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {/* Arkisan */}
-          <Reveal delay={0.05}>
-            <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
-              <div>
-                <div className="flex flex-col gap-4 md:flex-row md:items-center">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={logoArkisan}
-                      alt="Arkisan Logo"
-                      className="h-10 w-auto object-contain brightness-95"
-                    />
-                    <div>
-                      <h3 className="font-display text-xl font-bold uppercase tracking-tight text-foreground">
-                        Arkisan
-                      </h3>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Home Construction & Engineering
-                      </p>
-                    </div>
+                <article className="sb-challenge-card sb-challenge-card--2">
+                  <span className="sb-challenge-num">2.</span>
+                  <div className="sb-challenge-card-body">
+                    <h3>One firm, many looks</h3>
+                    <p>Cards, site boards, decks and social look unrelated.</p>
                   </div>
+                </article>
+              </div>
+            </div>
 
-                  <span className="self-start rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright md:ml-auto md:self-center">
-                    Branding
+            <div className="sb-challenge-banner">
+              <strong>SHOW THE STANDARD.</strong>{" "}
+              <span>MAKE IT CONSISTENT. KEEP IT SIMPLE.</span>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. WHAT WE DO SECTION */}
+        <section className="sb-services" id="services">
+          <div className="sb-wrap">
+            <div className="sb-services-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-light">OUR SERVICES</p>
+                <h2 className="sb-services-title">WHAT WE DO</h2>
+              </div>
+              <img
+                className="sb-services-illustration sb-motion"
+                src={servicesIllustration}
+                alt=""
+                aria-hidden="true"
+                width={382}
+                height={382}
+              />
+            </div>
+
+            <div className="sb-services-grid">
+              {services.map((service) => (
+                <article className="sb-service-card" key={service.title}>
+                  <div className="sb-service-card-top">
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
+                  </div>
+                  <div className="sb-service-icon-box" aria-hidden="true">
+                    <img src={service.iconSrc} alt="" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. WHO WE WORK WITH SECTION */}
+        <section className="sb-whowe" id="who-we-work-with">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-blue">WHO WE WORK WITH</p>
+            <h2 className="sb-whowe-title">WHO WE WORK WITH</h2>
+
+            <div className="sb-whowe-rows">
+              <div className="sb-whowe-row">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_builders} alt="" width={48} height={48} />
                   </span>
+                  <span>Builders and developers</span>
                 </div>
 
-                <div className="mt-6 h-px w-full bg-border" />
-
-                <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Arkisan builds homes around engineering precision, transparency and ethical
-                  practice. We created its brand identity and visual direction to bring structure
-                  and reliability to home building in India.
-                </p>
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_interior} alt="" width={48} height={48} />
+                  </span>
+                  <span>Interior designers and decorators</span>
+                </div>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-border/60">
+              <div className="sb-whowe-row sb-whowe-row--center">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_architects} alt="" width={48} height={48} />
+                  </span>
+                  <span>Architects and design consultancies</span>
+                </div>
+              </div>
+
+              <div className="sb-whowe-row">
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_landscape} alt="" width={48} height={48} />
+                  </span>
+                  <span>Exterior, facade and landscape firms</span>
+                </div>
+
+                <div className="sb-whowe-pill">
+                  <span className="sb-whowe-pill-icon" aria-hidden="true">
+                    <img src={whowe_materials} alt="" width={48} height={48} />
+                  </span>
+                  <span>Stone, tile and building-material suppliers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. OUR WORK SECTION */}
+        <section className="sb-work" id="work">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-light">OUR WORK</p>
+            <h2 className="sb-work-title">OUR WORK</h2>
+
+            <article className="sb-work-featured sb-work-featured--reversed">
+              <div className="sb-work-logo-box">
+                <img
+                  className="sb-work-logo-erthaloka"
+                  style={{ maxWidth: "260px" }}
+                  src={arkisanImage}
+                  alt="Arkisan logo"
+                />
+              </div>
+              <div>
+                <h3 className="sb-work-card-title">ARKISAN</h3>
+                <p className="sb-work-tags">
+                  STRATEGY, LOGO, IDENTITY, DIGITAL ASSETS, UI/UX, MOTION STORYTELLING
+                </p>
+                <p className="sb-work-desc">
+                  Arkisan, an identity built around engineering precision and transparency for a
+                  home construction and engineering firm.
+                </p>
                 <Link
+                  className="sb-work-btn"
                   to="/work/$slug"
                   params={{ slug: "arkisan-branding" }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary-bright transition-colors hover:text-foreground"
                 >
-                  Open the Arkisan case study <ArrowRight className="h-3.5 w-3.5" />
+                  SEE THE ARKISAN CASE STUDY
                 </Link>
               </div>
-            </div>
-          </Reveal>
+            </article>
 
-          {/* Divyam */}
-          <Reveal delay={0.1}>
-            <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
+            <article className="sb-work-featured">
               <div>
-                <div className="flex flex-col gap-4 md:flex-row md:items-center">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={logoDivyam}
-                      alt="Divyam Logo"
-                      className="h-10 w-auto object-contain brightness-95"
-                    />
-                    <div>
-                      <h3 className="font-display text-xl font-bold uppercase tracking-tight text-foreground">
-                        Divyam
-                      </h3>
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                        Architecture & Luxury Spaces
-                      </p>
-                    </div>
-                  </div>
-                  <span className="self-start rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase text-primary-bright md:ml-auto md:self-center">
-                    Branding & PR
-                  </span>
-                </div>
-
-                <div className="mt-6 h-px w-full bg-border" />
-
-                <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Divyam represents high-end architectural living and modern craftsmanship. Cravent
-                  crafted a refined visual identity and comprehensive brand book that articulates
-                  the harmony between modern minimalism and timeless Indian architectural materials.
+                <h3 className="sb-work-card-title">LEMURIAN DESIGNERS</h3>
+                <p className="sb-work-desc">
+                  A stone design company that also does some interior and exterior work.
                 </p>
-              </div>
-
-              <div className="mt-8 pt-4 border-t border-border/60">
-                <Link
-                  to="/work/$slug"
-                  params={{ slug: "divyam-branding" }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-primary-bright transition-colors hover:text-foreground"
-                >
-                  Open the Divyam case study <ArrowRight className="h-3.5 w-3.5" />
+                {/* shortcut: no Lemurian case study page exists yet, link to /work/$slug once it does */}
+                <Link className="sb-work-btn" to="/work">
+                  SEE THE LEMURIAN DESIGNERS CASE STUDY
                 </Link>
               </div>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* Process Section */}
-      <Section className="border-b border-border bg-surface/20" fullScreen={false}>
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-border/80">
-          <SectionHeading
-            eyebrow="Delivery Pipeline"
-            index="[ 05 steps ]"
-            title={<>Our process.</>}
-            lead="A disciplined, five-step delivery pipeline engineered to turn commercial opportunities into compounding assets."
-          />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-primary-bright">
-            Methodology
-          </span>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {processSteps.map((step, i) => (
-            <Reveal key={step.step} delay={i * 0.05} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-5 transition-all duration-300 hover:border-primary hover:bg-background hover:shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-primary-bright">
-                      {step.step}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary transition-transform duration-300 group-hover:scale-150" />
-                  </div>
-                  <div className="mt-3 h-px w-full bg-border">
-                    <div className="h-px w-1/3 bg-primary" />
-                  </div>
-                  <h3 className="mt-3 font-display text-sm font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-base">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.body}</p>
-                </div>
+              <div className="sb-work-logo-box">
+                <img
+                  className="sb-work-logo-erthaloka"
+                  style={{ maxWidth: "180px" }}
+                  src={lemurianImage}
+                  alt="Lemurian Designers logo"
+                />
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
+            </article>
+          </div>
+        </section>
 
-      {/* FAQ Section */}
-      <Section className="border-b border-border" fullScreen={false}>
-        <div className="mx-auto max-w-3xl py-6">
-          <SectionHeading
-            eyebrow="Clarity & Answers"
-            title={<>Frequently Asked Questions.</>}
-            lead="Straightforward answers about our construction and real estate branding practice."
-            className="mb-8"
-          />
-
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
-              <AccordionItem key={i} value={`item-${i}`} className="border-border">
-                <AccordionTrigger className="py-5 font-display text-base font-bold uppercase text-foreground hover:no-underline hover:text-primary-bright sm:text-lg">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </Section>
-
-      {/* Final CTA Section */}
-      <Section className="relative overflow-hidden" fullScreen={false}>
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-30" />
-        <div className="relative mx-auto max-w-4xl py-12 text-center sm:py-20">
-          <Reveal>
-            <div className="inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-primary" />
-              <span className="eyebrow">Ready to Build</span>
-              <span className="h-px w-8 bg-primary" />
+        {/* 6. HOW WE DO IT SECTION */}
+        <section className="sb-process" id="process">
+          <div className="sb-wrap">
+            <div className="sb-process-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-blue">OUR PROCESS</p>
+                <h2 className="sb-process-title">
+                  HOW <span>WE DO IT</span>
+                </h2>
+              </div>
+              <div className="sb-rocket-wrap" aria-hidden="true">
+                <img
+                  className="sb-rocket-img"
+                  src={rocketIllustration}
+                  alt=""
+                  width={152}
+                  height={194}
+                />
+              </div>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.06}>
-            <h2 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-              Build a brand as solid as your work.
+            <div className="sb-process-split">
+              <ol className="sb-process-list" onMouseLeave={() => setHoveredStep(null)}>
+                {processSteps.map((step, index) => (
+                  <li
+                    key={step.title}
+                    className={`sb-process-card${hoveredStep === index ? " is-active" : ""}`}
+                    onMouseEnter={() => setHoveredStep(index)}
+                    onFocus={() => setHoveredStep(index)}
+                    onBlur={() => setHoveredStep(null)}
+                    onClick={() => setHoveredStep(hoveredStep === index ? null : index)}
+                    tabIndex={0}
+                  >
+                    <span className="sb-process-num">{step.num}</span>
+                    <div className="sb-process-card-body">
+                      <h3>{step.title}</h3>
+                      <p>{step.copy}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="sb-process-preview" aria-live="polite">
+                <div className={`sb-process-default${hoveredStep !== null ? " is-hidden" : ""}`}>
+                  <img src={craventImage} alt="Cravent" />
+                </div>
+                {processSteps.map((step, index) => (
+                  <img
+                    key={step.title}
+                    src={step.image}
+                    alt={step.imageAlt}
+                    className={`sb-process-step-img${hoveredStep === index ? " is-visible" : ""}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FAQS SECTION */}
+        <section className="sb-faqs" id="faq">
+          <div className="sb-wrap">
+            <div className="sb-faqs-header">
+              <div>
+                <p className="sb-eyebrow sb-eyebrow-light">QUESTIONS</p>
+                <h2 className="sb-faqs-title">FAQS</h2>
+              </div>
+              <img
+                className="sb-faqs-comments-img sb-motion"
+                src={faqCommentsIllustration}
+                alt=""
+                aria-hidden="true"
+                width={402}
+                height={245}
+              />
+            </div>
+
+            <div className="sb-faq-list">
+              {pageFaqs.map(({ question, answer }) => (
+                <details className="sb-faq-item" key={question}>
+                  <summary>
+                    <span>{question}</span>
+                    <span className="sb-faq-plus" aria-hidden="true">
+                      +
+                    </span>
+                  </summary>
+                  <p className="sb-faq-answer">{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 8. BOTTOM CTA SECTION */}
+        <section className="sb-cta" id="contact">
+          <div className="sb-wrap">
+            <p className="sb-eyebrow sb-eyebrow-light">LET&apos;S MAKE IT HAPPEN</p>
+            <h2 className="sb-cta-title">
+              MAKE YOUR STANDARD
+              <br />
+              VISIBLE
             </h2>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base md:text-lg">
-              Tell us about your projects and where enquiries stall. We start with a Growth Audit.
+            <p className="sb-cta-desc">
+              Tell us what you build or design. We will show you how to earn trust faster.
             </p>
-          </Reveal>
-
-          <Reveal delay={0.14}>
-            <div className="mt-8 flex justify-center">
-              <Btn to="/contact" size="lg" className="shadow-[0_0_30px_rgba(37,99,235,0.4)]">
+            <div className="sb-hero-actions">
+              <Link className="sb-btn-primary" to="/contact">
                 Book a Growth Audit
-              </Btn>
+              </Link>
+              <a
+                className="sb-btn-outline"
+                href="https://wa.me/918778345901"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us, call +91 87783 45901
+              </a>
             </div>
-          </Reveal>
-        </div>
-      </Section>
-    </>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
