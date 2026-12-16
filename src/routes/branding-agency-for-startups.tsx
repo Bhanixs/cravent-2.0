@@ -1,159 +1,24 @@
-﻿import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import heroIllustration from "@/assets/startup-hero-illustration.png";
-import servicesIllustration from "@/assets/startup-services-illustration-v2.png";
-import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
-import faqCommentsIllustration from "@/assets/startup-faq-comments-v2.png";
-import erthalokaImage from "@/assets/logos/erthaloka2.png";
-import mofraImage from "@/assets/logos/mofra.png";
-import craventImage from "@/assets/logos/cravent.png";
-import processStep1 from "@/assets/process/step-1.jpg";
-import processStep2 from "@/assets/process/step-2.jpg";
-import processStep3 from "@/assets/process/step-3.jpg";
-import processStep4 from "@/assets/process/step-4.jpg";
-import processStep5 from "@/assets/process/step-5.jpg";
-import iconStartup1 from "@/assets/icons/startup-1.png";
-import iconStartup2 from "@/assets/icons/startup-2.png";
-import iconStartup3 from "@/assets/icons/startup-3.png";
-import iconStartup4 from "@/assets/icons/startup-4.png";
-import iconStartup5 from "@/assets/icons/startup-5.png";
-import iconStartup6 from "@/assets/icons/startup-6.png";
-import whowe_sprout from "@/assets/icons/whowe/sprout.svg";
-import whowe_graph_bar_increase from "@/assets/icons/whowe/graph-bar-increase.svg";
-import whowe_startup from "@/assets/icons/whowe/startup.svg";
-import whowe_screen from "@/assets/icons/whowe/screen.svg";
-import whowe_archive_box from "@/assets/icons/whowe/archive-box.svg";
-import "@/styles/startup-branding.css";
-
-interface ServiceItem {
-  title: string;
-  description: ReactNode;
-  iconSrc: string;
-}
-
-const services: ServiceItem[] = [
-  {
-    title: "Brand strategy and positioning",
-    description:
-      "The one clear idea, audience and message that make your startup easy to remember and easy to explain.",
-    iconSrc: iconStartup1,
-  },
-  {
-    title: "Logo and brand identity",
-    description:
-      "A logo system with colour, typography and guidelines your team can use without calling us.",
-    iconSrc: iconStartup2,
-  },
-  {
-    title: "Pitch deck and investor material",
-    description:
-      "A deck that explains the business, the market and the ask the way investors read them.",
-    iconSrc: iconStartup3,
-  },
-  {
-    title: "Website and product UI/UX design",
-    description:
-      "Sites and product screens designed to turn visitors into sign-ups, demos and enquiries.",
-    iconSrc: iconStartup4,
-  },
-  {
-    title: "Launch marketing",
-    description: (
-      <>
-        Campaigns that win your first customers. See our{" "}
-        <Link to="/marketing-agency-startups" className="sb-service-inline-link">
-          digital marketing agency for startups
-        </Link>
-        .
-      </>
-    ),
-    iconSrc: iconStartup5,
-  },
-  {
-    title: "Product and systems build",
-    description: (
-      <>
-        Websites, apps, CRM and ERP built on your brand. See our{" "}
-        <Link to="/web-app-development-startups" className="sb-service-inline-link">
-          software development company for startups
-        </Link>
-        .
-      </>
-    ),
-    iconSrc: iconStartup6,
-  },
-];
-
-const processSteps = [
-  {
-    num: "1.",
-    title: "UNDERSTAND",
-    copy: "We study your product, customers, market and competitors before drawing anything.",
-    image: processStep1,
-    imageAlt: "Team analyzing market research, customer data, and competitor insights",
-  },
-  {
-    num: "2.",
-    title: "DEFINE",
-    copy: "We set your position and the smallest believable brand for your stage.",
-    image: processStep2,
-    imageAlt: "Strategists mapping brand foundation and positioning elements on a board",
-  },
-  {
-    num: "3.",
-    title: "BUILD",
-    copy: "Identity, website, pitch material and launch assets, built as one system.",
-    image: processStep3,
-    imageAlt: "Brand identity guidelines, colour palettes, and collateral laid out together",
-  },
-  {
-    num: "4.",
-    title: "LAUNCH",
-    copy: "We take it to customers, investors and partners.",
-    image: processStep4,
-    imageAlt: "Founder presenting a startup pitch deck to investors and partners",
-  },
-  {
-    num: "5.",
-    title: "IMPROVE",
-    copy: "We review results and refine what works.",
-    image: processStep5,
-    imageAlt: "Product and marketing team reviewing launch metrics and refining UI",
-  },
-];
-
-const pageFaqs = [
-  {
-    question: "What does a branding agency for startups do?",
-    answer:
-      "It defines how your company is positioned, then designs the identity and materials that express it: messaging, logo system, pitch deck, website and launch campaigns. Cravent also connects marketing and technology so the brand works in sales, not just on slides.",
-  },
-  {
-    question: "When should a startup invest in branding?",
-    answer:
-      "Before the first investor meeting or public launch, because people form their first impression then. Start with the foundation and add the rest as you grow.",
-  },
-  {
-    question: "Can we start with the identity alone?",
-    answer:
-      "Yes. Many startups begin with positioning, identity and a website, then add marketing and systems later. A Growth Audit shows the right order.",
-  },
-  {
-    question: "How is Cravent different from a freelancer or a design studio?",
-    answer:
-      "One team covers brand, marketing, strategy and technology, so you brief once and tell your story once.",
-  },
-  {
-    question: "How much does startup branding cost in India?",
-    answer:
-      "Scope and cost depend on your stage. A pre-launch seed startup needs positioning, identity and a launch site rather than an enterprise rebrand. We start with a Growth Audit and scope only what your current stage needs.",
-  },
-  {
-    question: "Do you work with startups outside Puducherry?",
-    answer:
-      "Yes. We are based in Puducherry (Pondicherry) and work with startups across Bengaluru, Chennai, Mumbai, Delhi NCR and remote teams worldwide.",
-  },
-];
+﻿import { createFileRoute } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { audiences, faqs, problems, projects, services } from "@/components/startup-branding/data";
+import { figmaAssets } from "@/components/startup-branding/figma-assets";
+import {
+  CommentsArt,
+  HeroArt,
+  PitchArt,
+  RocketArt,
+} from "@/components/startup-branding/figma-art";
+import {
+  AuditButton,
+  ContactButton,
+  FaqList,
+  ProcessSteps,
+  SectionNav,
+  Ticker,
+  WorkButton,
+} from "@/components/startup-branding/interactions";
+import { RockingCard } from "@/components/startup-branding/rocking-card";
+import "@/styles/startup-branding-page.css";
 
 const pageTitle = "Branding Agency for Startups: Identity to Launch | Cravent";
 const pageDescription =
@@ -194,7 +59,7 @@ export const Route = createFileRoute("/branding-agency-for-startups")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: pageFaqs.map(({ question, answer }) => ({
+          mainEntity: faqs.map(({ question, answer }) => ({
             "@type": "Question",
             name: question,
             acceptedAnswer: { "@type": "Answer", text: answer },
@@ -205,536 +70,227 @@ export const Route = createFileRoute("/branding-agency-for-startups")({
   }),
 });
 
-const sectionLinks = [
-  { id: "challenge", label: "The challenge", href: "#challenge" },
-  { id: "services", label: "Our services", href: "#services" },
-  { id: "who-we-work-with", label: "Who we work with", href: "#who-we-work-with" },
-  { id: "work", label: "Our work", href: "#work" },
-  { id: "process", label: "Our process", href: "#process" },
-];
+function SectionHeading({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="section-heading">
+      <p className="eyebrow">{label}</p>
+      <h2>{children}</h2>
+    </div>
+  );
+}
+
+function Hero() {
+  const ticker =
+    "Based in Puducherry · Working with startups across India · Senior-led · Branding, marketing and technology in one team ·";
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="frame">
+        <div className="hero-copy">
+          <p className="hero-label">Branding agency for startups · Puducherry &amp; India</p>
+          <h1 id="hero-title" className="hero-title">
+            <span>Make your startup brand</span> <br className="desktop-break" />
+            <span>impossible to ignore</span>
+          </h1>
+          <p className="hero-summary">
+            Investors, customers and early hires judge a startup in seconds. Cravent, a branding
+            agency based in Puducherry (Pondicherry), builds the positioning, identity, pitch deck,
+            website and launch plan that make founders look as ready as their product is, wherever
+            they are. Senior people do the work on every project.
+          </p>
+          <div className="actions">
+            <AuditButton />
+            <a className="action action-outline" href="#work">
+              See our work
+            </a>
+          </div>
+        </div>
+        <HeroArt />
+        <Ticker text={ticker} />
+      </div>
+    </section>
+  );
+}
+
+function Challenge() {
+  return (
+    <section className="challenge" id="challenge">
+      <div className="frame">
+        <SectionHeading label="The challenge">
+          Your product runs
+          <br />
+          <em>ahead of your brand</em>
+        </SectionHeading>
+        <p className="challenge-summary">
+          Customers, investors, partners and first hires judge a startup by its name, logo and
+          website before they ever use the product. Generic branding makes a good idea look
+          unfinished. Spending too much too early burns runway before the market has validated you.
+        </p>
+        <img
+          src={figmaAssets.spiralLeft}
+          alt=""
+          width={165}
+          height={60}
+          className="spiral spiral-left"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={figmaAssets.spiralRight}
+          alt=""
+          width={165}
+          height={60}
+          className="spiral spiral-right"
+          loading="lazy"
+          decoding="async"
+        />
+        <ol className="problems">
+          {problems.map(([title, description], index) => (
+            <RockingCard key={title}>
+              <span className="problem-number" aria-hidden="true">
+                {index + 1}.
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </RockingCard>
+          ))}
+        </ol>
+        <p className="challenge-banner">
+          Diagnose first, then build only the brand your stage needs, with
+          <br className="desktop-break" /> branding, marketing and technology in one connected
+          practice.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section className="services dark-section" id="services">
+      <div className="frame">
+        <SectionHeading label="Our services">What we do</SectionHeading>
+        <PitchArt />
+        <ul className="service-grid">
+          {services.map(({ title, description, icon }, index) => (
+            <li className="service-card" key={title}>
+              <div className="service-card-surface">
+                <div className="service-copy">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+                <div className={`service-icon${index === 0 ? " service-icon-original" : ""}`}>
+                  <img
+                    src={icon}
+                    alt=""
+                    width={index === 0 ? 205 : 94}
+                    height={index === 0 ? 180 : 94}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Industries() {
+  return (
+    <section className="industries" id="industries">
+      <div className="frame">
+        <SectionHeading label="Who we work with">Who we work with</SectionHeading>
+        <ul className="audience-grid">
+          {audiences.map(({ label, icon }) => (
+            <li className="audience" key={label}>
+              <img src={icon} alt="" width={48} height={48} loading="lazy" decoding="async" />
+              <span>{label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Work() {
+  return (
+    <section className="work dark-section" id="work">
+      <div className="frame">
+        <SectionHeading label="Our work">Our work</SectionHeading>
+        <div className="work-grid">
+          {projects.map((project) => (
+            <article className={`work-card work-${project.slug}`} key={project.slug}>
+              <div className="work-copy">
+                <h3>{project.slug === "erthaloka" ? "Earthloka" : project.name}</h3>
+                {project.services && <p className="work-tags">{project.services}</p>}
+                <p className="work-description">{project.description}</p>
+                <WorkButton project={project} />
+              </div>
+              {project.image && (
+                <div className="work-image">
+                  <img
+                    src={project.image}
+                    alt={`${project.name} visual identity`}
+                    className="fill-image"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function StartupBrandingPage() {
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
-  const [activeSectionId, setActiveSectionId] = useState<string>("challenge");
-  const [navMenuOpen, setNavMenuOpen] = useState(false);
-  const jumpBarRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handlePointerDown = (e: MouseEvent) => {
-      if (jumpBarRef.current && !jumpBarRef.current.contains(e.target as Node)) {
-        setNavMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setNavMenuOpen(false);
-    };
-    document.addEventListener("mousedown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
-
-  useEffect(() => {
-    const sections = sectionLinks
-      .map((s) => document.getElementById(s.id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveSectionId(visible.target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.25, 0.5] },
-    );
-
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
-  }, []);
-
-  const activeSection =
-    sectionLinks.find((s) => s.id === activeSectionId) ?? sectionLinks[0];
-  const otherSections = sectionLinks.filter((s) => s.id !== activeSection.id);
-
   return (
-    <div className="startup-page" id="top">
-      <div className="sb-jump-bar-wrap" ref={jumpBarRef}>
-        <nav className="sb-jump-bar sb-jump-bar--desktop" aria-label="On this page">
-          {sectionLinks.map((sec) => (
-            <a key={sec.id} className="sb-jump-pill" href={sec.href}>
-              {sec.label}
-            </a>
-          ))}
-        </nav>
-
-        <nav className="sb-jump-bar sb-jump-bar--mobile" aria-label="On this page">
-          <a
-            className="sb-jump-pill"
-            href={activeSection.href}
-            onClick={() => setNavMenuOpen(false)}
-          >
-            {activeSection.label}
-          </a>
-          <button
-            type="button"
-            className={`sb-jump-toggle${navMenuOpen ? " is-open" : ""}`}
-            aria-expanded={navMenuOpen}
-            aria-haspopup="menu"
-            aria-label="Select another section"
-            onClick={() => setNavMenuOpen((prev) => !prev)}
-          >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
-              <path d="M4 6l4 4 4-4" />
-            </svg>
-          </button>
-        </nav>
-
-        {navMenuOpen && (
-          <div className="sb-jump-dropdown" role="menu" aria-label="Other sections">
-            {otherSections.map((sec) => (
-              <a
-                key={sec.id}
-                role="menuitem"
-                className="sb-jump-dropdown-item"
-                href={sec.href}
-                onClick={() => {
-                  setActiveSectionId(sec.id);
-                  setNavMenuOpen(false);
-                }}
-              >
-                {sec.label}
-              </a>
-            ))}
+    <div className="sb-page" id="top">
+      <SectionNav />
+      <Hero />
+      <Challenge />
+      <Services />
+      <Industries />
+      <Work />
+      <section className="process" id="process">
+        <div className="frame">
+          <SectionHeading label="Our process">
+            How <em>we do it</em>
+          </SectionHeading>
+          <RocketArt />
+          <ProcessSteps />
+        </div>
+      </section>
+      <section className="faq dark-section" id="faq">
+        <div className="frame">
+          <SectionHeading label="Questions">FAQs</SectionHeading>
+          <CommentsArt />
+          <FaqList />
+        </div>
+      </section>
+      <section className="closing dark-section" id="contact">
+        <div className="frame">
+          <SectionHeading label="Let’s make it happen">
+            Build a brand your startup
+            <br className="desktop-break" /> can grow into
+          </SectionHeading>
+          <p className="closing-description">
+            Tell us what you are building and where you are stuck. We start with a Growth Audit and
+            tell you plainly what to build first.
+          </p>
+          <div className="actions">
+            <AuditButton />
+            <ContactButton />
           </div>
-        )}
-      </div>
-
-      <main>
-        {/* 1. HERO SECTION */}
-        <section className="sb-hero" aria-labelledby="page-title">
-          <div className="sb-wrap">
-            <div className="sb-hero-grid">
-              <div>
-                <p className="sb-hero-eyebrow">
-                  BRANDING AGENCY FOR STARTUPS · PUDUCHERRY &amp; INDIA
-                </p>
-                <h1 className="sb-hero-title" id="page-title">
-                  MAKE YOUR STARTUP BRAND
-                  <br />
-                  IMPOSSIBLE TO IGNORE
-                </h1>
-                <p className="sb-hero-desc">
-                  Investors, customers and early hires judge a startup in seconds. Cravent, a
-                  branding agency based in Puducherry (Pondicherry), builds the positioning,
-                  identity, pitch deck, website and launch plan that make founders look as ready as
-                  their product is, wherever they are. Senior people do the work on every project.
-                </p>
-                <div className="sb-hero-actions">
-                  <Link className="sb-btn-primary" to="/contact">
-                    Book a Growth Audit
-                  </Link>
-                  <a className="sb-btn-outline" href="#work">
-                    See our work
-                  </a>
-                </div>
-              </div>
-
-              <div className="sb-hero-illustration">
-                <img
-                  className="sb-motion"
-                  src={heroIllustration}
-                  alt="Founder organizing brand identity and digital product interface"
-                  width={528}
-                  height={528}
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-
-            <div className="sb-marquee-box" aria-label="Agency highlights">
-              <div className="sb-marquee-track">
-                {[0, 1].map((dup) => (
-                  <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
-                    <span>BASED IN PUDUCHERRY</span>
-                    <span>•</span>
-                    <span>WORKING WITH STARTUPS ACROSS INDIA</span>
-                    <span>•</span>
-                    <span>SENIOR-LED</span>
-                    <span>•</span>
-                    <span>BRANDING, MARKETING AND TECHNOLOGY IN ONE TEAM</span>
-                    <span>•</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. THE CHALLENGE SECTION */}
-        <section className="sb-challenge" id="challenge">
-          <div className="sb-wrap">
-            <div className="sb-challenge-header">
-              <div>
-                <p className="sb-eyebrow sb-eyebrow-blue">THE CHALLENGE</p>
-                <h2 className="sb-challenge-title">
-                  YOUR PRODUCT RUNS
-                  <span className="sb-challenge-title-accent">AHEAD OF YOUR BRAND</span>
-                </h2>
-              </div>
-              <p className="sb-challenge-intro">
-                Customers, investors, partners and first hires judge a startup by its name, logo and
-                website before they ever use the product. Generic branding makes a good idea look
-                unfinished. Spending too much too early burns runway before the market has validated
-                you.
-              </p>
-            </div>
-
-            <div className="sb-challenge-stage">
-              <svg
-                className="sb-squiggle-left"
-                viewBox="0 0 110 70"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M8 58c16-4 24-22 14-28-9-5-14 9-2 13 15 5 30-13 22-24-7-9-17 4-6 12 13 9 32-8 28-23" />
-              </svg>
-
-              <svg
-                className="sb-squiggle-right"
-                viewBox="0 0 110 70"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M10 12c4 16 22 24 28 14 5-9-9-14-13-2-5 15 13 30 24 22 9-7-4-17-12-6-9 13 8 32 23 28" />
-              </svg>
-
-              <div className="sb-challenge-grid">
-                <article className="sb-challenge-card sb-challenge-card--1">
-                  <span className="sb-challenge-num">1.</span>
-                  <div className="sb-challenge-card-body">
-                    <h3>Generic looks unfinished</h3>
-                    <p>Template logos and stock layouts make investors doubt a strong product.</p>
-                  </div>
-                </article>
-
-                <article className="sb-challenge-card sb-challenge-card--3">
-                  <span className="sb-challenge-num">3.</span>
-                  <div className="sb-challenge-card-body">
-                    <h3>Everything says something different</h3>
-                    <p>
-                      Deck, site and ads made by separate vendors confuse the people you need to
-                      convince.
-                    </p>
-                  </div>
-                </article>
-
-                <article className="sb-challenge-card sb-challenge-card--2">
-                  <span className="sb-challenge-num">2.</span>
-                  <div className="sb-challenge-card-body">
-                    <h3>Wrong-sized spend</h3>
-                    <p>
-                      An enterprise rebrand too early wastes runway. No brand at all stalls your
-                      first sales.
-                    </p>
-                  </div>
-                </article>
-              </div>
-            </div>
-
-            <div className="sb-challenge-banner">
-              <strong>DIAGNOSE</strong> <span>FIRST, THEN</span>{" "}
-              <strong>BUILD ONLY THE BRAND YOUR STAGE NEEDS,</strong> <span>WITH</span>{" "}
-              <strong>BRANDING, MARKETING</strong> <span>AND</span> <strong>TECHNOLOGY</strong>{" "}
-              <span>IN</span> <strong>ONE CONNECTED PRACTICE.</strong>
-            </div>
-          </div>
-        </section>
-
-        {/* 3. WHAT WE DO SECTION */}
-        <section className="sb-services" id="services">
-          <div className="sb-wrap">
-            <div className="sb-services-header">
-              <div>
-                <p className="sb-eyebrow sb-eyebrow-light">OUR SERVICES</p>
-                <h2 className="sb-services-title">WHAT WE DO</h2>
-              </div>
-              <img
-                className="sb-services-illustration sb-motion"
-                src={servicesIllustration}
-                alt=""
-                aria-hidden="true"
-                width={382}
-                height={382}
-              />
-            </div>
-
-            <div className="sb-services-grid">
-              {services.map((service) => (
-                <article className="sb-service-card" key={service.title}>
-                  <div className="sb-service-card-top">
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                  </div>
-                  <div className="sb-service-icon-box" aria-hidden="true">
-                    <img src={service.iconSrc} alt="" />
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 4. WHO WE WORK WITH SECTION */}
-        <section className="sb-whowe" id="who-we-work-with">
-          <div className="sb-wrap">
-            <p className="sb-eyebrow sb-eyebrow-blue">WHO WE WORK WITH</p>
-            <h2 className="sb-whowe-title">WHO WE WORK WITH</h2>
-
-            <div className="sb-whowe-rows">
-              <div className="sb-whowe-row">
-                <div className="sb-whowe-pill">
-                  <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <img src={whowe_sprout} alt="" width={48} height={48} />
-                  </span>
-                  <span>Pre-launch founders (seed and angel)</span>
-                </div>
-
-                <div className="sb-whowe-pill">
-                  <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <img src={whowe_graph_bar_increase} alt="" width={48} height={48} />
-                  </span>
-                  <span>Growth-stage companies</span>
-                </div>
-              </div>
-
-              <div className="sb-whowe-row sb-whowe-row--center">
-                <div className="sb-whowe-pill">
-                  <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <img src={whowe_startup} alt="" width={48} height={48} />
-                  </span>
-                  <span>Launch-stage startups</span>
-                </div>
-              </div>
-
-              <div className="sb-whowe-row">
-                <div className="sb-whowe-pill">
-                  <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <img src={whowe_screen} alt="" width={48} height={48} />
-                  </span>
-                  <span>Tech and deep-tech ventures</span>
-                </div>
-
-                <div className="sb-whowe-pill">
-                  <span className="sb-whowe-pill-icon" aria-hidden="true">
-                    <img src={whowe_archive_box} alt="" width={48} height={48} />
-                  </span>
-                  <span>Consumer and D2C startups, including food and wellness brands</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5. OUR WORK SECTION */}
-        <section className="sb-work" id="work">
-          <div className="sb-wrap">
-            <p className="sb-eyebrow sb-eyebrow-light">OUR WORK</p>
-            <h2 className="sb-work-title">OUR WORK</h2>
-
-            <article className="sb-work-featured">
-              <div>
-                <h3 className="sb-work-card-title">EARTHLOKA</h3>
-                <p className="sb-work-tags">
-                  STRATEGY, LOGO, IDENTITY, DIGITAL ASSETS, UI/UX, MOTION STORYTELLING
-                </p>
-                <p className="sb-work-desc">
-                  Erthaloka, a sustainability and deep-tech platform for measuring and acting on
-                  natural-capital value. Cravent shaped the strategy, identity, interface and motion
-                  story that make a complex idea easy to grasp.
-                </p>
-                <Link
-                  className="sb-work-btn"
-                  to="/work/$slug"
-                  params={{ slug: "erthaloka-branding" }}
-                >
-                  SEE THE ERTHALOKA CASE STUDY
-                </Link>
-              </div>
-              <div className="sb-work-logo-box">
-                <img
-                  className="sb-work-logo-erthaloka"
-                  src={erthalokaImage}
-                  alt="Erthaloka logo"
-                />
-              </div>
-            </article>
-
-            <div className="sb-work-grid-2">
-              <article className="sb-work-card">
-                <img className="sb-work-logo-mofra" src={mofraImage} alt="MOFRA logo" />
-                <div>
-                  <h3 className="sb-work-card-title">MOFRA</h3>
-                  <p className="sb-work-desc">
-                    Mofra, a wellness brand for organic food and wellness products.
-                  </p>
-                  <Link
-                    className="sb-work-btn"
-                    to="/work/$slug"
-                    params={{ slug: "mofra-branding" }}
-                  >
-                    SEE THE MOFRA CASE STUDY
-                  </Link>
-                </div>
-              </article>
-
-              <article className="sb-work-card sb-work-card--single">
-                <h3 className="sb-work-card-title">KHOD&amp; CO</h3>
-                <p className="sb-work-desc">KHOD&amp;CO, an organic food brand.</p>
-                <Link className="sb-work-btn" to="/work">
-                  SEE THE KHOD&amp; CO CASE STUDY
-                </Link>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        {/* 6. HOW WE DO IT SECTION */}
-        <section className="sb-process" id="process">
-          <div className="sb-wrap">
-            <div className="sb-process-header">
-              <div>
-                <p className="sb-eyebrow sb-eyebrow-blue">OUR PROCESS</p>
-                <h2 className="sb-process-title">
-                  HOW <span>WE DO IT</span>
-                </h2>
-              </div>
-              <div className="sb-rocket-wrap" aria-hidden="true">
-                <img
-                  className="sb-rocket-img"
-                  src={rocketIllustration}
-                  alt=""
-                  width={152}
-                  height={194}
-                />
-              </div>
-            </div>
-
-            <div className="sb-process-split">
-              <ol
-                className="sb-process-list"
-                onMouseLeave={() => setHoveredStep(null)}
-              >
-                {processSteps.map((step, index) => (
-                  <li
-                    key={step.title}
-                    className={`sb-process-card${hoveredStep === index ? " is-active" : ""}`}
-                    onMouseEnter={() => setHoveredStep(index)}
-                    onFocus={() => setHoveredStep(index)}
-                    onBlur={() => setHoveredStep(null)}
-                    onClick={() => setHoveredStep(hoveredStep === index ? null : index)}
-                    tabIndex={0}
-                  >
-                    <span className="sb-process-num">{step.num}</span>
-                    <div className="sb-process-card-body">
-                      <h3>{step.title}</h3>
-                      <p>{step.copy}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="sb-process-preview" aria-live="polite">
-                <div className={`sb-process-default${hoveredStep !== null ? " is-hidden" : ""}`}>
-                  <img src={craventImage} alt="Cravent" />
-                </div>
-                {processSteps.map((step, index) => (
-                  <img
-                    key={step.title}
-                    src={step.image}
-                    alt={step.imageAlt}
-                    className={`sb-process-step-img${hoveredStep === index ? " is-visible" : ""}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. FAQS SECTION */}
-        <section className="sb-faqs" id="faq">
-          <div className="sb-wrap">
-            <div className="sb-faqs-header">
-              <div>
-                <p className="sb-eyebrow sb-eyebrow-light">QUESTIONS</p>
-                <h2 className="sb-faqs-title">FAQS</h2>
-              </div>
-              <img
-                className="sb-faqs-comments-img sb-motion"
-                src={faqCommentsIllustration}
-                alt=""
-                aria-hidden="true"
-                width={402}
-                height={245}
-              />
-            </div>
-
-            <div className="sb-faq-list">
-              {pageFaqs.map(({ question, answer }) => (
-                <details className="sb-faq-item" key={question}>
-                  <summary>
-                    <span>{question}</span>
-                    <span className="sb-faq-plus" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <p className="sb-faq-answer">{answer}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 8. BOTTOM CTA SECTION */}
-        <section className="sb-cta" id="contact">
-          <div className="sb-wrap">
-            <p className="sb-eyebrow sb-eyebrow-light">LET'S MAKE IT HAPPEN</p>
-            <h2 className="sb-cta-title">
-              BUILD A BRAND YOUR STARTUP
-              <br />
-              CAN GROW INTO
-            </h2>
-            <p className="sb-cta-desc">
-              Tell us what you are building and where you are stuck. We start with a Growth Audit
-              and tell you plainly what to build first.
-            </p>
-            <div className="sb-hero-actions">
-              <Link className="sb-btn-primary" to="/contact">
-                Book a Growth Audit
-              </Link>
-              <a
-                className="sb-btn-outline"
-                href="https://wa.me/918778345901"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp us, call +91 87783 45901
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
+        </div>
+      </section>
     </div>
   );
 }
