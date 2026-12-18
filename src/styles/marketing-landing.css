@@ -1,0 +1,713 @@
+/* Marketing landing pages: differences from the branding layout (startup-branding.css). */
+
+/* Challenge: Figma puts the intro under the headline, full width. */
+.mk-page .mk-challenge-header {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Challenge: the blue half of the headline runs on the same line. */
+.mk-page .mk-accent-inline {
+  display: inline;
+}
+
+/* Services: cross-link copy under the cards. */
+.mk-services-footer {
+  margin: 64px auto 0;
+  max-width: 1420px;
+  text-align: center;
+  font-family: var(--font-sans-sb);
+  font-size: clamp(18px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mk-services-footer strong {
+  font-weight: 800;
+}
+
+.mk-services-footer a {
+  color: inherit;
+}
+
+.mk-services-footer a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Our work logos */
+.mk-work-logo-featured {
+  max-width: 320px;
+  max-height: 220px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Logos exported from Figma at their exact crop (Hospitality): Figma size on the 1728 frame,
+   rounded 16px like Figma's Image_Work_Section. */
+.mk-work-logo-featured.mk-work-logo-sized {
+  width: min(calc(var(--mk-logo-w) * 1px), calc(var(--mk-logo-w) * 100vw / 1728));
+  max-width: 100%;
+  max-height: none;
+  border-radius: 16px;
+}
+
+.mk-work-logo-card {
+  width: 267px;
+  max-width: 40%;
+  min-width: 96px;
+  height: auto;
+  object-fit: contain;
+  /* QA: shrink the logo rather than push a one-line case-study button past the card edge. */
+  flex-shrink: 1;
+}
+
+/* QA: the card's text column may not grow past the card; a long case-study label wraps. */
+.mk-page .sb-work-card > div {
+  min-width: 0;
+}
+
+.mk-page .sb-work-card .sb-work-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* QA: the CTA headline (nowrap in the branding CSS) wraps instead of leaving its container. */
+@media (min-width: 901px) {
+  .mk-page .sb-cta-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* QA: the 6° tilted FAQ comments art (from the branding CSS) stuck out of its box; the margin
+   is the rotation's overhang (sin/cos of 6° on a 402×245 frame), so the corners stay inside. */
+.mk-page .sb-faqs-comments-img {
+  --mk-cw: min(402px, 36vw);
+  margin: calc(var(--mk-cw) * 0.051) calc(var(--mk-cw) * 0.03);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .mk-page .sb-faqs-comments-img {
+    --mk-cw: 120px;
+  }
+}
+
+/* Who we work with: icon colour matches the pill text. */
+.mk-page .sb-whowe-pill-icon {
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .mk-services-footer {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mk-services-footer {
+    font-size: 15px;
+  }
+
+  .mk-work-logo-featured {
+    max-width: 160px;
+  }
+
+  .mk-work-logo-featured.mk-work-logo-sized {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .mk-work-logo-card {
+    width: 140px;
+    max-width: 60%;
+  }
+}
+
+/* Hero: copy column above the illustration layer; min-width 0 keeps the art in place. */
+.mk-page .mk-hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.mk-page .mk-hero-copy + .sb-hero-illustration {
+  position: relative;
+  z-index: 1;
+}
+
+.mk-logo-invert {
+  filter: brightness(0) invert(1);
+}
+
+/* Phones/tablets: stack the challenge cards in reading order (1, 2, 3). */
+@media (max-width: 900px) {
+  .mk-page .sb-challenge-card--1 {
+    order: 1;
+  }
+
+  .mk-page .sb-challenge-card--2 {
+    order: 2;
+  }
+
+  .mk-page .sb-challenge-card--3 {
+    order: 3;
+  }
+}
+
+/* Our work, stacked layout (Hospitality Figma, 1528 content width): lead card 1250 wide on the
+   left, next card 1199 wide on the right. */
+@media (min-width: 901px) {
+  .mk-page .mk-work-lead {
+    width: 81.8%;
+  }
+
+  .mk-page .mk-work-stacked {
+    width: 78.5%;
+    margin-left: auto;
+  }
+}
+
+.mk-page .mk-work-stacked:last-child {
+  margin-bottom: 0;
+}
+
+/* Our work with a single case study (Fashion Figma). */
+.mk-page .sb-work-grid-2:empty {
+  display: none;
+}
+
+.mk-page .sb-work-featured:has(+ .sb-work-grid-2:empty) {
+  margin-bottom: 0;
+}
+
+/* Phones: long case-study button labels wrap inside the card. */
+@media (max-width: 640px) {
+  .mk-page .sb-work-btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
+/* Desktop: the hero eyebrow stays on one line, as in Figma. */
+@media (min-width: 1101px) {
+  .mk-page .mk-hero-copy .sb-hero-eyebrow {
+    white-space: nowrap;
+  }
+}
+
+/* Challenge: Figma's headline and card titles are smaller than the branding layout's;
+   these sizes reproduce the Figma line breaks at 1440px on all four pages. */
+.mk-page .sb-challenge-title {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+.mk-page .sb-challenge-card h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+/* Challenge card 2 grows to fit its title on one line, as in Figma. */
+@media (min-width: 901px) {
+  .mk-page .sb-challenge-card--2 {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  /* The description wraps to the title's width instead of widening the card. */
+  .mk-page .sb-challenge-card--2 .sb-challenge-card-body p {
+    width: 0;
+    min-width: 100%;
+  }
+}
+
+/* Challenge intro: one line on desktop, as in Figma. */
+@media (min-width: 1101px) {
+  .mk-page .sb-challenge-intro {
+    font-size: 15.5px;
+  }
+}
+
+/* Hero, desktop: QA rule "no content overlaps the hero vector". Figma's one-row headline
+   lines ran under the illustration, so each line now wraps inside the copy column instead
+   (the branding pages keep their nowrap rule). useHeroFit only shrinks a word too long to fit. */
+@media (min-width: 901px) {
+  .mk-page .mk-hero-copy .sb-hero-title {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: min(clamp(36px, 4.6vw, 72px), var(--mk-hero-fit, 72px));
+  }
+
+  .mk-page .mk-hero-copy + .sb-hero-illustration {
+    align-self: stretch;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+}
+
+/* =========================================================
+   Motion (Figma ANIMATIONS page): visible "gentle drift + hover",
+   "Skyrocket / hover takeoff", hero entrance and scroll reveal.
+   ========================================================= */
+.mk-page .sb-motion {
+  animation: mk-float 3.2s ease-in-out infinite alternate;
+  transition: scale 500ms ease-in-out;
+}
+
+.mk-page .sb-motion:hover {
+  scale: 1.05;
+}
+
+@keyframes mk-float {
+  from {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    translate: -6px -14px;
+    rotate: -1.2deg;
+  }
+}
+
+/* QA: on takeoff the rocket flies behind the dark "Our work" section above instead of
+   over it, so the process section clips anything past its own edges. */
+.mk-page .sb-process {
+  overflow: clip;
+}
+
+/* Figma "Skyrocket / Hover takeoff": hover = Rocket y −290 with smoke opacity 0
+   (Smart Animate, ease-in 0.65s); mouse leave = back (ease-out 0.8s).
+   The one image is split into rocket and smoke layers with clip-path. */
+.mk-page .sb-rocket-img {
+  clip-path: inset(0 0 31% 0);
+  transition:
+    transform 800ms ease-out,
+    opacity 800ms ease-out;
+}
+
+.mk-page .mk-rocket-smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 152px;
+  height: auto;
+  translate: -50% 0;
+  clip-path: inset(69% 0 0 0);
+  transition: opacity 800ms ease-out;
+  pointer-events: none;
+}
+
+.mk-page .sb-rocket-wrap:hover .sb-rocket-img {
+  transform: translateY(-290px);
+  transition:
+    transform 650ms ease-in,
+    opacity 650ms ease-in;
+}
+
+.mk-page .sb-rocket-wrap:hover .mk-rocket-smoke {
+  opacity: 0;
+  transition: opacity 650ms ease-in;
+}
+
+@media (max-width: 640px) {
+  .mk-page .mk-rocket-smoke {
+    width: 64px;
+  }
+}
+
+/* Hero copy enters on load. */
+.mk-page .mk-hero-copy > * {
+  animation: mk-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mk-page .mk-hero-copy > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.mk-page .mk-hero-copy > :nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.mk-page .mk-hero-copy > :nth-child(4) {
+  animation-delay: 270ms;
+}
+
+@keyframes mk-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Sections fade up as they scroll in (class added by useScrollReveal). */
+.mk-reveal-ready .mk-page .mk-reveal > * {
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity 700ms ease,
+    translate 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mk-reveal-ready .mk-page .mk-reveal.mk-in > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Cards lift on hover. */
+.mk-page .sb-service-card,
+.mk-page .sb-whowe-pill,
+.mk-page .sb-process-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.mk-page .sb-service-card:hover,
+.mk-page .sb-whowe-pill:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 20, 80, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-page .sb-rocket-wrap:hover .sb-rocket-img,
+  .mk-page .sb-rocket-wrap:hover .mk-rocket-smoke {
+    transform: none;
+    opacity: 1;
+  }
+
+  .mk-page .sb-motion,
+  .mk-page .mk-hero-copy > * {
+    animation: none;
+  }
+
+  .mk-reveal-ready .mk-page .mk-reveal > * {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* =========================================================
+   Figma Motion, copied from the Cravent Startup file's ANIMATIONS page (read 14 Dec 2026).
+   Numbers are the Figma keyframe values; Figma rotation is counter-clockwise, CSS is clockwise.
+   ========================================================= */
+.mk-hero-art svg,
+.mk-anim-pitch svg,
+.mk-anim-comments svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mk-anim-hero g,
+.mk-anim-hero path,
+.mk-anim-pitch g,
+.mk-anim-comments g {
+  transform-box: fill-box;
+}
+
+/* Hero art: same share of the width as on the 1728px Figma page (--mk-hero-w = Figma px);
+   the headline may run over it, as in Figma. */
+.mk-page .mk-hero-art {
+  width: min(calc(var(--mk-hero-w, 436) * 1px), calc(var(--mk-hero-w, 436) * 100vw / 1728));
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hospitality/Construction/Fashion heroes have no keyframes of their own in Figma; they get
+   the same whole-picture nudge as the Startup hero root (y −2.5px, 0.8s ease in-out, ping-pong). */
+.mk-page img.mk-hero-img {
+  --mk-dx: 0px;
+  --mk-dy: -2.5px;
+  animation: mk-nudge 0.8s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+}
+
+/* SOFTWARE "Office illustration • gentle drift + hover": the drift keeps running while
+   Hover=On scales the art 561 → 581px (smart animate, ease in-out 0.5s) around its centre. */
+.mk-page .mk-hero-hover {
+  transition: scale 0.5s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.mk-page .mk-hero-hover:hover {
+  scale: var(--mk-hover-scale);
+}
+
+/* Startup SOFTWARE "Analytics illustration • gentle drift + hover": the frame itself stays put;
+   twelve parts ping-pong 2px each way (Drift A ↔ B, smart animate ease in-out 0.8s).
+   Offsets are Figma's B − A per layer. */
+.mk-anim-hero
+  :is(
+    [id="mks-Vector_7"],
+    [id="mks-Vector_7_2"],
+    [id="mks-Vector_7_3"],
+    [id="mks-Group_5"],
+    [id="mks-Group_6"],
+    [id="mks-Group_7"],
+    [id="mks-Group_16"],
+    [id="mks-Group 2"],
+    [id="mks-Group 3"],
+    [id="mks-Group 6"],
+    [id="mks-Group 4"],
+    [id="mks-Group 5"]
+  ) {
+  animation: mk-nudge 0.8s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+}
+
+.mk-anim-hero :is([id="mks-Vector_7"], [id="mks-Group_16"]) {
+  --mk-dx: -2px;
+  --mk-dy: 2px;
+}
+
+.mk-anim-hero
+  :is([id="mks-Vector_7_2"], [id="mks-Group_7"], [id="mks-Group 2"], [id="mks-Group 5"]) {
+  --mk-dx: 2px;
+  --mk-dy: -2.5px;
+}
+
+.mk-anim-hero
+  :is([id="mks-Vector_7_3"], [id="mks-Group_6"], [id="mks-Group 3"], [id="mks-Group 4"]) {
+  --mk-dx: -2px;
+  --mk-dy: -2.5px;
+}
+
+.mk-anim-hero :is([id="mks-Group_5"], [id="mks-Group 6"]) {
+  --mk-dx: 2px;
+  --mk-dy: 2px;
+}
+
+@media (max-width: 900px) {
+  .mk-page .mk-hero-art {
+    width: min(320px, 70vw);
+    margin-inline: auto;
+  }
+}
+
+/* MARKETING ANIMATION: 3.2s loop, each part nudges 1–2.5px and back (ease in-out, 0.8s legs). */
+.mk-anim-hero
+  :is(
+    [id="mkh-digitalmarketingillustration-9"],
+    [id="mkh-Vector_6"],
+    [id="mkh-Vector_7"],
+    [id="mkh-Group_5"],
+    [id="mkh-Group_6"],
+    [id="mkh-Vector_40"],
+    [id="mkh-Group_7_2"],
+    [id="mkh-Group_16"]
+  ) {
+  animation: mk-nudge 0.8s cubic-bezier(0.42, 0, 0.58, 1) infinite alternate;
+}
+
+.mk-anim-hero [id="mkh-digitalmarketingillustration-9"] {
+  --mk-dx: 0px;
+  --mk-dy: -2.5px;
+}
+
+.mk-anim-hero
+  :is([id="mkh-Vector_6"], [id="mkh-Group_6"], [id="mkh-Vector_40"], [id="mkh-Group_16"]) {
+  --mk-dx: -1px;
+  --mk-dy: 2px;
+}
+
+.mk-anim-hero :is([id="mkh-Vector_7"], [id="mkh-Group_7_2"]) {
+  --mk-dx: 1px;
+  --mk-dy: -2px;
+}
+
+.mk-anim-hero [id="mkh-Group_5"] {
+  --mk-dx: 2px;
+  --mk-dy: -0.5px;
+}
+
+@keyframes mk-nudge {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: var(--mk-dx) var(--mk-dy);
+  }
+}
+
+/* GENERAL ANIMATIONS / Business-Pitch (Services): 3.5s loop.
+   Right window pops in 0.5–0.96s (scale 0.78→1, y 12→0, back-out);
+   person and photo rise 40px at 1.2–1.7s (back-out), fade in by 1.33s,
+   then straighten from Figma −10° to 0° between 1.95s and 2.8s. */
+.mk-anim-pitch [id="mkp-Group_6"] {
+  transform-origin: 50% 50%;
+  animation:
+    mkp-win-op 3.5s linear infinite,
+    mkp-win-y 3.5s infinite,
+    mkp-win-s 3.5s infinite;
+}
+
+.mk-anim-pitch
+  :is(
+    [id="mkp-Group_11"],
+    [id="mkp-Group_12"],
+    [id="mkp-Group_13"],
+    [id="mkp-Group_14"],
+    [id="mkp-Group_15"],
+    [id="mkp-Group_16"],
+    [id="mkp-Group_17"],
+    [id="mkp-Group_18"],
+    [id="mkp-Group_25"]
+  ) {
+  transform-origin: 50% 50%;
+  animation:
+    mkp-person-op 3.5s infinite,
+    mkp-person-y 3.5s infinite,
+    mkp-person-r 3.5s infinite;
+}
+
+@keyframes mkp-win-op {
+  0%,
+  14.29% {
+    opacity: 0;
+  }
+  16.57%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes mkp-win-y {
+  0%,
+  14.29% {
+    translate: 0 12px;
+    animation-timing-function: ease-out;
+  }
+  27.43%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes mkp-win-s {
+  0%,
+  14.29% {
+    scale: 0.78;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  27.43%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes mkp-person-op {
+  0%,
+  34.29% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes mkp-person-y {
+  0%,
+  34.29% {
+    translate: 0 40px;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  48.57%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes mkp-person-r {
+  0%,
+  55.71% {
+    rotate: 10deg;
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* GENERAL ANIMATIONS / Comments (FAQ): two states swap every 0.8s with a 0.3s ease-out.
+   Cycle 2.2s: hold 0–0.8s, move 0.8–1.1s, hold 1.1–1.9s, move back 1.9–2.2s. */
+.mk-anim-comments [id="mkc-Group"] {
+  transform-origin: 0 0;
+  --mk-to-t: 3.9px -5.4px;
+  --mk-to-r: 4deg;
+  --mk-to-s: 1;
+}
+
+.mk-anim-comments [id="mkc-Frame 66"] {
+  transform-origin: 0 0;
+  --mk-to-t: 9.3px 3.4px;
+  --mk-to-r: -13.5deg;
+  --mk-to-s: 1.035;
+}
+
+.mk-anim-comments [id="mkc-Frame 65"] {
+  transform-origin: 0 0;
+  --mk-to-t: -2.5px -17.7px;
+  --mk-to-r: 10.7deg;
+  --mk-to-s: 1.055;
+}
+
+.mk-anim-comments :is([id="mkc-Frame 63"], [id="mkc-Frame 64"]) {
+  transform-origin: 0 50%;
+  --mk-to-t: 0 0;
+  --mk-to-r: 0deg;
+  --mk-to-s: 1.1;
+}
+
+.mk-anim-comments
+  :is(
+    [id="mkc-Group"],
+    [id="mkc-Frame 66"],
+    [id="mkc-Frame 65"],
+    [id="mkc-Frame 63"],
+    [id="mkc-Frame 64"]
+  ) {
+  animation: mkc-swap 2.2s infinite;
+}
+
+@keyframes mkc-swap {
+  0%,
+  36.36% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+    animation-timing-function: ease-out;
+  }
+  50%,
+  86.36% {
+    translate: var(--mk-to-t);
+    rotate: var(--mk-to-r);
+    scale: var(--mk-to-s);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-anim-hero *,
+  .mk-page img.mk-hero-img,
+  .mk-anim-pitch *,
+  .mk-anim-comments * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

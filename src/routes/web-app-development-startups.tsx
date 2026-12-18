@@ -1,172 +1,79 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BriefcaseBusiness, Lightbulb, Palette, RefreshCw, ShoppingBag } from "lucide-react";
 import { canonicalLink } from "@/lib/seo";
-import {
-  DomainLandingPage,
-  type WhatWeBuildItem,
-  type HowItWorksStep,
-  type WhyChooseItem,
-  type FAQItem,
-  type OtherIndustryLink,
-} from "@/components/site/DomainLandingPage";
-import { Rocket, LayoutDashboard, Smartphone, Store, Laptop, Cpu } from "lucide-react";
-import imgTech from "@/assets/showcase/service-technology.jpg";
+import { MarketingLandingPage, type MarketingFaq } from "@/components/site/MarketingLandingPage";
+import heroIllustration from "@/assets/marketing-motion/startup-software-hero.svg";
+import heroArtSvg from "@/assets/marketing-motion/startup-software-hero.svg?raw";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import iconWeb from "@/assets/software-startups/icon-web.svg";
+import iconMobile from "@/assets/software-startups/icon-mobile.svg";
+import iconMvp from "@/assets/software-startups/icon-mvp.svg";
+import iconCrm from "@/assets/software-startups/icon-crm.svg";
+import iconErp from "@/assets/software-startups/icon-erp.svg";
+import iconIntegrations from "@/assets/software-startups/icon-integrations.svg";
+import erthalokaLogo from "@/assets/software-startups/logo-erthaloka.png";
+import mofraLogo from "@/assets/software-startups/logo-mofra.png";
+import processStep1 from "@/assets/software-startups/step-1.jpg";
+import processStep2 from "@/assets/software-startups/step-2.jpg";
+import processStep3 from "@/assets/software-startups/step-3.jpg";
+import processStep4 from "@/assets/software-startups/step-4.jpg";
+import processStep5 from "@/assets/software-startups/step-5.jpg";
+
+// Content follows the "SOFTWARE" page of the Cravent Startup Figma file
+// (frame "Cravent_Startups_Software_Wireframe"). FAQ answers are the FAQ components'
+// Description property in Figma.
 
 const canonicalUrl = "/web-app-development-startups";
-const pageTitle = "Startup Web & App Development Agency | Cravent";
+const pageTitle = "Software Development Company for Startups | Web & App | Cravent";
 const metaDescription =
-  "Custom MVPs, web platforms and mobile apps for founders. Built to your brief, scoped to your stage, ready to scale. Cravent, Pondicherry & worldwide.";
-const primaryKeyword = "startup web and app development agency";
-const secondaryKeywords =
-  "MVP development company, custom SaaS development, mobile app development for startups, startup website development, product engineering agency, build an app for my startup";
+  "Websites, mobile apps, MVPs, CRMs and internal systems for startups. We scope the smallest version that proves your idea, ship it and grow it. Cravent, Puducherry & India.";
+const keywords =
+  "software development company for startups, startup web and app development, MVP development, startup mobile app development, CRM development, ERP for startups";
 
-const whatWeBuildItems: WhatWeBuildItem[] = [
+const faqs: MarketingFaq[] = [
   {
-    num: "01",
-    title: "MVPs and v1 products.",
-    desc: "Scoped to the one problem you must prove first, then expanded in phases.",
-    icon: Rocket,
+    question: "What does it cost to build an MVP?",
+    answer:
+      "It depends on features, platforms and integrations, so we do not quote blind. The scoping call ends with a written scope and estimate.",
   },
   {
-    num: "02",
-    title: "Web platforms and SaaS.",
-    desc: "Dashboards, subscriptions, roles and permissions, billing and admin panels.",
-    icon: LayoutDashboard,
+    question: "How long does a first version take?",
+    answer: "A focused MVP is delivered in phases, and we agree dates once the scope is written.",
   },
   {
-    num: "03",
-    title: "Mobile apps (iOS, Android, cross-platform).",
-    desc: "Native or cross-platform, chosen for your use case and budget.",
-    icon: Smartphone,
+    question: "Do we own the code?",
+    answer: "Yes, on final payment, with documentation and access handed over.",
   },
   {
-    num: "04",
-    title: "Marketplaces and two-sided products.",
-    desc: "Listings, matching, payments and payouts, reviews and trust features.",
-    icon: Store,
+    question: "Web app or mobile app first?",
+    answer:
+      "If your users arrive from search or links, start on the web. If the product depends on the phone's camera, location or notifications, start with an app.",
   },
   {
-    num: "05",
-    title: "Startup websites.",
-    desc: "Fast, conversion-focused sites for launch, fundraising and hiring.",
-    icon: Laptop,
+    question: "When does a startup need a CRM or ERP?",
+    answer:
+      "A CRM when leads are lost across chats and sheets; an ERP when orders, stock and billing no longer fit in a spreadsheet.",
   },
   {
-    num: "06",
-    title: "APIs, integrations and AI features.",
-    desc: "Payments (UPI and international), CRM, analytics, messaging and AI-assisted workflows where they genuinely help.",
-    icon: Cpu,
-  },
-];
-
-const howItWorksSteps: HowItWorksStep[] = [
-  {
-    step: "01",
-    title: "Brief",
-    body: "Tell us the problem, the user and your timeline. A rough idea is enough.",
-  },
-  {
-    step: "02",
-    title: "Scope and quote",
-    body: "We define the minimum version, what comes later, and a written cost and schedule.",
-  },
-  {
-    step: "03",
-    title: "Build in short cycles",
-    body: "You see working software every sprint and steer as you learn.",
-  },
-  {
-    step: "04",
-    title: "Launch",
-    body: "Deployment, monitoring and analytics set up from day one.",
-  },
-  {
-    step: "05",
-    title: "Grow",
-    body: "Continue with us, or take the code to your own team. Either is fine.",
-  },
-];
-
-const whyChooseItems: WhyChooseItem[] = [
-  {
-    title: "Scoped to your stage.",
-    desc: "Pre-seed budgets and Series A needs are different; we build for yours.",
-  },
-  {
-    title: "You own everything.",
-    desc: "Code, designs, accounts and infrastructure belong to your company from day one.",
-  },
-  {
-    title: "Clean, documented code.",
-    desc: "Your next engineer can pick it up without a rewrite.",
-  },
-  {
-    title: "Security and compliance basics included.",
-    desc: "Authentication, data protection and privacy practices built in.",
-  },
-  {
-    title: "Straight answers.",
-    desc: "If a feature isn't worth building yet, we'll say so.",
-  },
-];
-
-const faqs: FAQItem[] = [
-  {
-    q: "Do you build from templates or no-code tools?",
-    a: "No. Everything is custom-built to your specification, which means no platform limits as you scale.",
-  },
-  {
-    q: "I only have an idea. Can you still help?",
-    a: "Yes. We help shape the idea into a scoped MVP before any build starts.",
-  },
-  {
-    q: "Can we start small and add features later?",
-    a: "Yes. Phased builds are the default for startups, so you can ship, learn and expand.",
-  },
-  {
-    q: "Who owns the intellectual property?",
-    a: "You do. IP and source code transfer to your company, covered in the agreement.",
-  },
-  {
-    q: "Do you work with founders outside India?",
-    a: "Yes. We work with founders in India and internationally, across time zones and currencies.",
-  },
-  {
-    q: "Do you work with startups in Pondicherry and across India?",
-    a: "Yes. Cravent is based in Pondicherry and works with early-stage teams here, across India and abroad.",
-  },
-];
-
-const otherIndustries: OtherIndustryLink[] = [
-  {
-    title: "Hospitality & Stays",
-    label: "Hospitality Web & App Development",
-    url: "/web-app-development-hospitality",
-    description:
-      "Custom websites, direct booking engines, and guest experience apps for boutique stays and hotel groups.",
-  },
-  {
-    title: "Construction & Architecture",
-    label: "Web Development for Architects & Construction",
-    url: "/web-app-development-construction-architecture",
-    description:
-      "High-resolution portfolio websites, client portals, and site-management tools built around your firm.",
-  },
-  {
-    title: "Fashion & Retail",
-    label: "Fashion Ecommerce App & Website Development",
-    url: "/web-app-development-fashion",
-    description:
-      "Custom online storefronts, shopping apps, and lookbooks tailored to your collection and drops.",
+    question: "Do you work with startups outside Puducherry?",
+    answer:
+      "Yes. Cravent is based in Puducherry (Pondicherry) and builds for startups across India.",
   },
 ];
 
 export const Route = createFileRoute("/web-app-development-startups")({
   head: () => ({
-    links: [canonicalLink(canonicalUrl)],
+    links: [
+      canonicalLink(canonicalUrl),
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
     meta: [
       { title: pageTitle },
       { name: "description", content: metaDescription },
-      { name: "keywords", content: `${primaryKeyword}, ${secondaryKeywords}` },
+      { name: "keywords", content: keywords },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
@@ -178,43 +85,146 @@ export const Route = createFileRoute("/web-app-development-startups")({
 
 function StartupWebDevPage() {
   return (
-    <DomainLandingPage
+    <MarketingLandingPage
       canonicalUrl={canonicalUrl}
       pageTitle={pageTitle}
       metaDescription={metaDescription}
-      serviceType="Startup web and app development"
+      serviceType="Startup software development"
       breadcrumbName="Startup Web & App Development"
-      sectorEyebrow="Startup Web & App Development"
-      sectorTag="[ Sector Specialization ]"
-      h1="Your product, built from scratch and built to grow."
-      heroBody="Cravent is a web and app development agency for founders. We take an idea or an early product and build the MVP, the platform or the app your first customers and investors will actually use. Custom to your brief, for startups in India and across the world. Based in Pondicherry, working with teams everywhere."
-      supportLine="No templates. No demos. Built to order."
-      heroImage={imgTech}
-      heroImageAlt="Startup Web and App Development"
-      heroBadgeTop="Product Engineering"
-      heroBadgeBottom="From Scratch To Scale"
-      heroBadgeTag="Built to Order"
-      problemHeading="Speed matters, but so does what you ship"
-      problemParagraphs={[
-        "Most startups lose months to one of two mistakes: a no-code patchwork that breaks at the first real load, or an over-built product nobody asked for. We scope the smallest version that proves your idea, build it on a foundation that won't need rewriting, and keep room to grow.",
+      heroEyebrow="Software development company for startups · Puducherry & India"
+      heroTitleLines={["Build the first version your", "customers can actually use"]}
+      heroDescription="Cravent designs and builds websites, mobile apps, CRMs and internal systems for startups. We scope the smallest version that proves your idea, ship it, and grow it as real customers use it."
+      heroPrimaryLabel="Book my Scoping Call"
+      heroIllustration={heroIllustration}
+      heroArtSvg={heroArtSvg}
+      heroArtPrefix="mks"
+      heroArtWidth={419}
+      // Figma "Analytics illustration • gentle drift + hover": parts drift on their own (CSS,
+      // mks- ids); hover scales the frame 419 → 434px.
+      heroArtMotion={{ dx: 0, dy: 0, hoverScale: 433.8 / 419.2 }}
+      heroIllustrationAlt="Founder reviewing product analytics on a dashboard"
+      marqueeItems={[
+        "Brand, marketing and tech from one team",
+        "Startups in Puducherry and across India",
       ]}
-      whatWeDoHeading="What we build"
-      whatWeDoEyebrow="Product Engineering Scope"
-      whatWeDoLead="From lean proof-of-concept MVPs to multi-tenant SaaS platforms with enterprise-grade architectures."
-      whatWeDoItems={whatWeBuildItems}
-      howItWorksHeading="How a custom build works"
-      howItWorksSteps={howItWorksSteps}
-      whyChooseHeading="Why founders choose Cravent"
-      whyChooseItems={whyChooseItems}
-      pairItWithText="Once the product is live you need users. See our marketing agency for startups for launch, SEO, paid growth and content."
-      pairItWithLinkText="See our marketing agency for startups"
-      pairItWithUrl="/marketing-agency-startups"
-      pairItWithBadge="Growth Twin"
+      challengeTitle="Most startups don't fail on code."
+      challengeTitleAccent="They fail on scope."
+      challengeAccentNewLine
+      challengeIntro="A product that tries to do everything in version one ships late and confuses users. We help you choose what goes in first and what waits."
+      challengeCards={[
+        {
+          title: "Too much in version one",
+          copy: "Long feature lists delay launch and hide whether the idea works.",
+        },
+        {
+          title: "Rebuilds after launch",
+          copy: "A build with no plan for growth gets thrown away when customers arrive.",
+        },
+        {
+          title: "Unclear ownership",
+          copy: "If you cannot get your code, hosting and documents, you are tied to whoever built them.",
+        },
+      ]}
+      challengeBanner="Scope small. Ship early. Document everything."
+      services={[
+        {
+          title: "Website development",
+          description: "Fast, search-friendly sites your team can update without a developer.",
+          icon: iconWeb,
+        },
+        {
+          title: "Mobile app development",
+          description: "Android and iOS apps designed around one core action.",
+          icon: iconMobile,
+        },
+        {
+          title: "MVP and product build",
+          description: "The smallest working version of your idea, ready for real users.",
+          icon: iconMvp,
+        },
+        {
+          title: "CRM development",
+          description: "Lead and customer tracking shaped around how your team sells.",
+          icon: iconCrm,
+        },
+        {
+          title: "ERP and internal tools",
+          description:
+            "Orders, stock, billing and reports in one system instead of five spreadsheets.",
+          icon: iconErp,
+        },
+        {
+          title: "Integrations, hosting and support",
+          description: "Payments, WhatsApp, accounting tools and ongoing care after launch.",
+          icon: iconIntegrations,
+        },
+      ]}
+      audiences={[
+        { label: "Founders with an idea", icon: Lightbulb },
+        { label: "Founders with designs and no developer", icon: Palette },
+        { label: "Startups outgrowing a template or no-code tool", icon: RefreshCw },
+        { label: "Consumer brands selling online", icon: ShoppingBag },
+        { label: "Service startups that need systems", icon: BriefcaseBusiness },
+      ]}
+      workFeatured={{
+        // Figma spells the title "EARTHLOKA" but its button and the brand say Erthaloka.
+        title: "Erthaloka",
+        tags: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling",
+        description:
+          "Cravent designed the interface and motion story for a sustainability and deep-tech platform, alongside its identity.",
+        ctaLabel: "See the Erthaloka case study",
+        slug: "erthaloka-branding",
+        logo: erthalokaLogo,
+        logoAlt: "Erthaloka logo",
+        logoWidth: 470,
+      }}
+      workCards={[
+        {
+          title: "Mofra",
+          description: "Mofra, a wellness brand for organic food and wellness products.",
+          ctaLabel: "See the Mofra case study",
+          slug: "mofra-branding",
+          logo: mofraLogo,
+          logoAlt: "MOFRA logo",
+        },
+        {
+          title: "KHOD& CO",
+          description: "KHOD&CO, an organic food brand.",
+          ctaLabel: "See the KHOD& CO case study",
+        },
+      ]}
+      processSteps={[
+        {
+          title: "UNDERSTAND",
+          copy: "Your users, the problem and the must-have features.",
+          image: processStep1,
+        },
+        {
+          title: "DEFINE",
+          copy: "Scope, screens and timeline for the first release.",
+          image: processStep2,
+        },
+        {
+          title: "BUILD",
+          copy: "Short cycles with a demo at the end of each.",
+          image: processStep3,
+        },
+        {
+          title: "LAUNCH",
+          copy: "Release, monitoring and a handover note.",
+          image: processStep4,
+        },
+        {
+          title: "IMPROVE",
+          copy: "Fixes and new features driven by real use.",
+          image: processStep5,
+        },
+      ]}
+      rocketIllustration={rocketIllustration}
       faqs={faqs}
-      closingCtaHeading="Got an idea or a product to build? Send a short brief and get a scoped proposal."
-      closingCtaButtonText="Start your brief"
-      otherIndustriesHeading="Other industries we build for"
-      otherIndustries={otherIndustries}
+      ctaTitleLines={["Tell us the idea.", "We will tell you what to build first."]}
+      ctaDescription="Share what you want to build and who it is for. We will come back with a scope you can judge."
+      ctaPrimaryLabel="Book my Scoping Call"
     />
   );
 }

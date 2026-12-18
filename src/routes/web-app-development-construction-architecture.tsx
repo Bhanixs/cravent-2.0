@@ -1,172 +1,78 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { BrickWall, Building2, LampDesk, Ruler, Trees } from "lucide-react";
 import { canonicalLink } from "@/lib/seo";
-import {
-  DomainLandingPage,
-  type WhatWeBuildItem,
-  type HowItWorksStep,
-  type WhyChooseItem,
-  type FAQItem,
-  type OtherIndustryLink,
-} from "@/components/site/DomainLandingPage";
-import { Image, Building, ShieldCheck, ClipboardCheck, Calculator, Plug } from "lucide-react";
-import imgRealEstate from "@/assets/showcase/industry-realestate.jpg";
+import { MarketingLandingPage, type MarketingFaq } from "@/components/site/MarketingLandingPage";
+import heroIllustration from "@/assets/marketing-motion/construction-software-hero.svg";
+import iconCrm from "@/assets/software-construction/icon-crm.svg";
+import iconProject from "@/assets/software-construction/icon-project.svg";
+import iconStudio from "@/assets/software-construction/icon-studio.svg";
+import iconErp from "@/assets/software-construction/icon-erp.svg";
+import iconWebsites from "@/assets/software-construction/icon-websites.svg";
+import iconIntegrations from "@/assets/software-construction/icon-integrations.svg";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import travellersTriibeLogo from "@/assets/logos/travellers-triibe-figma.png";
+import arkisanLogo from "@/assets/logos/arkisan-mark.png";
+import lemurianLogo from "@/assets/logos/lemurian.png";
+import processStep1 from "@/assets/software-construction/step-1.jpg";
+import processStep2 from "@/assets/software-construction/step-2.jpg";
+import processStep3 from "@/assets/software-construction/step-3.jpg";
+import processStep4 from "@/assets/software-construction/step-4.jpg";
+import processStep5 from "@/assets/software-construction/step-5.jpg";
+
+// Content follows the "SOFTWARE" page of the Cravent Construction Figma file
+// (frame "Cravent_Construction_RealState_Software_Wireframe").
+// FAQ answers 1-5 are from the Figma prototype. TODO: the last answer ("Who owns the code
+// and data?") is a draft; confirm it against Figma.
 
 const canonicalUrl = "/web-app-development-construction-architecture";
-const pageTitle = "Web & App Development for Architects & Builders | Cravent";
+const pageTitle = "Construction & Real Estate Software Development | Cravent";
 const metaDescription =
-  "Custom portfolio websites, client portals and project apps for architecture, construction and real estate firms. Built to your brief. Cravent, Pondicherry & worldwide.";
-const primaryKeyword = "web development for architects and construction companies";
-const secondaryKeywords =
-  "architecture website design, construction company website, project management app development, real estate development website, client portal development, BIM-ready web tools";
+  "Custom CRMs, ERPs, project tools and websites for builders, developers, architects and interior firms. Cravent, Puducherry & India.";
+const keywords =
+  "real estate CRM development, construction ERP software, construction project management software, interior design studio software, architecture firm software, builder website development";
 
-const whatWeBuildItems: WhatWeBuildItem[] = [
+const faqs: MarketingFaq[] = [
   {
-    num: "01",
-    title: "Portfolio and firm websites.",
-    desc: "High-resolution project galleries, case studies, drawings and walkthroughs that load fast on any device.",
-    icon: Image,
+    question: "Should we buy a ready-made real estate CRM or build one?",
+    answer:
+      "Ready-made tools suit standard sales flows. A custom build makes sense when your process, inventory or approvals differ. We will say honestly which fits.",
   },
   {
-    num: "02",
-    title: "Real estate and project microsites.",
-    desc: "Unit listings, floor plans, availability, enquiry capture and virtual tours for developments.",
-    icon: Building,
+    question: "Can you build a system for an interior design studio?",
+    answer: "Yes. Quotes, BOQs, material schedules and approvals can be shaped to your studio.",
   },
   {
-    num: "03",
-    title: "Client portals.",
-    desc: "Approvals, drawings, documents, payment milestones and progress updates in one secure place.",
-    icon: ShieldCheck,
+    question: "How much does a construction ERP or CRM cost?",
+    answer:
+      "It depends on modules and integrations. The scoping call ends with a written scope and estimate.",
   },
   {
-    num: "04",
-    title: "Site and project apps.",
-    desc: "Daily progress logs, photo reports, snag lists, task assignment and material tracking for site teams, usable offline.",
-    icon: ClipboardCheck,
+    question: "Can it work on mobile for site teams?",
+    answer: "Yes, mobile-friendly or app-based, depending on the need.",
   },
   {
-    num: "05",
-    title: "Quotation and estimating tools.",
-    desc: "Custom calculators and BOQ-style quote generators for your service lines.",
-    icon: Calculator,
+    question: "Do you work outside Puducherry?",
+    answer: "Yes, across India.",
   },
   {
-    num: "06",
-    title: "Integrations.",
-    desc: "CRM, accounting, e-signature, cloud storage, WhatsApp and design-file viewers.",
-    icon: Plug,
-  },
-];
-
-const howItWorksSteps: HowItWorksStep[] = [
-  {
-    step: "01",
-    title: "Brief",
-    body: "Tell us how your firm works, who your clients are and what's slowing you down.",
-  },
-  {
-    step: "02",
-    title: "Scope and quote",
-    body: "A written scope, timeline and cost before work begins.",
-  },
-  {
-    step: "03",
-    title: "Design and build",
-    body: "You review working builds at each milestone.",
-  },
-  {
-    step: "04",
-    title: "Launch",
-    body: "We load your real projects and test with your team and clients.",
-  },
-  {
-    step: "05",
-    title: "Support",
-    body: "Updates, hosting and new features as you take on bigger work.",
-  },
-];
-
-const whyChooseItems: WhyChooseItem[] = [
-  {
-    title: "Built around your workflow.",
-    desc: "We learn your stages, from concept through handover, and mirror them in software.",
-  },
-  {
-    title: "Fast with heavy visuals.",
-    desc: "Image and drawing optimization keeps large portfolios quick.",
-  },
-  {
-    title: "Works on site.",
-    desc: "Mobile and low-connectivity use is designed in, not added later.",
-  },
-  {
-    title: "Secure by design.",
-    desc: "Role-based access for clients, consultants, contractors and staff.",
-  },
-  {
-    title: "One team, one point of contact.",
-    desc: "From the first sketch of the screen to long-term support.",
-  },
-];
-
-const faqs: FAQItem[] = [
-  {
-    q: "Do you use website templates?",
-    a: "No. Every website and app is designed to reflect your firm and built to your specification.",
-  },
-  {
-    q: "Can you build a client portal or site-progress app, not just a website?",
-    a: "Yes. Portals and apps are a core part of what we build for this sector.",
-  },
-  {
-    q: "Can the site handle large image and drawing files?",
-    a: "Yes. We optimise delivery so high-resolution work loads quickly without losing quality.",
-  },
-  {
-    q: "Can you connect it with our existing tools?",
-    a: "Yes. We scope integrations with your CRM, accounting and storage tools during the brief.",
-  },
-  {
-    q: "Do you work with firms outside India?",
-    a: "Yes. We work with practices, builders and developers across India and internationally.",
-  },
-  {
-    q: "Do you work with architects and builders in Pondicherry and across India?",
-    a: "Yes. Cravent is based in Pondicherry and builds for firms locally, nationally and abroad.",
-  },
-];
-
-const otherIndustries: OtherIndustryLink[] = [
-  {
-    title: "Hospitality & Stays",
-    label: "Hospitality Web & App Development",
-    url: "/web-app-development-hospitality",
-    description:
-      "Custom websites, direct booking engines, and guest experience apps for boutique stays and hotel groups.",
-  },
-  {
-    title: "Startups & SaaS",
-    label: "Startup Web & App Development",
-    url: "/web-app-development-startups",
-    description:
-      "Custom MVPs, web platforms and mobile apps for founders, scoped to your stage and ready to scale.",
-  },
-  {
-    title: "Fashion & Retail",
-    label: "Fashion Ecommerce App & Website Development",
-    url: "/web-app-development-fashion",
-    description:
-      "Custom online storefronts, shopping apps, and lookbooks tailored to your collection and drops.",
+    question: "Who owns the code and data?",
+    answer: "You do, with handover and documentation.",
   },
 ];
 
 export const Route = createFileRoute("/web-app-development-construction-architecture")({
   head: () => ({
-    links: [canonicalLink(canonicalUrl)],
+    links: [
+      canonicalLink(canonicalUrl),
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
     meta: [
       { title: pageTitle },
       { name: "description", content: metaDescription },
-      { name: "keywords", content: `${primaryKeyword}, ${secondaryKeywords}` },
+      { name: "keywords", content: keywords },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
@@ -178,43 +84,160 @@ export const Route = createFileRoute("/web-app-development-construction-architec
 
 function ConstructionWebDevPage() {
   return (
-    <DomainLandingPage
+    <MarketingLandingPage
       canonicalUrl={canonicalUrl}
       pageTitle={pageTitle}
       metaDescription={metaDescription}
-      serviceType="Web and app development for architecture and construction"
-      breadcrumbName="Construction & Architecture Web & App Development"
-      sectorEyebrow="Construction & Architecture"
-      sectorTag="[ Sector Specialization ]"
-      h1="Websites and software as well-built as the buildings you deliver."
-      heroBody="Cravent is a web and app development agency for architects, builders, contractors, interior studios and developers. We build portfolio sites, client portals and site-management apps from scratch to your brief, for firms in India and across the world. Based in Pondicherry, working with teams everywhere."
-      supportLine="No templates. No demos. Built to order."
-      heroImage={imgRealEstate}
-      heroImageAlt="Web and App Development for Architects and Construction"
-      heroBadgeTop="Architectural Systems"
-      heroBadgeBottom="High-Fidelity Engineering"
-      heroBadgeTag="Built to Order"
-      problemHeading="Your work is visual. Your website should prove it."
-      problemParagraphs={[
-        "Clients judge a practice by its portfolio long before they meet you. Heavy drawings that load slowly, generic templates and a contact form that goes nowhere cost you the enquiries you've earned. Meanwhile on site, progress still lives in WhatsApp groups and spreadsheets. We build both sides: the public face that wins projects and the internal tools that run them.",
+      serviceType="Construction and real estate software development"
+      breadcrumbName="Construction & Real Estate Software"
+      heroEyebrow="Software for construction, real estate and design · Puducherry & India"
+      heroTitleLines={["Run sites, sales and studio work", "from one system"]}
+      heroDescription="Cravent builds custom CRMs, ERPs, project tools and websites for builders, developers, architects and interior firms, so leads, quotes, materials and projects stop living in chats and spreadsheets."
+      heroPrimaryLabel="Book my Scoping Call"
+      heroIllustration={heroIllustration}
+      heroArtWidth={542}
+      // Figma: "Planning illustration • gentle drift + hover". The view-only file hides the
+      // variant offsets, so this uses the same drift as the Hospitality software hero.
+      heroArtMotion={{ dx: 2, dy: -2.5, hoverScale: 1.035 }}
+      heroIllustrationAlt="Team planning a construction project in one system"
+      marqueeItems={[
+        "Brand, marketing and tech from one team",
+        "Based in Puducherry",
+        "Working across India",
       ]}
-      whatWeDoHeading="What we build"
-      whatWeDoEyebrow="Practice & Field Systems"
-      whatWeDoLead="High-resolution visual storefronts and rugged field tools built around construction and architecture workflows."
-      whatWeDoItems={whatWeBuildItems}
-      howItWorksHeading="How a custom build works"
-      howItWorksSteps={howItWorksSteps}
-      whyChooseHeading="Why firms in construction and architecture choose Cravent"
-      whyChooseItems={whyChooseItems}
-      pairItWithText="A strong site also has to be found. See our marketing agency for construction and architecture for SEO, lead generation and brand positioning."
-      pairItWithLinkText="See our marketing agency for construction and architecture"
-      pairItWithUrl="/marketing-agency-construction-architecture"
-      pairItWithBadge="Growth Twin"
+      challengeTitle="Projects run on WhatsApp and spreadsheets"
+      challengeTitleAccent="until something gets missed"
+      challengeAccentNewLine
+      challengeIntro="Leads, site updates, quotes and payments scatter across chats and files. Off-the-shelf tools rarely fit how your firm works."
+      challengeCards={[
+        {
+          title: "Leads lost between chats and sheets",
+          copy: "Follow-ups are missed and nobody can see the pipeline.",
+        },
+        {
+          title: "Quotes and materials by hand",
+          copy: "BOQs, estimates and purchase orders are rebuilt each time.",
+        },
+        {
+          title: "No single view of a project",
+          copy: "Progress, cost and payments sit with different people.",
+        },
+      ]}
+      challengeBanner="One record per project. One pipeline for leads. Built to your process."
+      services={[
+        {
+          title: "Real estate CRM development",
+          description:
+            "Lead capture, site-visit scheduling, unit and inventory tracking, and payment follow-ups.",
+          icon: iconCrm,
+        },
+        {
+          title: "Project and site management",
+          description: "Tasks, progress updates, snag lists and approvals in one place.",
+          icon: iconProject,
+        },
+        {
+          title: "Studio systems for architects and interior firms",
+          description: "Quotes, BOQ, material schedules, vendor orders and client approvals.",
+          icon: iconStudio,
+        },
+        {
+          title: "ERP and procurement",
+          description: "Stock, purchasing, billing and reports for construction businesses.",
+          icon: iconErp,
+        },
+        {
+          title: "Websites and project portals",
+          description: "Project sites, unit explorers and client dashboards.",
+          icon: iconWebsites,
+        },
+        {
+          title: "Integrations and support",
+          description: "WhatsApp, accounting, payments and ongoing care.",
+          icon: iconIntegrations,
+        },
+      ]}
+      servicesFooter={
+        <>
+          Need the <strong>brand first?</strong> See{" "}
+          <Link to="/industries/construction-branding-agency">
+            <strong>branding</strong> for <strong>construction.</strong>
+          </Link>
+          <br />
+          Need <strong>enquiries?</strong> See{" "}
+          <Link to="/marketing-agency-construction-architecture">
+            <strong>marketing</strong> for <strong>construction.</strong>
+          </Link>
+        </>
+      }
+      audiences={[
+        { label: "Builders and developers", icon: Building2 },
+        { label: "Architects and design consultancies", icon: Ruler },
+        { label: "Exterior, facade and landscape firms", icon: Trees },
+        { label: "Interior designers and decorators", icon: LampDesk },
+        { label: "Stone, tile and building-material suppliers", icon: BrickWall },
+      ]}
+      workFeatured={{
+        title: "Travellers Tribe",
+        tags: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling",
+        description:
+          "Cravent delivered branding, marketing and technology for a travel brand, showing end-to-end delivery.",
+        ctaLabel: "See the Travellers Tribe case study",
+        slug: "travellers-tribe-tech",
+        logo: travellersTriibeLogo,
+        logoAlt: "Travellers Triibe logo",
+        logoWidth: 372,
+      }}
+      workLayout="stacked"
+      workCards={[
+        {
+          title: "Arkisan",
+          description: "Sector brand Cravent built, which the system supports.",
+          ctaLabel: "See the Arkisan case study",
+          slug: "arkisan-marketing",
+          logo: arkisanLogo,
+          logoAlt: "Arkisan logo",
+        },
+        {
+          title: "Lemurian Designers",
+          description: "A stone design company that also does some interior and exterior work.",
+          ctaLabel: "See the Lemurian Designers case study",
+          logo: lemurianLogo,
+          logoAlt: "Lemurian Designers logo",
+        },
+      ]}
+      processSteps={[
+        {
+          title: "UNDERSTAND",
+          copy: "How leads, sites and quotes move today.",
+          image: processStep1,
+        },
+        {
+          title: "DEFINE",
+          copy: "Features, screens and integrations.",
+          image: processStep2,
+        },
+        {
+          title: "BUILD",
+          copy: "Short cycles with demos to your team.",
+          image: processStep3,
+        },
+        {
+          title: "LAUNCH",
+          copy: "Rollout, training and handover.",
+          image: processStep4,
+        },
+        {
+          title: "IMPROVE",
+          copy: "Adjust to how your team uses it.",
+          image: processStep5,
+        },
+      ]}
+      rocketIllustration={rocketIllustration}
       faqs={faqs}
-      closingCtaHeading="Tell us about your firm and your next build. Send a short brief and get a scoped proposal."
-      closingCtaButtonText="Start your brief"
-      otherIndustriesHeading="Other industries we build for"
-      otherIndustries={otherIndustries}
+      ctaTitleLines={["Tell us how your projects run today"]}
+      ctaDescription="Share your process and pain points. We will come back with a scope you can judge."
+      ctaPrimaryLabel="Book my Scoping Call"
     />
   );
 }
