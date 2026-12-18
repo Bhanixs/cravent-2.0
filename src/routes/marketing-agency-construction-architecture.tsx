@@ -1,178 +1,82 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { canonicalLink } from "@/lib/seo";
 import {
-  DomainLandingPage,
-  type WhatWeBuildItem,
-  type HowItWorksStep,
-  type WhyChooseItem,
-  type FAQItem,
-  type OtherIndustryLink,
-} from "@/components/site/DomainLandingPage";
-import { Compass, Search, Target, Camera, Building, Share2, Briefcase } from "lucide-react";
-import imgRealEstate from "@/assets/showcase/industry-realestate.jpg";
+  BrickWall,
+  Building2,
+  CalendarPlus,
+  ChartPie,
+  Images,
+  LampDesk,
+  MessagesSquare,
+  Ruler,
+  Smartphone,
+  Trees,
+} from "lucide-react";
+import { canonicalLink } from "@/lib/seo";
+import { MarketingLandingPage, type MarketingFaq } from "@/components/site/MarketingLandingPage";
+import heroIllustration from "@/assets/marketing-motion/construction-hero.svg";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import arkisanLogo from "@/assets/logos/arkisan-mark.png";
+import lemurianLogo from "@/assets/logos/lemurian.png";
+import processStep1 from "@/assets/process-construction/step-1.jpg";
+import processStep2 from "@/assets/process-construction/step-2.jpg";
+import processStep3 from "@/assets/process-construction/step-3.jpg";
+import processStep4 from "@/assets/process-construction/step-4.jpg";
+import processStep5 from "@/assets/process-construction/step-5.jpg";
+
+// Content follows the "MARKETING" page of the Cravent Construction Figma file.
 
 const canonicalUrl = "/marketing-agency-construction-architecture";
 const pageTitle = "Marketing Agency for Architects & Construction | Cravent";
 const metaDescription =
   "Custom lead generation, SEO, branding and content for architecture firms, builders and real estate developers. Planned around your projects. Cravent, Pondicherry & worldwide.";
-const primaryKeyword = "marketing agency for architects and builders";
-const secondaryKeywords =
-  "architecture firm marketing, construction company marketing, real estate developer marketing, interior design marketing, lead generation for builders, architectural photography and branding";
+const keywords =
+  "marketing agency for architects and builders, architecture firm marketing, construction company marketing, real estate developer marketing, interior design marketing, lead generation for builders, architectural photography and branding";
 
-const whatWeDoItems: WhatWeBuildItem[] = [
+// FAQ answers 1-5 are from the Figma prototype. TODO: the last answer ("Can you also manage
+// leads after the form?") is a draft; confirm it against Figma.
+const faqs: MarketingFaq[] = [
   {
-    num: "01",
-    title: "Brand and positioning.",
-    desc: "Define what you are known for, then express it in identity, tone and portfolio structure.",
-    icon: Compass,
+    question: "How can a builder or real estate firm get more qualified leads?",
+    answer:
+      "Combine local search, targeted ads and a landing page that filters by budget and location, then follow up quickly.",
   },
   {
-    num: "02",
-    title: "SEO and local visibility.",
-    desc: 'Be found for the searches that precede a project, from "architect for a villa" to "commercial contractor", in the markets you serve.',
-    icon: Search,
+    question: "How do architects and interior designers get clients online?",
+    answer:
+      "Through a searchable portfolio, local search and project content that shows the type of work you want more of.",
   },
   {
-    num: "03",
-    title: "Lead generation.",
-    desc: "Google and LinkedIn campaigns aimed at homeowners, developers and corporate buyers, with qualified enquiry forms.",
-    icon: Target,
+    question: "Do ads work for high-value projects?",
+    answer:
+      "They can bring enquiries; the sale still depends on follow-up and trust. We track to site visits, not just clicks.",
   },
   {
-    num: "04",
-    title: "Project storytelling.",
-    desc: "Case studies, photography direction, walkthrough films and award submissions that turn completed work into new business.",
-    icon: Camera,
+    question: "How soon will we see results?",
+    answer: "Ads can bring enquiries within weeks. Search takes months.",
   },
   {
-    num: "05",
-    title: "Real estate launch marketing.",
-    desc: "Pre-launch, launch and sustained sales campaigns for developments and residential projects.",
-    icon: Building,
+    question: "Do you work outside Puducherry?",
+    answer: "Yes, across India.",
   },
   {
-    num: "06",
-    title: "Social and content.",
-    desc: "Instagram, LinkedIn and Pinterest content that shows process, craft and results.",
-    icon: Share2,
-  },
-  {
-    num: "07",
-    title: "B2B and trade outreach.",
-    desc: "Reaching developers, consultants, procurement teams and suppliers.",
-    icon: Briefcase,
-  },
-];
-
-const howItWorksSteps: HowItWorksStep[] = [
-  {
-    step: "01",
-    title: "Brief",
-    body: "Your firm, your project types, the clients you want and the ones you don't.",
-  },
-  {
-    step: "02",
-    title: "Audit and plan",
-    body: "We review your portfolio, site, search presence and competitors, then write the plan.",
-  },
-  {
-    step: "03",
-    title: "Launch",
-    body: "Brand, content and campaigns go live in phases.",
-  },
-  {
-    step: "04",
-    title: "Report monthly",
-    body: "Enquiries, qualified leads, cost per lead and projects won.",
-  },
-  {
-    step: "05",
-    title: "Refine",
-    body: "We shift effort toward the sources that bring the right clients.",
-  },
-];
-
-const whyChooseItems: WhyChooseItem[] = [
-  {
-    title: "Quality over volume.",
-    desc: "We aim for the right enquiry, not the most enquiries.",
-  },
-  {
-    title: "We understand long sales cycles.",
-    desc: "Projects take months to close, so we track leads through to the signed contract.",
-  },
-  {
-    title: "Visual standards.",
-    desc: "Your marketing looks as considered as your work.",
-  },
-  {
-    title: "Local and international reach.",
-    desc: "We market to clients in your city and to overseas ones.",
-  },
-  {
-    title: "Website and marketing together.",
-    desc: "Our development team can build the portfolio site and client tools too.",
-  },
-];
-
-const faqs: FAQItem[] = [
-  {
-    q: "Do you offer ready-made marketing packages?",
-    a: "No. Every plan is designed for your firm, services and target clients.",
-  },
-  {
-    q: "Can marketing really generate leads for a construction or architecture firm?",
-    a: "Yes. Search and targeted advertising reach people while they are researching a project, which is when they shortlist firms.",
-  },
-  {
-    q: "Do you handle photography and project films?",
-    a: "We plan and direct them, and coordinate production with the right specialists for your projects.",
-  },
-  {
-    q: "Can you market a real estate development?",
-    a: "Yes. We run pre-launch and launch campaigns, and sustained lead generation for sales teams.",
-  },
-  {
-    q: "Do you work with firms outside India?",
-    a: "Yes. We work with practices, builders and developers in India and internationally.",
-  },
-  {
-    q: "Do you work with architects and builders in Pondicherry and across India?",
-    a: "Yes. Cravent is based in Pondicherry and works with firms locally, nationally and abroad.",
-  },
-];
-
-const otherIndustries: OtherIndustryLink[] = [
-  {
-    title: "Hospitality & Stays",
-    label: "Hospitality Marketing Agency",
-    url: "/marketing-agency-hospitality",
-    description:
-      "Direct booking acquisition, destination SEO, and guest retention for hotels and resorts.",
-  },
-  {
-    title: "Startups & Scaleups",
-    label: "Startup Marketing Agency",
-    url: "/marketing-agency-startups",
-    description:
-      "Launch marketing, SEO, paid growth, and product positioning for founders and venture-backed teams.",
-  },
-  {
-    title: "Fashion & Lifestyle",
-    label: "Fashion Marketing Agency",
-    url: "/marketing-agency-fashion",
-    description:
-      "Performance marketing, influencer campaigns, and editorial social growth for clothing brands.",
+    question: "Can you also manage leads after the form?",
+    answer: "Yes. We set up WhatsApp and email follow-up sequences so no enquiry goes cold.",
   },
 ];
 
 export const Route = createFileRoute("/marketing-agency-construction-architecture")({
   head: () => ({
-    links: [canonicalLink(canonicalUrl)],
+    links: [
+      canonicalLink(canonicalUrl),
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
     meta: [
       { title: pageTitle },
       { name: "description", content: metaDescription },
-      { name: "keywords", content: `${primaryKeyword}, ${secondaryKeywords}` },
+      { name: "keywords", content: keywords },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
@@ -184,43 +88,133 @@ export const Route = createFileRoute("/marketing-agency-construction-architectur
 
 function ConstructionMarketingPage() {
   return (
-    <DomainLandingPage
+    <MarketingLandingPage
       canonicalUrl={canonicalUrl}
       pageTitle={pageTitle}
       metaDescription={metaDescription}
-      serviceType="Marketing for architecture and construction"
+      serviceType="Construction and architecture marketing"
       breadcrumbName="Construction & Architecture Marketing"
-      sectorEyebrow="Architecture & Construction Marketing"
-      sectorTag="[ Sector Specialization ]"
-      h1="Win better projects by making your best work impossible to miss."
-      heroBody="Cravent is a marketing agency for architects, builders, contractors, interior studios and real estate developers. We plan each strategy from scratch around your projects and your ideal client, for firms in India and across the world. Based in Pondicherry, working with teams everywhere."
-      supportLine="No packages. No templates. Planned to order."
-      heroImage={imgRealEstate}
-      heroImageAlt="Marketing Agency for Architects and Builders"
-      heroBadgeTop="High-Value Enquiries"
-      heroBadgeBottom="Win Better Projects"
-      heroBadgeTag="Planned to Order"
-      problemHeading="Referrals built your firm. They shouldn't be the only thing growing it."
-      problemParagraphs={[
-        "Most practices and construction firms grow by word of mouth, which is powerful but unpredictable. Meanwhile prospective clients research online, compare portfolios and shortlist before anyone picks up the phone. We make sure your firm is found, understood and trusted at that moment.",
+      heroEyebrow="Marketing for construction, real estate and design · Puducherry & India"
+      heroTitleLines={["Turn enquiries into site visits", "and signed projects"]}
+      heroDescription="Cravent helps builders, developers, architects and interior and exterior firms get found by buyers and clients, run ads that bring qualified enquiries, and show their work in ways that win trust."
+      heroIllustration={heroIllustration}
+      heroArtWidth={653}
+      heroIllustrationAlt="Client reviewing a construction project online"
+      marqueeItems={[
+        "Brand, marketing and tech from one team",
+        "Arkisan and Lemurian Designers case studies",
       ]}
-      whatWeDoHeading="What we do"
-      whatWeDoEyebrow="Practice Marketing Scope"
-      whatWeDoLead="Qualified commercial and residential lead generation, project storytelling, and search visibility tailored to architecture practices and developers."
-      whatWeDoItems={whatWeDoItems}
-      howItWorksHeading="How a custom plan works"
-      howItWorksSteps={howItWorksSteps}
-      whyChooseHeading="Why firms choose Cravent"
-      whyChooseItems={whyChooseItems}
-      pairItWithText="Strong marketing needs a portfolio site that converts. See our web and app development for construction and architecture."
-      pairItWithLinkText="See our web and app development for construction and architecture"
-      pairItWithUrl="/web-app-development-construction-architecture"
-      pairItWithBadge="Tech Twin"
+      challengeTitle="Most firms in this sector grow on referrals,"
+      challengeTitleAccent="and referrals have a ceiling."
+      challengeIntro="Word of mouth built your business, but it is slow and unpredictable. Buyers and clients now search, compare and shortlist online before they call."
+      challengeCards={[
+        {
+          title: "Referral dependence",
+          copy: "Growth depends on who happens to recommend you this quarter.",
+        },
+        {
+          title: "Enquiries that don't convert",
+          copy: "Calls come in, but many are not serious or are never followed up.",
+        },
+        {
+          title: "Work that isn't shown well",
+          copy: "Great projects sit in phone galleries instead of working for you online.",
+        },
+      ]}
+      challengeBanner="Be found. Show the work. Follow up fast."
+      services={[
+        {
+          title: "Local and national SEO",
+          description:
+            "Rank for the searches buyers and clients make, by city and by project type.",
+          icon: Building2,
+        },
+        {
+          title: "Google and Meta ads",
+          description: "Lead campaigns for projects, launches and design enquiries.",
+          icon: CalendarPlus,
+        },
+        {
+          title: "Portfolio and project content",
+          description: "Photos, walkthroughs and case studies that prove quality.",
+          icon: Images,
+        },
+        {
+          title: "Social media and video",
+          description: "Site progress, before and after, and client stories.",
+          icon: Smartphone,
+        },
+        {
+          title: "Lead follow-up",
+          description: "WhatsApp and email sequences so no enquiry goes cold.",
+          icon: MessagesSquare,
+        },
+        {
+          title: "Tracking and reporting",
+          description: "See which channel gave each enquiry and each site visit.",
+          icon: ChartPie,
+        },
+      ]}
+      audiences={[
+        { label: "Builders and developers", icon: Building2 },
+        { label: "Interior designers and decorators", icon: LampDesk },
+        { label: "Architects and design consultancies", icon: Ruler },
+        { label: "Exterior, facade and landscape firms", icon: Trees },
+        { label: "Stone, tile and building-material suppliers", icon: BrickWall },
+      ]}
+      workFeatured={{
+        title: "Arkisan",
+        tags: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling",
+        description:
+          "Cravent built the brand a home construction and engineering firm now markets from.",
+        // Figma's button reads "See the Travellers Tribe case study" (copied from the
+        // Hospitality file); the card is Arkisan, so the label and link follow the card.
+        ctaLabel: "See the Arkisan case study",
+        slug: "arkisan-marketing",
+        logo: arkisanLogo,
+        logoAlt: "Arkisan logo",
+      }}
+      workLayout="stacked"
+      workCards={[
+        {
+          title: "Lemurian Designers",
+          description: "A stone design company that also does some interior and exterior work.",
+          ctaLabel: "See the Lemurian Designers case study",
+          logo: lemurianLogo,
+          logoAlt: "Lemurian Designers logo",
+        },
+      ]}
+      processSteps={[
+        {
+          title: "UNDERSTAND",
+          copy: "Your projects, buyers and current enquiries.",
+          image: processStep1,
+        },
+        {
+          title: "DEFINE",
+          copy: "The target, the channels and the monthly goal.",
+          image: processStep2,
+        },
+        {
+          title: "BUILD",
+          copy: "Tracking, pages, content and campaigns.",
+          image: processStep3,
+        },
+        {
+          title: "LAUNCH",
+          copy: "Go live and watch the first enquiries.",
+          image: processStep4,
+        },
+        {
+          title: "IMPROVE",
+          copy: "Weekly review; keep what brings site visits.",
+          image: processStep5,
+        },
+      ]}
+      rocketIllustration={rocketIllustration}
       faqs={faqs}
-      closingCtaHeading="Tell us about your firm and the clients you want. Send a short brief and get a written plan."
-      closingCtaButtonText="Start your brief"
-      otherIndustriesHeading="Other industries we build for"
-      otherIndustries={otherIndustries}
+      ctaTitleLines={["Grow past referrals"]}
+      ctaDescription="Tell us what you build or design. We will show you where your next clients are searching."
     />
   );
 }
