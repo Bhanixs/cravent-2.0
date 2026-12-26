@@ -98,7 +98,6 @@ function ConstructionWebDevPage() {
       heroArtWidth={542}
       // Figma: "Planning illustration • gentle drift + hover". The view-only file hides the
       // variant offsets, so this uses the same drift as the Hospitality software hero.
-      heroArtMotion={{ dx: 2, dy: -2.5, hoverScale: 1.035 }}
       heroIllustrationAlt="Team planning a construction project in one system"
       marqueeItems={[
         "Brand, marketing and tech from one team",

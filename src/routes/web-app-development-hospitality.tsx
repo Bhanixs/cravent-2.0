@@ -96,7 +96,6 @@ function HospitalityWebDevPage() {
       heroPrimaryLabel="Book my Scoping Call"
       heroIllustration={heroIllustration}
       heroArtWidth={561}
-      heroArtMotion={{ dx: 2, dy: -2.5, hoverScale: 581 / 561 }}
       heroIllustrationAlt="Team building a hospitality booking platform"
       marqueeItems={[
         "Based in Puducherry",

@@ -96,7 +96,6 @@ function FashionWebDevPage() {
       heroArtWidth={750}
       // Figma: "Shopping illustration • gentle drift + hover". The view-only file hides the
       // variant offsets, so this uses the same drift as the Hospitality software hero.
-      heroArtMotion={{ dx: 2, dy: -2.5, hoverScale: 1.035 }}
       heroIllustrationAlt="Shopper browsing a fashion store on a phone"
       marqueeItems={["Brand, marketing and tech from one team", "Valonk case study"]}
       challengeTitle="Shoppers leave stores that are"

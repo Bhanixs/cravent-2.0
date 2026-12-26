@@ -9,11 +9,11 @@ type BtnProps = {
   children: ReactNode;
   variant?: "primary" | "outline" | "ghost";
   size?: "md" | "lg";
-  to?: string;
+  to?: string | undefined;
   href?: string;
   className?: string;
   type?: "button" | "submit";
-  onClick?: () => void;
+  onClick?: (() => void) | undefined;
 };
 
 const btnBase =

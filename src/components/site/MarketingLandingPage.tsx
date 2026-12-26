@@ -1,3 +1,12 @@
+import {
+  LandingCommentsArt,
+  LandingPitchArt,
+} from "@/components/service-motion/landing-illustrations";
+import { IllustrationMotion, RocketImage } from "@/components/service-motion/illustrations";
+import { ProcessPreview } from "@/components/service-motion/process";
+import { useProcessSelection } from "@/components/service-motion/use-process-selection";
+import { RockingCard } from "@/components/service-motion/rocking-card";
+import { Ticker } from "@/components/service-motion/ticker";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -8,8 +17,6 @@ import processStep2 from "@/assets/process/step-2.jpg";
 import processStep3 from "@/assets/process/step-3.jpg";
 import processStep4 from "@/assets/process/step-4.jpg";
 import processStep5 from "@/assets/process/step-5.jpg";
-import servicesPitchSvg from "@/assets/marketing-motion/services-pitch.svg?raw";
-import faqCommentsSvg from "@/assets/marketing-motion/faq-comments.svg?raw";
 import { InlineSvg } from "@/components/site/InlineSvg";
 import "@/styles/startup-branding.css";
 import "@/styles/marketing-landing.css";
@@ -102,15 +109,11 @@ export interface MarketingLandingPageProps {
   heroIllustration: string;
   heroIllustrationAlt: string;
   /** Figma MARKETING ANIMATION export (raw SVG); when set it replaces heroIllustration and
-   *  plays the Figma Motion timeline (see marketing-landing.css). */
+   *  uses the same drift as the image version. */
   heroArtSvg?: string;
   /** Width of the hero art frame in the 1728px Figma MARKETING page (default 436). */
   heroArtWidth?: number;
-  /** Figma "gentle drift + hover" component: drift offset in px (default 0, −2.5) and the
-   *  hover scale (SOFTWARE pages); omit hoverScale for no hover effect. */
-  heroArtMotion?: { dx: number; dy: number; hoverScale?: number };
-  /** Id prefix for heroArtSvg; the CSS keys each hero's per-layer timeline on it (default mkh,
-   *  the Startup MARKETING hero; mks is the Startup SOFTWARE hero). */
+  /** Namespace for the IDs in the inline hero illustration. */
   heroArtPrefix?: string;
   marqueeItems: string[];
 
@@ -208,37 +211,6 @@ function useJumpBar() {
 }
 
 /* Scroll reveal: each section after the hero fades up the first time it enters the screen. */
-function useScrollReveal() {
-  useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".mk-page .mk-reveal"));
-    if (els.length === 0) return;
-    if (
-      !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      els.forEach((el) => el.classList.add("mk-in"));
-      return;
-    }
-    document.documentElement.classList.add("mk-reveal-ready");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("mk-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.08 },
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => {
-      observer.disconnect();
-      document.documentElement.classList.remove("mk-reveal-ready");
-    };
-  }, []);
-}
-
 /* Desktop hero: shrink the headline only if its longest line is wider than the content column,
    and keep the illustration below the headline so white art never sits behind white text. */
 function useHeroFit() {
@@ -305,7 +277,6 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
     heroIllustrationAlt,
     heroArtSvg,
     heroArtWidth = 436,
-    heroArtMotion,
     heroArtPrefix = "mkh",
     marqueeItems,
     challengeTitle,
@@ -346,17 +317,8 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
 
   const { activeSectionId, setActiveSectionId, navMenuOpen, setNavMenuOpen, jumpBarRef } =
     useJumpBar();
-  useScrollReveal();
   useHeroFit();
-  const heroHoverClass = heroArtMotion?.hoverScale ? " mk-hero-hover" : "";
-  const heroMotionStyle = heroArtMotion
-    ? ({
-        "--mk-dx": `${heroArtMotion.dx}px`,
-        "--mk-dy": `${heroArtMotion.dy}px`,
-        "--mk-hover-scale": heroArtMotion.hoverScale ?? 1,
-      } as CSSProperties)
-    : undefined;
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const { current, stepProps } = useProcessSelection();
 
   const activeSection = sectionLinks.find((s) => s.id === activeSectionId) ?? firstSection;
   const otherSections = sectionLinks.filter((s) => s.id !== activeSection.id);
@@ -424,7 +386,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
   ];
 
   return (
-    <div className="startup-page mk-page" id="top">
+    <div className="startup-page mk-page service-page" id="top">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
@@ -500,9 +462,9 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
                 <p className="sb-hero-eyebrow">{heroEyebrow}</p>
                 <h1 className="sb-hero-title" id="page-title">
                   {heroTitleLines.map((line, i) => (
-                    <span key={line}>
+                    <span className="sb-hero-line" key={line}>
                       {i > 0 && <br />}
-                      {line}
+                      <span>{line}</span>
                     </span>
                   ))}
                 </h1>
@@ -521,45 +483,43 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
                 className="sb-hero-illustration"
                 style={{ "--mk-hero-w": heroArtWidth } as CSSProperties}
               >
-                {heroArtSvg ? (
-                  <InlineSvg
-                    svg={heroArtSvg}
-                    prefix={heroArtPrefix}
-                    className={`mk-hero-art mk-anim-hero${heroHoverClass}`}
-                    style={heroMotionStyle}
-                    label={heroIllustrationAlt}
-                  />
-                ) : (
-                  <img
-                    className={`mk-hero-art mk-hero-img${heroHoverClass}`}
-                    style={heroMotionStyle}
-                    src={heroIllustration}
-                    alt={heroIllustrationAlt}
-                    width={heroArtWidth}
-                    height={heroArtWidth}
-                    fetchPriority="high"
-                  />
-                )}
+                <IllustrationMotion className="mk-hero-art motion-hero" decorative={false}>
+                  {heroArtSvg ? (
+                    <InlineSvg
+                      svg={heroArtSvg}
+                      prefix={heroArtPrefix}
+                      className="hero-drift"
+                      label={heroIllustrationAlt}
+                    />
+                  ) : (
+                    <img
+                      className="hero-drift"
+                      src={heroIllustration}
+                      alt={heroIllustrationAlt}
+                      width={heroArtWidth}
+                      height={heroArtWidth}
+                      fetchPriority="high"
+                    />
+                  )}
+                </IllustrationMotion>
               </div>
             </div>
 
-            <div className="sb-marquee-box" aria-label="Agency highlights">
-              <div className="sb-marquee-track">
-                {[0, 1].map((dup) => (
-                  <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
-                    {marqueeItems.flatMap((item) => [
-                      <span key={item}>{item}</span>,
-                      <span key={`${item}-dot`}>•</span>,
-                    ])}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Ticker>
+              {[0, 1].map((dup) => (
+                <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
+                  {marqueeItems.flatMap((item) => [
+                    <span key={item}>{item}</span>,
+                    <span key={`${item}-dot`}>•</span>,
+                  ])}
+                </div>
+              ))}
+            </Ticker>
           </div>
         </section>
 
         {/* 2. THE CHALLENGE */}
-        <section className="sb-challenge mk-reveal" id="challenge">
+        <section className="sb-challenge" id="challenge">
           <div className="sb-wrap">
             <div className="sb-challenge-header mk-challenge-header">
               <div>
@@ -600,27 +560,39 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
               </svg>
 
               <div className="sb-challenge-grid">
-                <article className="sb-challenge-card sb-challenge-card--1">
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--1"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">1.</span>
                   <div className="sb-challenge-card-body">
                     <h3>{card1.title}</h3>
                     <p>{card1.copy}</p>
                   </div>
-                </article>
-                <article className="sb-challenge-card sb-challenge-card--3">
+                </RockingCard>
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--3"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">3.</span>
                   <div className="sb-challenge-card-body">
                     <h3>{card3.title}</h3>
                     <p>{card3.copy}</p>
                   </div>
-                </article>
-                <article className="sb-challenge-card sb-challenge-card--2">
+                </RockingCard>
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--2"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">2.</span>
                   <div className="sb-challenge-card-body">
                     <h3>{card2.title}</h3>
                     <p>{card2.copy}</p>
                   </div>
-                </article>
+                </RockingCard>
               </div>
             </div>
 
@@ -631,37 +603,35 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         </section>
 
         {/* 3. WHAT WE DO */}
-        <section className="sb-services mk-reveal" id="services">
+        <section className="sb-services" id="services">
           <div className="sb-wrap">
             <div className="sb-services-header">
               <div>
                 <p className="sb-eyebrow sb-eyebrow-light">OUR SERVICES</p>
                 <h2 className="sb-services-title">WHAT WE DO</h2>
               </div>
-              <InlineSvg
-                svg={servicesPitchSvg}
-                prefix="mkp"
-                className="sb-services-illustration mk-anim-pitch"
-              />
+              <LandingPitchArt />
             </div>
 
             <div className="sb-services-grid">
               {services.map(({ title, description, icon: Icon, iconWidth }) => (
                 <article className="sb-service-card" key={title}>
-                  <div className="sb-service-card-top">
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                  <div className="sb-service-icon-box" aria-hidden="true">
-                    {typeof Icon === "string" ? (
-                      <img
-                        src={Icon}
-                        alt=""
-                        style={{ width: iconWidth ?? 94, height: "auto", maxHeight: 130 }}
-                      />
-                    ) : (
-                      <Icon strokeWidth={1.6} />
-                    )}
+                  <div className="service-card-surface">
+                    <div className="sb-service-card-top">
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </div>
+                    <div className="sb-service-icon-box" aria-hidden="true">
+                      {typeof Icon === "string" ? (
+                        <img
+                          src={Icon}
+                          alt=""
+                          style={{ width: iconWidth ?? 94, height: "auto", maxHeight: 130 }}
+                        />
+                      ) : (
+                        <Icon strokeWidth={1.6} />
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}
@@ -672,7 +642,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         </section>
 
         {/* 4. WHO WE WORK WITH */}
-        <section className="sb-whowe mk-reveal" id="who-we-work-with">
+        <section className="sb-whowe" id="who-we-work-with">
           <div className="sb-wrap">
             <p className="sb-eyebrow sb-eyebrow-blue">WHO WE WORK WITH</p>
             <h2 className="sb-whowe-title">WHO WE WORK WITH</h2>
@@ -695,7 +665,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         </section>
 
         {/* 5. OUR WORK */}
-        <section className="sb-work mk-reveal" id="work">
+        <section className="sb-work" id="work">
           <div className="sb-wrap">
             <p className="sb-eyebrow sb-eyebrow-light">OUR WORK</p>
             <h2 className="sb-work-title">{workTitle}</h2>
@@ -776,7 +746,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         </section>
 
         {/* 6. HOW WE DO IT */}
-        <section className="sb-process mk-reveal" id="process">
+        <section className="sb-process" id="process">
           <div className="sb-wrap">
             <div className="sb-process-header">
               <div>
@@ -785,47 +755,30 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
                   HOW <span>WE DO IT</span>
                 </h2>
               </div>
-              <div className="sb-rocket-wrap" aria-hidden="true">
-                <img
-                  className="sb-rocket-img"
-                  src={rocketIllustration}
-                  alt=""
-                  width={152}
-                  height={194}
-                />
-                <img
-                  className="mk-rocket-smoke"
-                  src={rocketIllustration}
-                  alt=""
-                  width={152}
-                  height={194}
-                />
-              </div>
+              <RocketImage src={rocketIllustration} />
             </div>
 
             <div className="sb-process-split">
-              <ol className="sb-process-list" onMouseLeave={() => setHoveredStep(null)}>
+              <ol className="sb-process-list">
                 {processSteps.map((step, index) => (
-                  <li
-                    key={step.title}
-                    className={`sb-process-card${hoveredStep === index ? " is-active" : ""}`}
-                    onMouseEnter={() => setHoveredStep(index)}
-                    onFocus={() => setHoveredStep(index)}
-                    onBlur={() => setHoveredStep(null)}
-                    onClick={() => setHoveredStep(hoveredStep === index ? null : index)}
-                    tabIndex={0}
-                  >
-                    <span className="sb-process-num">{index + 1}.</span>
-                    <div className="sb-process-card-body">
-                      <h3>{step.title}</h3>
-                      <p>{step.copy}</p>
-                    </div>
+                  <li key={step.title}>
+                    <button type="button" className="sb-process-card" {...stepProps(index)}>
+                      <span className="sb-process-num">{index + 1}.</span>
+                      <span className="sb-process-card-body">
+                        <strong>{step.title}</strong>
+                        <span>{step.copy}</span>
+                      </span>
+                    </button>
                   </li>
                 ))}
               </ol>
 
-              <div className="sb-process-preview" aria-live="polite">
-                <div className={`sb-process-default${hoveredStep !== null ? " is-hidden" : ""}`}>
+              <ProcessPreview className="sb-process-preview" active={current !== null}>
+                <div
+                  className="sb-process-default"
+                  data-active={current === null}
+                  aria-hidden={current !== null}
+                >
                   <img src={craventImage} alt="Cravent" />
                 </div>
                 {processSteps.map((step, index) => {
@@ -835,33 +788,31 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
                       key={step.title}
                       src={image}
                       alt={step.imageAlt ?? step.title}
-                      className={`sb-process-step-img${hoveredStep === index ? " is-visible" : ""}`}
+                      className="sb-process-step-img"
+                      data-active={current === index}
+                      aria-hidden={current !== index}
                     />
                   ) : null;
                 })}
-              </div>
+              </ProcessPreview>
             </div>
           </div>
         </section>
 
         {/* 7. FAQS */}
-        <section className="sb-faqs mk-reveal" id="faq">
+        <section className="sb-faqs" id="faq">
           <div className="sb-wrap">
             <div className="sb-faqs-header">
               <div>
                 <p className="sb-eyebrow sb-eyebrow-light">QUESTIONS</p>
                 <h2 className="sb-faqs-title">FAQS</h2>
               </div>
-              <InlineSvg
-                svg={faqCommentsSvg}
-                prefix="mkc"
-                className="sb-faqs-comments-img mk-anim-comments"
-              />
+              <LandingCommentsArt />
             </div>
 
             <div className="sb-faq-list">
               {faqs.map(({ question, answer }) => (
-                <details className="sb-faq-item" key={question}>
+                <details className="sb-faq-item" name="branding-faq" key={question}>
                   <summary>
                     <span>{question}</span>
                     <span className="sb-faq-plus" aria-hidden="true">
@@ -876,7 +827,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         </section>
 
         {/* 8. CLOSING CTA */}
-        <section className="sb-cta mk-reveal" id="contact">
+        <section className="sb-cta" id="contact">
           <div className="sb-wrap">
             <p className="sb-eyebrow sb-eyebrow-light">LET'S MAKE IT HAPPEN</p>
             <h2 className="sb-cta-title">

@@ -101,7 +101,6 @@ function StartupWebDevPage() {
       heroArtWidth={419}
       // Figma "Analytics illustration • gentle drift + hover": parts drift on their own (CSS,
       // mks- ids); hover scales the frame 419 → 434px.
-      heroArtMotion={{ dx: 0, dy: 0, hoverScale: 433.8 / 419.2 }}
       heroIllustrationAlt="Founder reviewing product analytics on a dashboard"
       marqueeItems={[
         "Brand, marketing and tech from one team",

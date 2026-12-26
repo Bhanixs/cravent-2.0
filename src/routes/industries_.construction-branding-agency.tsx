@@ -1,6 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { audiences, faqs, problems, projects, services } from "@/components/construction-branding/data";
+import {
+  audiences,
+  faqs,
+  problems,
+  projects,
+  services,
+} from "@/components/construction-branding/data";
 import { figmaAssets } from "@/components/construction-branding/figma-assets";
 import {
   CommentsArt,
@@ -17,7 +23,7 @@ import {
   Ticker,
   WorkButton,
 } from "@/components/construction-branding/interactions";
-import { RockingCard } from "@/components/construction-branding/rocking-card";
+import { RockingCard } from "@/components/service-motion/rocking-card";
 import "@/styles/construction-branding.css";
 
 const pageTitle = "Branding for Construction, Real Estate & Architecture | Cravent";
@@ -114,7 +120,7 @@ function Hero() {
 
 function Challenge() {
   return (
-    <section className="challenge" id="challenge">
+    <section className="challenge branding-challenge" id="challenge">
       <div className="frame">
         <SectionHeading label="The challenge">
           Buyers can&apos;t inspect your standards
@@ -125,37 +131,39 @@ function Challenge() {
           A home, a design or a building is a big, slow decision. Clients look for proof of quality
           and honesty before they ever visit.
         </p>
-        <img
-          decoding="async"
-          loading="lazy"
-          src={figmaAssets.spiralLeft}
-          alt=""
-          width={165}
-          height={60}
-          className="spiral spiral-left"
-        />
-        <img
-          decoding="async"
-          loading="lazy"
-          src={figmaAssets.spiralRight}
-          alt=""
-          width={165}
-          height={60}
-          className="spiral spiral-right"
-        />
-        <ol className="problems">
-          {problems.map(([title, description], index) => (
-            <RockingCard key={title}>
-              <span className="problem-number" aria-hidden="true">
-                {index + 1}.
-              </span>
-              <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            </RockingCard>
-          ))}
-        </ol>
+        <div className="challenge-stage">
+          <img
+            decoding="async"
+            loading="lazy"
+            src={figmaAssets.spiralLeft}
+            alt=""
+            width={165}
+            height={60}
+            className="spiral spiral-left"
+          />
+          <img
+            decoding="async"
+            loading="lazy"
+            src={figmaAssets.spiralRight}
+            alt=""
+            width={165}
+            height={60}
+            className="spiral spiral-right"
+          />
+          <ol className="problems">
+            {problems.map(([title, description], index) => (
+              <RockingCard key={title}>
+                <span className="problem-number" aria-hidden="true">
+                  {index + 1}.
+                </span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </RockingCard>
+            ))}
+          </ol>
+        </div>
         <p className="challenge-banner">Show the standard. Make it consistent. Keep it simple.</p>
       </div>
     </section>
@@ -168,16 +176,16 @@ function Services() {
       <div className="frame">
         <SectionHeading label="Our services">What we do</SectionHeading>
         <PitchArt />
-        <ul className="service-grid">
+        <ul className="service-grid sb-services-grid">
           {services.map(({ title, description, icon }) => (
-            <li className="service-card" key={title}>
+            <li className="sb-service-card" key={title}>
               <div className="service-card-surface">
-                <div className="service-copy">
+                <div className="sb-service-card-top">
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-                <div className="service-icon">
-                  <img decoding="async" loading="lazy" src={icon} alt="" className="fill-image" />
+                <div className="sb-service-icon-box" aria-hidden="true">
+                  <img decoding="async" loading="lazy" src={icon} alt="" />
                 </div>
               </div>
             </li>
@@ -239,19 +247,21 @@ function Work() {
 
 function ConstructionBrandingPage() {
   return (
-    <div className="cb-page" id="top">
+    <div className="cb-page service-page" id="top">
       <SectionNav />
       <Hero />
       <Challenge />
       <Services />
       <Industries />
       <Work />
-      <section className="process" id="process">
+      <section className="process branding-process" id="process">
         <div className="frame">
-          <SectionHeading label="Our process">
-            How <em>we do it</em>
-          </SectionHeading>
-          <RocketArt />
+          <div className="process-heading">
+            <SectionHeading label="Our process">
+              How <em>we do it</em>
+            </SectionHeading>
+            <RocketArt />
+          </div>
           <ProcessSteps />
         </div>
       </section>

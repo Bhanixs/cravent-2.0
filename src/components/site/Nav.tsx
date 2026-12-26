@@ -35,6 +35,7 @@ export function Nav() {
   return (
     <>
       <header
+        data-site-nav={scrolled ? "compact" : "expanded"}
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-primary",
           scrolled
@@ -80,6 +81,8 @@ export function Nav() {
             <button
               onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
+              aria-controls="site-mobile-menu"
+              aria-expanded={open}
               className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-border transition-colors hover:border-background lg:hidden"
             >
               <span
@@ -100,8 +103,10 @@ export function Nav() {
       </header>
 
       <div
+        id="site-mobile-menu"
+        inert={!open}
         className={cn(
-          "fixed inset-0 z-40 grid-bg bg-background transition-all duration-500 lg:hidden overflow-y-auto",
+          "fixed inset-0 z-[45] grid-bg bg-background transition-all duration-500 lg:hidden overflow-y-auto",
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >

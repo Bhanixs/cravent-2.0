@@ -17,10 +17,11 @@ export function Hero() {
   // Keep WebGL out of the critical rendering path. Enable it only after a
   // meaningful desktop interaction, while preserving the static hero fallback.
   useEffect(() => {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
     if (
       window.matchMedia("(max-width: 767px), (hover: none), (pointer: coarse)").matches ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      navigator.connection?.saveData
+      connection?.saveData
     ) {
       return;
     }
