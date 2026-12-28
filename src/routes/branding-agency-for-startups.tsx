@@ -2,12 +2,7 @@
 import type { ReactNode } from "react";
 import { audiences, faqs, problems, projects, services } from "@/components/startup-branding/data";
 import { figmaAssets } from "@/components/startup-branding/figma-assets";
-import {
-  CommentsArt,
-  HeroArt,
-  PitchArt,
-  RocketArt,
-} from "@/components/startup-branding/figma-art";
+import { CommentsArt, HeroArt, PitchArt, RocketArt } from "@/components/startup-branding/figma-art";
 import {
   AuditButton,
   ContactButton,
@@ -17,7 +12,7 @@ import {
   Ticker,
   WorkButton,
 } from "@/components/startup-branding/interactions";
-import { RockingCard } from "@/components/startup-branding/rocking-card";
+import { RockingCard } from "@/components/service-motion/rocking-card";
 import "@/styles/startup-branding-page.css";
 
 const pageTitle = "Branding Agency for Startups: Identity to Launch | Cravent";
@@ -172,15 +167,18 @@ function Services() {
       <div className="frame">
         <SectionHeading label="Our services">What we do</SectionHeading>
         <PitchArt />
-        <ul className="service-grid">
+        <ul className="service-grid sb-services-grid">
           {services.map(({ title, description, icon }, index) => (
-            <li className="service-card" key={title}>
+            <li className="sb-service-card" key={title}>
               <div className="service-card-surface">
-                <div className="service-copy">
+                <div className="sb-service-card-top">
                   <h3>{title}</h3>
                   <p>{description}</p>
                 </div>
-                <div className={`service-icon${index === 0 ? " service-icon-original" : ""}`}>
+                <div
+                  className={`sb-service-icon-box${index === 0 ? " service-icon-original" : ""}`}
+                  aria-hidden="true"
+                >
                   <img
                     src={icon}
                     alt=""
@@ -252,19 +250,21 @@ function Work() {
 
 function StartupBrandingPage() {
   return (
-    <div className="sb-page" id="top">
+    <div className="sb-page service-page" id="top">
       <SectionNav />
       <Hero />
       <Challenge />
       <Services />
       <Industries />
       <Work />
-      <section className="process" id="process">
+      <section className="process branding-process" id="process">
         <div className="frame">
-          <SectionHeading label="Our process">
-            How <em>we do it</em>
-          </SectionHeading>
-          <RocketArt />
+          <div className="process-heading">
+            <SectionHeading label="Our process">
+              How <em>we do it</em>
+            </SectionHeading>
+            <RocketArt />
+          </div>
           <ProcessSteps />
         </div>
       </section>

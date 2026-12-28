@@ -1,193 +1,75 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { canonicalLink } from "@/lib/seo";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  DomainLandingPage,
-  type WhatWeBuildItem,
-  type HowItWorksStep,
-  type WhyChooseItem,
-  type FAQItem,
-  type OtherIndustryLink,
-} from "@/components/site/DomainLandingPage";
-import {
-  Sparkles,
-  Camera,
-  Users,
-  TrendingUp,
-  Search,
-  MessageCircle,
-  Calendar,
+  ChartNoAxesCombined,
+  Gem,
+  MessagesSquare,
+  Scissors,
+  Shirt,
+  ShoppingBag,
+  ShoppingCart,
+  Smartphone,
   Store,
 } from "lucide-react";
-import imgFashion from "@/assets/showcase/industry-fashion.jpg";
+import { canonicalLink } from "@/lib/seo";
+import { MarketingLandingPage, type MarketingFaq } from "@/components/site/MarketingLandingPage";
+import heroIllustration from "@/assets/marketing-motion/fashion-hero.svg";
+import rocketIllustration from "@/assets/startup-rocket-illustration-v2.png";
+import valonkLogo from "@/assets/logos/valonk.png";
+import processStep1 from "@/assets/process-fashion/step-1.jpg";
+import processStep2 from "@/assets/process-fashion/step-2.jpg";
+import processStep3 from "@/assets/process-fashion/step-3.jpg";
+import processStep4 from "@/assets/process-fashion/step-4.jpg";
+import processStep5 from "@/assets/process-fashion/step-5.jpg";
+
+// Content follows the "MARKETING" page of the Cravent Fashion Figma file.
 
 const canonicalUrl = "/marketing-agency-fashion";
 const pageTitle = "Fashion Marketing Agency for Brands & Labels | Cravent";
 const metaDescription =
   "Custom brand, social, influencer, SEO and performance marketing for fashion labels, boutiques and D2C brands. Planned around your collection. Cravent, Pondicherry & worldwide.";
-const primaryKeyword = "fashion marketing agency";
-const secondaryKeywords =
-  "fashion brand marketing, D2C fashion marketing, fashion influencer marketing, fashion SEO, clothing brand social media marketing, fashion campaign agency";
+const keywords =
+  "fashion marketing agency, fashion brand marketing, D2C fashion marketing, fashion influencer marketing, fashion SEO, clothing brand social media marketing, fashion campaign agency";
 
-const whatWeDoItems: WhatWeBuildItem[] = [
+// FAQ answers 1-4 are from the Figma prototype. TODO: the last answer ("Can you also build
+// or fix our online store?") is a draft; confirm it against Figma.
+const faqs: MarketingFaq[] = [
   {
-    num: "01",
-    title: "Brand identity and positioning.",
-    desc: "Name, visual system, voice and storytelling that make your label recognisable.",
-    icon: Sparkles,
+    question: "How do I sell more fashion online?",
+    answer:
+      "Clear offers, tested creatives, a store that converts and retargeting. We start by finding what already works.",
   },
   {
-    num: "02",
-    title: "Social content and creative.",
-    desc: "Shoots, reels, lookbooks and campaign direction made for Instagram, YouTube and short-form video.",
-    icon: Camera,
+    question: "Is Instagram enough?",
+    answer: "It builds attention, but search and email often convert better. We balance them.",
   },
   {
-    num: "03",
-    title: "Influencer and creator marketing.",
-    desc: "Creators and stylists matched to your customer, with briefs, usage rights and tracked sales.",
-    icon: Users,
+    question: "How much should a new label spend on ads?",
+    answer:
+      "It depends on your margin and price. In the audit we set a small test budget and a return target.",
   },
   {
-    num: "04",
-    title: "Performance marketing.",
-    desc: "Meta, Google and shopping campaigns tied to revenue, return on ad spend and customer acquisition cost.",
-    icon: TrendingUp,
+    question: "Do you work outside Puducherry?",
+    answer: "Yes, across India.",
   },
   {
-    num: "05",
-    title: "SEO and content.",
-    desc: 'Rank for what your customers search, from "occasion wear" to "sustainable cotton kurta", for India and international markets.',
-    icon: Search,
-  },
-  {
-    num: "06",
-    title: "Email, WhatsApp and retention.",
-    desc: "Drop alerts, abandoned-cart recovery, loyalty and win-back journeys.",
-    icon: MessageCircle,
-  },
-  {
-    num: "07",
-    title: "Launch and drop campaigns.",
-    desc: "Collection launches, pop-ups, sale events and festive and wedding season plans.",
-    icon: Calendar,
-  },
-  {
-    num: "08",
-    title: "Marketplace and wholesale growth.",
-    desc: "Positioning and promotion across your own store and third-party platforms.",
-    icon: Store,
-  },
-];
-
-const howItWorksSteps: HowItWorksStep[] = [
-  {
-    step: "01",
-    title: "Brief",
-    body: "Your label, your customer, your price points and your sales channels.",
-  },
-  {
-    step: "02",
-    title: "Audit and plan",
-    body: "We review your brand, store, ads and competitors and write the plan with targets.",
-  },
-  {
-    step: "03",
-    title: "Launch",
-    body: "Creative and campaigns roll out in phases, around your collection calendar.",
-  },
-  {
-    step: "04",
-    title: "Report monthly",
-    body: "Revenue, return on ad spend, new versus repeat customers and cost per acquisition.",
-  },
-  {
-    step: "05",
-    title: "Refine",
-    body: "We shift budget and creative toward what sells.",
-  },
-];
-
-const whyChooseItems: WhyChooseItem[] = [
-  {
-    title: "Creative with commercial discipline.",
-    desc: "Beautiful and accountable to sales.",
-  },
-  {
-    title: "Built around your calendar.",
-    desc: "Seasons, drops, festivals and sale periods set the rhythm.",
-  },
-  {
-    title: "Domestic and international customers.",
-    desc: "Channels, creators and messaging tuned for each market.",
-  },
-  {
-    title: "Store and marketing together.",
-    desc: "Our development team can fix conversion problems in your store directly.",
-  },
-  {
-    title: "Clear reporting.",
-    desc: "You see spend, revenue and what we recommend next.",
-  },
-];
-
-const faqs: FAQItem[] = [
-  {
-    q: "Do you sell fixed marketing packages?",
-    a: "No. Every plan is custom, shaped by your label, customer and budget.",
-  },
-  {
-    q: "Do you handle content creation as well as ads?",
-    a: "Yes. We direct shoots, reels and campaigns, and run the ads that distribute them.",
-  },
-  {
-    q: "Can you work with influencers and creators?",
-    a: "Yes. We handle selection, briefs, contracts and tracking.",
-  },
-  {
-    q: "How do you measure results?",
-    a: "By revenue, return on ad spend, customer acquisition cost and repeat-purchase rate.",
-  },
-  {
-    q: "Do you work with fashion brands outside India?",
-    a: "Yes. We run India-first, export and multi-market programmes.",
-  },
-  {
-    q: "Do you work with fashion brands in Pondicherry and across India?",
-    a: "Yes. Cravent is based in Pondicherry and works with labels and boutiques locally, nationally and abroad.",
-  },
-];
-
-const otherIndustries: OtherIndustryLink[] = [
-  {
-    title: "Hospitality & Stays",
-    label: "Hospitality Marketing Agency",
-    url: "/marketing-agency-hospitality",
-    description:
-      "Direct booking acquisition, destination SEO, and guest retention for hotels and resorts.",
-  },
-  {
-    title: "Startups & Scaleups",
-    label: "Startup Marketing Agency",
-    url: "/marketing-agency-startups",
-    description:
-      "Launch marketing, SEO, paid growth, and product positioning for founders and venture-backed teams.",
-  },
-  {
-    title: "Construction & Builders",
-    label: "Marketing Agency for Construction & Architecture",
-    url: "/marketing-agency-construction-architecture",
-    description:
-      "High-value project lead generation, SEO, and visual portfolio storytelling for builders and architects.",
+    question: "Can you also build or fix our online store?",
+    answer: "Yes. Our team also builds stores; see our fashion ecommerce development.",
   },
 ];
 
 export const Route = createFileRoute("/marketing-agency-fashion")({
   head: () => ({
-    links: [canonicalLink(canonicalUrl)],
+    links: [
+      canonicalLink(canonicalUrl),
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap",
+      },
+    ],
     meta: [
       { title: pageTitle },
       { name: "description", content: metaDescription },
-      { name: "keywords", content: `${primaryKeyword}, ${secondaryKeywords}` },
+      { name: "keywords", content: keywords },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: metaDescription },
       { property: "og:type", content: "website" },
@@ -199,44 +81,138 @@ export const Route = createFileRoute("/marketing-agency-fashion")({
 
 function FashionMarketingPage() {
   return (
-    <DomainLandingPage
+    <MarketingLandingPage
       canonicalUrl={canonicalUrl}
       pageTitle={pageTitle}
       metaDescription={metaDescription}
       serviceType="Fashion marketing"
       breadcrumbName="Fashion Marketing"
-      sectorEyebrow="Fashion Marketing Agency"
-      sectorTag="[ Sector Specialization ]"
-      h1="Marketing that gives your label a point of view and a growing customer base."
-      heroBody="Cravent is a marketing agency for fashion labels, boutiques, designers and D2C brands. We plan each strategy from scratch around your collection and your customer, for fashion businesses in India and across the world. Based in Pondicherry, working with teams everywhere."
-      supportLine="No packages. No templates. Planned to order."
-      heroImage={imgFashion}
-      heroImageAlt="Fashion Marketing Agency for Brands and Labels"
-      heroBadgeTop="Brand Elevation"
-      heroBadgeBottom="Audience To Repeat Buyers"
-      heroBadgeTag="Planned to Order"
-      problemHeading="Great product isn't enough on a crowded feed"
-      problemParagraphs={[
-        "Fashion competes for attention every second. Brands that grow have a clear identity, content that stops the scroll and paid spend that turns attention into repeat buyers. We build all three around your label, and measure them on sales and customer value, not follower counts.",
+      // Figma says "Fashion branding agency" here (copied from the branding page); this is
+      // the marketing page, so it reads "marketing". Confirm with the design team.
+      heroEyebrow="Fashion marketing agency · Puducherry & India"
+      heroTitleLines={["Turn followers", "into buyers"]}
+      heroDescription="Cravent helps fashion labels and boutiques find shoppers, run Meta and Google ads that return more than they cost, and bring customers back for the next drop."
+      heroPrimaryLabel="Book a Growth Audit"
+      ctaPrimaryLabel="Book my Growth Audit"
+      heroIllustration={heroIllustration}
+      heroArtWidth={572}
+      heroIllustrationAlt="Shopper browsing a fashion brand online"
+      marqueeItems={["Brand, marketing and tech from one team", "Valonk case study"]}
+      challengeTitle="Likes are easy."
+      challengeTitleAccent="Orders are not."
+      challengeAccentNewLine
+      challengeIntro="Many labels grow followers but not sales. Without a clear offer, tracking and follow-up, ad spend leaks into attention that never buys."
+      challengeCards={[
+        {
+          title: "Followers who don't buy",
+          copy: "Reach without a path to purchase.",
+        },
+        {
+          title: "Ads that cost more than they earn",
+          copy: "No tracking on what each rupee returns.",
+        },
+        {
+          title: "One-time buyers",
+          copy: "No plan to bring customers back for the next collection.",
+        },
       ]}
-      whatWeDoHeading="What we do"
-      whatWeDoEyebrow="Fashion Growth Scope"
-      whatWeDoLead="High-aesthetic campaign direction, influencer collaborations, and performance media built for apparel and lifestyle labels."
-      whatWeDoItems={whatWeDoItems}
-      howItWorksHeading="How a custom plan works"
-      howItWorksSteps={howItWorksSteps}
-      howItWorksNote="No fixed packages. The plan is built for your label, not borrowed from another."
-      whyChooseHeading="Why fashion brands choose Cravent"
-      whyChooseItems={whyChooseItems}
-      pairItWithText="Marketing works hardest on a store built to convert. See our web and app development for fashion."
-      pairItWithLinkText="See our web and app development for fashion"
-      pairItWithUrl="/web-app-development-fashion"
-      pairItWithBadge="Tech Twin"
+      challengeBanner="Track returns. Test creatives. Retain buyers."
+      services={[
+        {
+          title: "Instagram and Meta Ads",
+          description: "Creative tests and catalogue ads for the right shoppers.",
+          icon: ShoppingBag,
+        },
+        {
+          // Figma reads "Google Shoppers and search"; Google's product is "Shopping".
+          title: "Google Shopping and search",
+          description: "Capture shoppers already looking for what you sell.",
+          icon: ShoppingCart,
+        },
+        {
+          title: "Fashion SEO",
+          description: "Category and collection pages that rank.",
+          icon: Shirt,
+        },
+        {
+          title: "Content, reels and influencer work",
+          description: "Content that shows the pieces in use.",
+          icon: Smartphone,
+        },
+        {
+          title: "Email and WhatsApp retention",
+          description: "Drop alerts, restocks and reorders.",
+          icon: MessagesSquare,
+        },
+        {
+          title: "Tracking and reporting",
+          description: "Return on ad spend by channel and collection.",
+          icon: ChartNoAxesCombined,
+        },
+      ]}
+      servicesFooter={
+        <>
+          Need the <strong>brand first?</strong> See{" "}
+          <Link to="/industries/fashion-branding-agency">
+            <strong>fashion branding.</strong>
+          </Link>
+          <br />
+          Need <strong>a store built?</strong> See{" "}
+          <Link to="/web-app-development-fashion">
+            <strong>fashion ecommerce development.</strong>
+          </Link>
+        </>
+      }
+      audiences={[
+        { label: "Fashion labels and designers", icon: Scissors },
+        { label: "Apparel startups", icon: Shirt },
+        { label: "Boutiques and multi-brand stores", icon: Store },
+        { label: "Accessories and jewellery brands", icon: Gem },
+        { label: "Direct-to-consumer brands", icon: ShoppingCart },
+      ]}
+      workFeatured={{
+        title: "Valonk",
+        tags: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling",
+        description: "Valonk, a fashion brand Cravent built.",
+        ctaLabel: "See the Valonk case study",
+        slug: "valonk-marketing",
+        logo: valonkLogo,
+        logoAlt: "Valonk logo",
+        invertLogo: true,
+      }}
+      workFeaturedLogoLeft
+      workCards={[]}
+      processSteps={[
+        {
+          title: "UNDERSTAND",
+          copy: "Customers, margins and current sales.",
+          image: processStep1,
+        },
+        {
+          title: "DEFINE",
+          copy: "Channels and return targets.",
+          image: processStep2,
+        },
+        {
+          title: "BUILD",
+          copy: "Tracking, catalogue, creatives and campaigns.",
+          image: processStep3,
+        },
+        {
+          title: "LAUNCH",
+          copy: "Test small and watch returns.",
+          image: processStep4,
+        },
+        {
+          title: "IMPROVE",
+          copy: "Scale what earns, cut what does not.",
+          image: processStep5,
+        },
+      ]}
+      rocketIllustration={rocketIllustration}
       faqs={faqs}
-      closingCtaHeading="Tell us about your label. Send a short brief and get a written plan."
-      closingCtaButtonText="Start your brief"
-      otherIndustriesHeading="Other industries we build for"
-      otherIndustries={otherIndustries}
+      ctaTitleLines={["Make every rupee of ad", "spend earn its place"]}
+      ctaDescription="Tell us about your label and your sales today. We will show you where to start."
     />
   );
 }

@@ -1,3 +1,12 @@
+import {
+  LandingCommentsArt,
+  LandingPitchArt,
+} from "@/components/service-motion/landing-illustrations";
+import { IllustrationMotion, RocketImage } from "@/components/service-motion/illustrations";
+import { ProcessPreview } from "@/components/service-motion/process";
+import { useProcessSelection } from "@/components/service-motion/use-process-selection";
+import { RockingCard } from "@/components/service-motion/rocking-card";
+import { Ticker } from "@/components/service-motion/ticker";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroIllustration from "@/assets/hospitality-hero-illustration.png";
@@ -157,7 +166,7 @@ const sectionLinks = [
   { id: "who-we-work-with", label: "Who we work with", href: "#who-we-work-with" },
   { id: "work", label: "Our work", href: "#work" },
   { id: "process", label: "Our process", href: "#process" },
-];
+] as const;
 
 const pageTitle = "Hospitality Branding Agency: Hotels, Resorts, Travel | Cravent";
 const pageDescription =
@@ -210,7 +219,7 @@ export const Route = createFileRoute("/industries_/hospitality-branding-agency")
 });
 
 function HospitalityBrandingPage() {
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const { current, stepProps } = useProcessSelection();
   const [activeSectionId, setActiveSectionId] = useState<string>("challenge");
   const [navMenuOpen, setNavMenuOpen] = useState(false);
   const jumpBarRef = useRef<HTMLDivElement>(null);
@@ -254,12 +263,11 @@ function HospitalityBrandingPage() {
     return () => observer.disconnect();
   }, []);
 
-  const activeSection =
-    sectionLinks.find((s) => s.id === activeSectionId) ?? sectionLinks[0];
+  const activeSection = sectionLinks.find((s) => s.id === activeSectionId) ?? sectionLinks[0];
   const otherSections = sectionLinks.filter((s) => s.id !== activeSection.id);
 
   return (
-    <div className="startup-page" id="top">
+    <div className="startup-page service-page" id="top">
       <div className="sb-jump-bar-wrap" ref={jumpBarRef}>
         <nav className="sb-jump-bar sb-jump-bar--desktop" aria-label="On this page">
           {sectionLinks.map((sec) => (
@@ -285,7 +293,17 @@ function HospitalityBrandingPage() {
             aria-label="Select another section"
             onClick={() => setNavMenuOpen((prev) => !prev)}
           >
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              width="13"
+              height="13"
+              aria-hidden="true"
+            >
               <path d="M4 6l4 4 4-4" />
             </svg>
           </button>
@@ -323,7 +341,7 @@ function HospitalityBrandingPage() {
                 <h1 className="sb-hero-title" id="page-title">
                   GIVE GUESTS A REASON
                   <br />
-                  TO CHOOSE YOU BEFORE THEY ARRIVE
+                  <span>TO CHOOSE YOU BEFORE THEY ARRIVE</span>
                 </h1>
                 <p className="sb-hero-desc">
                   Cravent builds brands for restaurants, cafes, hotels, resorts and travel
@@ -341,33 +359,33 @@ function HospitalityBrandingPage() {
               </div>
 
               <div className="sb-hero-illustration sb-hero-illustration--hospitality">
-                <img
-                  className="sb-motion"
-                  src={heroIllustration}
-                  alt="Guests and hospitality founders connecting through brand touchpoints"
-                  width={1024}
-                  height={964}
-                  fetchPriority="high"
-                />
+                <IllustrationMotion className="motion-hero" decorative={false}>
+                  <img
+                    className="hero-drift"
+                    src={heroIllustration}
+                    alt="Guests and hospitality founders connecting through brand touchpoints"
+                    width={1024}
+                    height={964}
+                    fetchPriority="high"
+                  />
+                </IllustrationMotion>
               </div>
             </div>
 
-            <div className="sb-marquee-box" aria-label="Agency highlights">
-              <div className="sb-marquee-track">
-                {[0, 1].map((dup) => (
-                  <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
-                    <span>BASED IN PUDUCHERRY</span>
-                    <span>•</span>
-                    <span>WORKING ACROSS INDIA</span>
-                    <span>•</span>
-                    <span>DIVYAM AND TRAVELLERS TRIIBE CASE STUDIES</span>
-                    <span>•</span>
-                    <span>BRAND, MARKETING AND TECHNOLOGY IN ONE TEAM</span>
-                    <span>•</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <Ticker>
+              {[0, 1].map((dup) => (
+                <div className="sb-marquee-item" key={dup} aria-hidden={dup === 1}>
+                  <span>BASED IN PUDUCHERRY</span>
+                  <span>•</span>
+                  <span>WORKING ACROSS INDIA</span>
+                  <span>•</span>
+                  <span>DIVYAM AND TRAVELLERS TRIIBE CASE STUDIES</span>
+                  <span>•</span>
+                  <span>BRAND, MARKETING AND TECHNOLOGY IN ONE TEAM</span>
+                  <span>•</span>
+                </div>
+              ))}
+            </Ticker>
           </div>
         </section>
 
@@ -379,13 +397,11 @@ function HospitalityBrandingPage() {
                 <p className="sb-eyebrow sb-eyebrow-blue">THE CHALLENGE</p>
                 <h2 className="sb-challenge-title">
                   GUESTS JUDGE YOU IN SECONDS,
-                  <span className="sb-challenge-title-accent">
-                    LONG BEFORE THEY TASTE OR STAY.
-                  </span>
+                  <span className="sb-challenge-title-accent">LONG BEFORE THEY TASTE OR STAY.</span>
                 </h2>
                 <p className="sb-challenge-intro" style={{ maxWidth: "680px" }}>
-                  In hospitality, the brand is the first thing a guest experiences. If it looks
-                  like every other place, price becomes the only reason to choose you.
+                  In hospitality, the brand is the first thing a guest experiences. If it looks like
+                  every other place, price becomes the only reason to choose you.
                 </p>
               </div>
             </div>
@@ -416,15 +432,23 @@ function HospitalityBrandingPage() {
               </svg>
 
               <div className="sb-challenge-grid">
-                <article className="sb-challenge-card sb-challenge-card--1">
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--1"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">1.</span>
                   <div className="sb-challenge-card-body">
                     <h3>Looks like everyone else</h3>
                     <p>Similar names, logos and menus make it easy to scroll past.</p>
                   </div>
-                </article>
+                </RockingCard>
 
-                <article className="sb-challenge-card sb-challenge-card--3">
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--3"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">3.</span>
                   <div className="sb-challenge-card-body">
                     <h3>Inconsistent across touchpoints</h3>
@@ -432,15 +456,19 @@ function HospitalityBrandingPage() {
                       Menus, signage, packaging, social and website each tell a different story.
                     </p>
                   </div>
-                </article>
+                </RockingCard>
 
-                <article className="sb-challenge-card sb-challenge-card--2">
+                <RockingCard
+                  as="article"
+                  className="sb-challenge-card sb-challenge-card--2"
+                  surfaceClassName="sb-challenge-surface"
+                >
                   <span className="sb-challenge-num">2.</span>
                   <div className="sb-challenge-card-body">
                     <h3>Experience and brand don&apos;t match:</h3>
                     <p>A strong venue with a weak identity loses guests who never walk in.</p>
                   </div>
-                </article>
+                </RockingCard>
               </div>
             </div>
 
@@ -458,25 +486,20 @@ function HospitalityBrandingPage() {
                 <p className="sb-eyebrow sb-eyebrow-light">OUR SERVICES</p>
                 <h2 className="sb-services-title">WHAT WE DO</h2>
               </div>
-              <img
-                className="sb-services-illustration sb-motion"
-                src={servicesIllustration}
-                alt=""
-                aria-hidden="true"
-                width={382}
-                height={382}
-              />
+              <LandingPitchArt stillImage={servicesIllustration} />
             </div>
 
             <div className="sb-services-grid">
               {services.map((service) => (
                 <article className="sb-service-card" key={service.title}>
-                  <div className="sb-service-card-top">
-                    <h3>{service.title}</h3>
-                    <p>{service.description}</p>
-                  </div>
-                  <div className="sb-service-icon-box" aria-hidden="true">
-                    <img src={service.iconSrc} alt="" />
+                  <div className="service-card-surface">
+                    <div className="sb-service-card-top">
+                      <h3>{service.title}</h3>
+                      <p>{service.description}</p>
+                    </div>
+                    <div className="sb-service-icon-box" aria-hidden="true">
+                      <img src={service.iconSrc} alt="" />
+                    </div>
                   </div>
                 </article>
               ))}
@@ -558,11 +581,7 @@ function HospitalityBrandingPage() {
                 <p className="sb-work-desc">
                   Divyam, a vegetarian restaurant brand. Cravent shaped its identity.
                 </p>
-                <Link
-                  className="sb-work-btn"
-                  to="/work/$slug"
-                  params={{ slug: "divyam-branding" }}
-                >
+                <Link className="sb-work-btn" to="/work/$slug" params={{ slug: "divyam-branding" }}>
                   SEE THE DIVYAM CASE STUDY
                 </Link>
               </div>
@@ -604,40 +623,30 @@ function HospitalityBrandingPage() {
                   HOW <span>WE DO IT</span>
                 </h2>
               </div>
-              <div className="sb-rocket-wrap" aria-hidden="true">
-                <img
-                  className="sb-rocket-img"
-                  src={rocketIllustration}
-                  alt=""
-                  width={152}
-                  height={194}
-                />
-              </div>
+              <RocketImage src={rocketIllustration} />
             </div>
 
             <div className="sb-process-split">
-              <ol className="sb-process-list" onMouseLeave={() => setHoveredStep(null)}>
+              <ol className="sb-process-list">
                 {processSteps.map((step, index) => (
-                  <li
-                    key={step.title}
-                    className={`sb-process-card${hoveredStep === index ? " is-active" : ""}`}
-                    onMouseEnter={() => setHoveredStep(index)}
-                    onFocus={() => setHoveredStep(index)}
-                    onBlur={() => setHoveredStep(null)}
-                    onClick={() => setHoveredStep(hoveredStep === index ? null : index)}
-                    tabIndex={0}
-                  >
-                    <span className="sb-process-num">{step.num}</span>
-                    <div className="sb-process-card-body">
-                      <h3>{step.title}</h3>
-                      <p>{step.copy}</p>
-                    </div>
+                  <li key={step.title}>
+                    <button type="button" className="sb-process-card" {...stepProps(index)}>
+                      <span className="sb-process-num">{step.num}</span>
+                      <span className="sb-process-card-body">
+                        <strong>{step.title}</strong>
+                        <span>{step.copy}</span>
+                      </span>
+                    </button>
                   </li>
                 ))}
               </ol>
 
-              <div className="sb-process-preview" aria-live="polite">
-                <div className={`sb-process-default${hoveredStep !== null ? " is-hidden" : ""}`}>
+              <ProcessPreview className="sb-process-preview" active={current !== null}>
+                <div
+                  className="sb-process-default"
+                  data-active={current === null}
+                  aria-hidden={current !== null}
+                >
                   <img src={craventImage} alt="Cravent" />
                 </div>
                 {processSteps.map((step, index) => (
@@ -645,10 +654,12 @@ function HospitalityBrandingPage() {
                     key={step.title}
                     src={step.image}
                     alt={step.imageAlt}
-                    className={`sb-process-step-img${hoveredStep === index ? " is-visible" : ""}`}
+                    className="sb-process-step-img"
+                    data-active={current === index}
+                    aria-hidden={current !== index}
                   />
                 ))}
-              </div>
+              </ProcessPreview>
             </div>
           </div>
         </section>
@@ -661,19 +672,12 @@ function HospitalityBrandingPage() {
                 <p className="sb-eyebrow sb-eyebrow-light">QUESTIONS</p>
                 <h2 className="sb-faqs-title">FAQS</h2>
               </div>
-              <img
-                className="sb-faqs-comments-img sb-motion"
-                src={faqCommentsIllustration}
-                alt=""
-                aria-hidden="true"
-                width={402}
-                height={245}
-              />
+              <LandingCommentsArt stillImage={faqCommentsIllustration} />
             </div>
 
             <div className="sb-faq-list">
               {pageFaqs.map(({ question, answer }) => (
-                <details className="sb-faq-item" key={question}>
+                <details className="sb-faq-item" name="branding-faq" key={question}>
                   <summary>
                     <span>{question}</span>
                     <span className="sb-faq-plus" aria-hidden="true">

@@ -6,7 +6,17 @@ const angularSpeed = (2 * Math.PI) / 1.6;
 const accelerationTime = 0.12;
 const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-export function RockingCard({ children }: { children: ReactNode }) {
+export function RockingCard({
+  children,
+  as: Card = "li",
+  className = "problem-card",
+  surfaceClassName = "problem-card-surface",
+}: {
+  children: ReactNode;
+  as?: "li" | "article";
+  className?: string;
+  surfaceClassName?: string;
+}) {
   const rotation = useMotionValue(0);
   const velocity = useRef(0);
   const tick = useRef<Parameters<typeof frame.update>[0] | null>(null);
@@ -32,7 +42,7 @@ export function RockingCard({ children }: { children: ReactNode }) {
     };
   }, [rotation, stopOscillation]);
 
-  function startRocking(event: PointerEvent<HTMLLIElement>) {
+  function startRocking(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" || tick.current || window.matchMedia(reducedMotion).matches) {
       return;
     }
@@ -75,15 +85,15 @@ export function RockingCard({ children }: { children: ReactNode }) {
   }
 
   return (
-    <li
-      className="problem-card"
+    <Card
+      className={className}
       onPointerEnter={startRocking}
       onPointerLeave={settle}
       onPointerCancel={settle}
     >
-      <motion.div className="problem-card-surface" style={{ rotate: rotation }}>
+      <motion.div className={surfaceClassName} style={{ rotate: rotation }}>
         {children}
       </motion.div>
-    </li>
+    </Card>
   );
 }

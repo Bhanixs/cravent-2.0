@@ -7,6 +7,7 @@ import {
   useRouterState,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { motion } from "motion/react";
@@ -40,7 +41,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -89,12 +90,12 @@ function GoogleAnalyticsLoader() {
       const script = document.createElement("script");
       script.src = "https://www.googletagmanager.com/gtag/js?id=G-YHPGG2NR9R";
       script.async = true;
-      script.dataset.craventAnalytics = "ga";
+      script.dataset["craventAnalytics"] = "ga";
       document.head.append(script);
     };
 
     const schedule = () => {
-      if ("requestIdleCallback" in window) {
+      if (typeof window.requestIdleCallback === "function") {
         idleCallback = window.requestIdleCallback(load, { timeout: 5000 });
       } else {
         timeout = window.setTimeout(load, 0);

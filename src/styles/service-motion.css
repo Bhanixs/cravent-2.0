@@ -1,0 +1,475 @@
+@keyframes service-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes service-hero-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2%);
+  }
+}
+
+@keyframes service-pitch-window {
+  0%,
+  12%,
+  100% {
+    opacity: 0;
+    transform: translate(20%, 10%);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(5%, 4%);
+  }
+  22%,
+  96% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  99% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes service-pitch-person {
+  0%,
+  31%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 5%);
+  }
+  38%,
+  58% {
+    opacity: 1;
+    transform: translate(6%, 0);
+  }
+  68%,
+  96% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  99% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes service-pitch-tile {
+  0%,
+  31%,
+  100% {
+    opacity: 0;
+    transform: translate(12%, 7%) rotate(8deg);
+  }
+  38%,
+  58% {
+    opacity: 1;
+    transform: translate(7%, 4%) rotate(8deg);
+  }
+  68%,
+  96% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  99% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+@keyframes service-comments-window {
+  0%,
+  12%,
+  100% {
+    transform: translateY(0);
+  }
+  42%,
+  67% {
+    transform: translateY(-2%);
+  }
+}
+
+@keyframes service-comments-reply {
+  0%,
+  12%,
+  100% {
+    transform: translate(0, 0);
+  }
+  41%,
+  66% {
+    transform: translate(var(--reply-x), -4%);
+  }
+}
+
+.service-page {
+  --service-feedback: 240ms;
+  --service-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --service-unit: 1rem;
+  --rocket-rise: 7rem;
+}
+
+.service-page .ticker-track {
+  display: flex;
+  width: max-content;
+  animation: service-ticker 32s linear infinite;
+}
+
+.service-page .hero-drift {
+  animation: service-hero-drift 5.6s ease-in-out infinite;
+}
+
+.service-page :is(.hero-art, .motion-hero) {
+  transition: scale 350ms var(--service-ease);
+}
+
+.service-page :is(.pitch-window, [id="mkp-Group_6"]) {
+  animation: service-pitch-window 3.7s ease-in-out infinite;
+}
+
+.service-page :is(.pitch-tile, [id="mkp-Group_11"]) {
+  animation: service-pitch-tile 3.7s ease-in-out infinite;
+  transform-origin: 74% 39%;
+}
+
+.service-page
+  :is(
+    .pitch-person,
+    [id^="mkp-Group_"]:is(
+      [id$="_12"],
+      [id$="_13"],
+      [id$="_14"],
+      [id$="_15"],
+      [id$="_16"],
+      [id$="_17"],
+      [id$="_18"],
+      [id$="_25"]
+    )
+  ) {
+  animation: service-pitch-person 3.7s ease-in-out infinite;
+}
+
+.service-page :is(.comments-window, [id="mkc-Frame 67"]) {
+  animation: service-comments-window 4.8s ease-in-out infinite;
+}
+
+.service-page :is(.comments-reply, [id="mkc-Frame 65"], [id="mkc-Frame 66"]) {
+  animation: service-comments-reply 4.8s ease-in-out infinite;
+}
+
+.service-page :is(.comments-reply-left, [id="mkc-Frame 65"]) {
+  --reply-x: -4%;
+  animation-delay: 0.26s;
+}
+
+.service-page :is(.comments-reply-right, [id="mkc-Frame 66"]) {
+  --reply-x: 4%;
+}
+
+.service-page svg [id^="mkp-"],
+.service-page svg [id^="mkc-"] {
+  transform-box: view-box;
+}
+
+.service-page [data-visible="false"] *,
+.service-page:has(.ticker[data-paused="true"]) :is(.ticker-track, [data-visible] *) {
+  animation-play-state: paused;
+}
+
+.service-page .rocket-body {
+  transition: transform 650ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.service-page [data-launched="true"] .rocket-body {
+  transform: translateY(calc(-1 * var(--rocket-rise)));
+  transition: transform 550ms cubic-bezier(0.55, 0.02, 0.75, 0.42);
+}
+
+.service-page .rocket-smoke {
+  transition:
+    transform 420ms var(--service-ease),
+    opacity 420ms var(--service-ease);
+  transform-origin: center bottom;
+}
+
+.service-page [data-launched="true"] .rocket-smoke {
+  transform: scaleX(1.12) scaleY(1.18);
+  opacity: 0.8;
+}
+
+.service-page :is(.process-step-image, .sb-process-default, .sb-process-step-img) {
+  opacity: 0;
+}
+
+.service-page
+  :is(.process-step-image, .sb-process-default, .sb-process-step-img)[data-active="true"] {
+  opacity: 1;
+}
+
+.service-page :is(.sb-process-card, .process-steps button) {
+  transition: background-color 200ms ease;
+}
+
+.service-page :is(.sb-process-card, .process-steps button):is(:hover, [data-active="true"]) {
+  background-color: #98aeda80;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-page :is(.hero-art, .motion-hero):hover {
+    scale: 1.025;
+  }
+
+  .service-page .service-card-surface {
+    transition: transform 380ms cubic-bezier(0.45, 0, 0.25, 1);
+  }
+
+  .service-page
+    :is(.service-card, .sb-service-card):is(:hover, :focus-within)
+    .service-card-surface {
+    transform: translateY(-40px);
+  }
+
+  .service-page :is(.audience, .sb-whowe-pill)::before {
+    transition:
+      background-color 180ms,
+      top var(--service-feedback) var(--service-ease);
+  }
+
+  .service-page :is(.audience, .sb-whowe-pill):hover::before {
+    top: -0.5rem;
+  }
+
+  .service-page :is(.audience, .sb-whowe-pill) > :is(img, span) {
+    transition: translate var(--service-feedback) var(--service-ease);
+  }
+
+  .service-page :is(.audience, .sb-whowe-pill):hover > :is(img, span) {
+    translate: 0 -0.25rem;
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-page
+    :is(
+      .hero-title > span:last-child,
+      .sb-hero-title > span:last-child:not(.sb-hero-line),
+      .sb-hero-line:last-child > span
+    ) {
+    display: inline-block;
+    transform-origin: left center;
+    transition: scale var(--service-feedback) var(--service-ease);
+  }
+
+  .service-page
+    :is(
+      .hero-title > span:last-child,
+      .sb-hero-title > span:last-child:not(.sb-hero-line),
+      .sb-hero-line:last-child > span
+    ):hover {
+    scale: 1.035;
+  }
+
+  .service-page
+    :is(.service-card, .sb-service-card):is(:hover, :focus-within)
+    .service-card-surface {
+    transform: translateY(calc(-4 * var(--service-unit)));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-page .service-process-preview {
+    transition: transform 220ms ease-out;
+  }
+
+  .service-page .service-process-preview[data-active="true"] {
+    transform: scale(1.009);
+  }
+
+  .service-page :is(.work-image img, .sb-work-logo-box img, .sb-work-card img) {
+    transition: transform var(--service-feedback) ease;
+  }
+
+  .service-page :is(.work-card, .sb-work-featured, .sb-work-card):is(:hover, :focus-within) img {
+    transform: scale(1.045);
+  }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  .service-page :is(.faq-item, .sb-faq-item) {
+    interpolate-size: allow-keywords;
+  }
+
+  .service-page :is(.faq-item, .sb-faq-item)::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size var(--service-feedback) var(--service-ease),
+      opacity var(--service-feedback) var(--service-ease),
+      content-visibility var(--service-feedback) allow-discrete;
+  }
+
+  .service-page :is(.faq-item, .sb-faq-item)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+.service-page .sb-marquee-box {
+  position: relative;
+}
+
+.service-page .sb-marquee-box .ticker-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000, #000 94%, transparent);
+}
+
+.service-page .sb-marquee-box .motion-toggle {
+  position: absolute;
+  inset: 50% 0.55rem auto auto;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #f5f8ff;
+  border-radius: 0.65rem;
+  color: white;
+  background: #003293;
+  opacity: 0;
+}
+
+.service-page .ticker .motion-toggle:focus-visible,
+.service-page .ticker:is(:hover, [data-paused="true"]) .motion-toggle {
+  opacity: 1;
+}
+
+.service-page .sb-hero-illustration .motion-hero img,
+.service-page :is(.sb-services-illustration, .sb-faqs-comments-img) svg,
+.service-page .mk-hero-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.service-page .sb-hero-illustration--hospitality .motion-hero {
+  width: min(546px, 100%);
+}
+
+@media (max-width: 640px) {
+  .service-page .sb-hero-illustration--hospitality .motion-hero {
+    width: min(290px, 85%);
+  }
+}
+
+.service-page .still-illustration {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.service-page .sb-rocket-wrap {
+  aspect-ratio: 152 / 194;
+  cursor: auto;
+}
+
+.service-page .sb-rocket-wrap .rocket-visual {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.service-page .sb-rocket-wrap :is(.rocket-body, .rocket-smoke) {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+}
+
+.service-page .sb-rocket-wrap .rocket-body {
+  clip-path: inset(0 0 31% 0);
+}
+
+.service-page .sb-rocket-wrap .rocket-smoke {
+  clip-path: inset(69% 0 0 0);
+}
+
+.service-page .sb-rocket-wrap .rocket-trigger {
+  position: absolute;
+  inset: auto 11% 0;
+  min-height: 44px;
+  height: 76%;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+@media (min-width: 1200px) {
+  .service-page {
+    --service-unit: clamp(11px, 0.925925926vw, 18px);
+    --rocket-rise: calc(20.9375 * var(--service-unit));
+  }
+}
+
+.service-page .sb-whowe-pill {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  box-shadow: none;
+}
+
+.service-page .sb-whowe-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: var(--sb-blue-1);
+  box-shadow: 0 8px 20px rgba(0, 76, 224, 0.16);
+}
+
+.service-page .sb-whowe-pill:hover::before {
+  background-color: var(--sb-blue-2);
+}
+
+@media (pointer: coarse) {
+  .service-page .ticker .motion-toggle {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-page [data-visible]:has(.still-illustration) > .animated-illustration {
+    display: none;
+  }
+
+  .service-page .still-illustration {
+    display: block;
+  }
+
+  .service-page .ticker-track,
+  .service-page [data-visible] *,
+  .service-page .hero-drift {
+    animation: none;
+  }
+
+  .service-page :is(.ticker .motion-toggle, .rocket-trigger) {
+    display: none;
+  }
+
+  .service-page [data-launched="true"] :is(.rocket-body, .rocket-smoke) {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .service-page :is(.faq-item, .sb-faq-item)::details-content {
+    transition: none;
+  }
+}

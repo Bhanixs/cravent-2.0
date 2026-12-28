@@ -1,5 +1,7 @@
+export { Ticker } from "@/components/service-motion/ticker";
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "motion/react";
+import { ProcessPreview } from "@/components/service-motion/process";
+import { useProcessSelection } from "@/components/service-motion/use-process-selection";
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   CONSTRUCTION_ASSET_BASE,
@@ -20,28 +22,6 @@ export function SectionNav() {
         </a>
       ))}
     </nav>
-  );
-}
-
-export function Ticker({ text }: { text: string }) {
-  const [paused, setPaused] = useState(false);
-  return (
-    <div className="ticker" data-paused={paused}>
-      <div className="ticker-viewport" aria-hidden="true">
-        <div className="ticker-track">
-          <span>{text}</span>
-          <span>{text}</span>
-        </div>
-      </div>
-      <button
-        type="button"
-        className="motion-toggle"
-        aria-label={paused ? "Resume decorative motion" : "Pause decorative motion"}
-        onClick={() => setPaused(!paused)}
-      >
-        {paused ? "▶" : "Ⅱ"}
-      </button>
-    </div>
   );
 }
 
@@ -115,7 +95,8 @@ function AuditForm() {
           Name <input name="name" autoComplete="name" required maxLength={100} />
         </label>
         <label>
-          Work email <input type="email" name="email" autoComplete="email" required maxLength={254} />
+          Work email{" "}
+          <input type="email" name="email" autoComplete="email" required maxLength={254} />
         </label>
         <label>
           Business or property name{" "}
@@ -208,29 +189,14 @@ export function WorkButton({ project }: { project: WorkProject }) {
 }
 
 export function ProcessSteps() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const [preview, setPreview] = useState<number | null>(null);
-  const reduceMotion = useReducedMotion();
-  const current = preview ?? selected;
+  const { current, stepProps } = useProcessSelection();
 
   return (
     <div className="process-layout">
       <ol className="process-steps">
         {processSteps.map(({ title, description }, index) => (
           <li key={title}>
-            <button
-              type="button"
-              aria-pressed={selected === index}
-              data-active={current === index}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setPreview(index);
-              }}
-              onPointerLeave={() => setPreview(null)}
-              onClick={() => {
-                setPreview(null);
-                setSelected(index);
-              }}
-            >
+            <button type="button" {...stepProps(index)}>
               <span className="process-number" aria-hidden="true">
                 {index + 1}.
               </span>
@@ -242,12 +208,7 @@ export function ProcessSteps() {
           </li>
         ))}
       </ol>
-      <motion.figure
-        className="process-image"
-        initial={false}
-        animate={{ scale: current !== null && !reduceMotion ? 1.009 : 1 }}
-        transition={{ duration: 0.22 }}
-      >
+      <ProcessPreview className="process-image" active={current !== null}>
         <img
           decoding="async"
           loading="lazy"
@@ -272,7 +233,7 @@ export function ProcessSteps() {
             data-active={current === index}
           />
         ))}
-      </motion.figure>
+      </ProcessPreview>
     </div>
   );
 }

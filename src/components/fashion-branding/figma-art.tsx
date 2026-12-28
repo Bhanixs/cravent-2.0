@@ -1,16 +1,28 @@
 import type { CSSProperties, ReactNode } from "react";
-import { IllustrationMotion, RocketMotion } from "./illustration-motion";
+import { IllustrationMotion, RocketMotion } from "@/components/service-motion/illustrations";
 import { assets, pitchLayers, rocketLayers, type Layer } from "./figma-assets";
 
 function Layers({ layers }: { layers: readonly Layer[] }) {
   return layers.map(([file, top, right, bottom, left, mask]) => {
     const style: CSSProperties = {
       inset: `${top}% ${right}% ${bottom}% ${left}%`,
-      ...(mask ? { maskImage: `url(/assets/fashion-branding/${mask})`, maskMode: "luminance", maskSize: "100% 100%" } : {}),
+      ...(mask
+        ? {
+            maskImage: `url(/assets/fashion-branding/${mask})`,
+            maskMode: "luminance",
+            maskSize: "100% 100%",
+          }
+        : {}),
     };
     return (
       <div className="art-layer absolute" key={`${file}-${top}-${left}`} style={style}>
-        <img loading="lazy" decoding="async" src={`/assets/fashion-branding/${file}`} alt="" className="fill-image" />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={`/assets/fashion-branding/${file}`}
+          alt=""
+          className="fill-image"
+        />
       </div>
     );
   });
@@ -41,9 +53,15 @@ export function PitchArt() {
   return (
     <IllustrationMotion className="pitch-art">
       <Layers layers={pitchLayers.slice(0, 4)} />
-      <ArtGroup className="pitch-window"><Layers layers={pitchLayers.slice(4, 8)} /></ArtGroup>
-      <ArtGroup className="pitch-tile"><Layers layers={pitchLayers.slice(8, 9)} /></ArtGroup>
-      <ArtGroup className="pitch-person"><Layers layers={pitchLayers.slice(9)} /></ArtGroup>
+      <ArtGroup className="pitch-window">
+        <Layers layers={pitchLayers.slice(4, 8)} />
+      </ArtGroup>
+      <ArtGroup className="pitch-tile">
+        <Layers layers={pitchLayers.slice(8, 9)} />
+      </ArtGroup>
+      <ArtGroup className="pitch-person">
+        <Layers layers={pitchLayers.slice(9)} />
+      </ArtGroup>
     </IllustrationMotion>
   );
 }
@@ -51,8 +69,18 @@ export function PitchArt() {
 export function RocketArt() {
   return (
     <RocketMotion>
-      <div className="rocket-body"><Layers layers={rocketLayers} /></div>
-      <img loading="lazy" decoding="async" className="rocket-smoke" src={assets.smoke} alt="" width={152} height={58} />
+      <div className="rocket-body">
+        <Layers layers={rocketLayers} />
+      </div>
+      <img
+        loading="lazy"
+        decoding="async"
+        className="rocket-smoke"
+        src={assets.smoke}
+        alt=""
+        width={152}
+        height={58}
+      />
     </RocketMotion>
   );
 }
@@ -76,14 +104,24 @@ const commentLayers = [
 
 export function CommentsArt() {
   const layers = commentLayers.map<Layer>(([src, x, y, width, height]) => [
-    src.slice("/assets/fashion-branding/".length), y / 2.45, (402 - x - width) / 4.02, (245 - y - height) / 2.45, x / 4.02,
+    src.slice("/assets/fashion-branding/".length),
+    y / 2.45,
+    (402 - x - width) / 4.02,
+    (245 - y - height) / 2.45,
+    x / 4.02,
   ]);
 
   return (
     <IllustrationMotion className="comments-art">
-      <ArtGroup className="comments-window"><Layers layers={layers.slice(0, 10)} /></ArtGroup>
-      <ArtGroup className="comments-reply comments-reply-right"><Layers layers={layers.slice(10, 12)} /></ArtGroup>
-      <ArtGroup className="comments-reply comments-reply-left"><Layers layers={layers.slice(12)} /></ArtGroup>
+      <ArtGroup className="comments-window">
+        <Layers layers={layers.slice(0, 10)} />
+      </ArtGroup>
+      <ArtGroup className="comments-reply comments-reply-right">
+        <Layers layers={layers.slice(10, 12)} />
+      </ArtGroup>
+      <ArtGroup className="comments-reply comments-reply-left">
+        <Layers layers={layers.slice(12)} />
+      </ArtGroup>
     </IllustrationMotion>
   );
 }

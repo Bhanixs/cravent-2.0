@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { IllustrationMotion, RocketMotion } from "./illustration-motion";
+import { IllustrationMotion, RocketMotion } from "@/components/service-motion/illustrations";
 import {
   STARTUP_ASSET_BASE,
   figmaAssets,

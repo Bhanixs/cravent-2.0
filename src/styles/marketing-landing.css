@@ -1,0 +1,264 @@
+/* Marketing landing pages: differences from the branding layout (startup-branding.css). */
+
+/* Challenge: Figma puts the intro under the headline, full width. */
+.mk-page .mk-challenge-header {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Challenge: the blue half of the headline runs on the same line. */
+.mk-page .mk-accent-inline {
+  display: inline;
+}
+
+/* Services: cross-link copy under the cards. */
+.mk-services-footer {
+  margin: 64px auto 0;
+  max-width: 1420px;
+  text-align: center;
+  font-family: var(--font-sans-sb);
+  font-size: clamp(18px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mk-services-footer strong {
+  font-weight: 800;
+}
+
+.mk-services-footer a {
+  color: inherit;
+}
+
+.mk-services-footer a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Our work logos */
+.mk-work-logo-featured {
+  max-width: 320px;
+  max-height: 220px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Logos exported from Figma at their exact crop (Hospitality): Figma size on the 1728 frame,
+   rounded 16px like Figma's Image_Work_Section. */
+.mk-work-logo-featured.mk-work-logo-sized {
+  width: min(calc(var(--mk-logo-w) * 1px), calc(var(--mk-logo-w) * 100vw / 1728));
+  max-width: 100%;
+  max-height: none;
+  border-radius: 16px;
+}
+
+.mk-work-logo-card {
+  width: 267px;
+  max-width: 40%;
+  min-width: 96px;
+  height: auto;
+  object-fit: contain;
+  /* QA: shrink the logo rather than push a one-line case-study button past the card edge. */
+  flex-shrink: 1;
+}
+
+/* QA: the card's text column may not grow past the card; a long case-study label wraps. */
+.mk-page .sb-work-card > div {
+  min-width: 0;
+}
+
+.mk-page .sb-work-card .sb-work-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+/* QA: the CTA headline (nowrap in the branding CSS) wraps instead of leaving its container. */
+@media (min-width: 901px) {
+  .mk-page .sb-cta-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* QA: the 6° tilted FAQ comments art (from the branding CSS) stuck out of its box; the margin
+   is the rotation's overhang (sin/cos of 6° on a 402×245 frame), so the corners stay inside. */
+.mk-page .sb-faqs-comments-img {
+  --mk-cw: min(402px, 36vw);
+  margin: calc(var(--mk-cw) * 0.051) calc(var(--mk-cw) * 0.03);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .mk-page .sb-faqs-comments-img {
+    --mk-cw: 120px;
+  }
+}
+
+/* Who we work with: icon colour matches the pill text. */
+.mk-page .sb-whowe-pill-icon {
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .mk-services-footer {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mk-services-footer {
+    font-size: 15px;
+  }
+
+  .mk-work-logo-featured {
+    max-width: 160px;
+  }
+
+  .mk-work-logo-featured.mk-work-logo-sized {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .mk-work-logo-card {
+    width: 140px;
+    max-width: 60%;
+  }
+}
+
+/* Hero: copy column above the illustration layer; min-width 0 keeps the art in place. */
+.mk-page .mk-hero-copy {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.mk-page .mk-hero-copy + .sb-hero-illustration {
+  position: relative;
+  z-index: 1;
+}
+
+.mk-logo-invert {
+  filter: brightness(0) invert(1);
+}
+
+/* Phones/tablets: stack the challenge cards in reading order (1, 2, 3). */
+@media (max-width: 900px) {
+  .mk-page .sb-challenge-card--1 {
+    order: 1;
+  }
+
+  .mk-page .sb-challenge-card--2 {
+    order: 2;
+  }
+
+  .mk-page .sb-challenge-card--3 {
+    order: 3;
+  }
+}
+
+/* Our work, stacked layout (Hospitality Figma, 1528 content width): lead card 1250 wide on the
+   left, next card 1199 wide on the right. */
+@media (min-width: 901px) {
+  .mk-page .mk-work-lead {
+    width: 81.8%;
+  }
+
+  .mk-page .mk-work-stacked {
+    width: 78.5%;
+    margin-left: auto;
+  }
+}
+
+.mk-page .mk-work-stacked:last-child {
+  margin-bottom: 0;
+}
+
+/* Our work with a single case study (Fashion Figma). */
+.mk-page .sb-work-grid-2:empty {
+  display: none;
+}
+
+.mk-page .sb-work-featured:has(+ .sb-work-grid-2:empty) {
+  margin-bottom: 0;
+}
+
+/* Phones: long case-study button labels wrap inside the card. */
+@media (max-width: 640px) {
+  .mk-page .sb-work-btn {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
+/* Desktop: the hero eyebrow stays on one line, as in Figma. */
+@media (min-width: 1101px) {
+  .mk-page .mk-hero-copy .sb-hero-eyebrow {
+    white-space: nowrap;
+  }
+}
+
+/* Challenge: Figma's headline and card titles are smaller than the branding layout's;
+   these sizes reproduce the Figma line breaks at 1440px on all four pages. */
+.mk-page .sb-challenge-title {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+
+.mk-page .sb-challenge-card h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+/* Challenge card 2 grows to fit its title on one line, as in Figma. */
+@media (min-width: 901px) {
+  .mk-page .sb-challenge-card--2 {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  /* The description wraps to the title's width instead of widening the card. */
+  .mk-page .sb-challenge-card--2 .sb-challenge-card-body p {
+    width: 0;
+    min-width: 100%;
+  }
+}
+
+/* Challenge intro: one line on desktop, as in Figma. */
+@media (min-width: 1101px) {
+  .mk-page .sb-challenge-intro {
+    font-size: 15.5px;
+  }
+}
+
+/* Hero, desktop: QA rule "no content overlaps the hero vector". Figma's one-row headline
+   lines ran under the illustration, so each line now wraps inside the copy column instead
+   (the branding pages keep their nowrap rule). useHeroFit only shrinks a word too long to fit. */
+@media (min-width: 901px) {
+  .mk-page .mk-hero-copy .sb-hero-title {
+    white-space: normal;
+    text-wrap: balance;
+    font-size: min(clamp(36px, 4.6vw, 72px), var(--mk-hero-fit, 72px));
+  }
+
+  .mk-page .mk-hero-copy + .sb-hero-illustration {
+    align-self: stretch;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+}
+
+.mk-page .mk-hero-art {
+  width: min(calc(var(--mk-hero-w, 436) * 1px), calc(var(--mk-hero-w, 436) * 100vw / 1728));
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .mk-page .mk-hero-art {
+    width: min(320px, 70vw);
+    margin-inline: auto;
+  }
+}

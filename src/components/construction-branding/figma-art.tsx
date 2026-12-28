@@ -7,7 +7,7 @@ import {
   rocketLayers,
   type Layer,
 } from "./figma-assets";
-import { IllustrationMotion, RocketMotion } from "./illustration-motion";
+import { IllustrationMotion, RocketMotion } from "@/components/service-motion/illustrations";
 
 function Layers({ layers }: { layers: readonly Layer[] }) {
   return layers.map(([file, top, right, bottom, left, mask]) => {
