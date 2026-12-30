@@ -5,6 +5,13 @@ import { useProcessSelection } from "@/components/service-motion/use-process-sel
 import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { contact, faqs, processSteps, sectionLinks, type WorkProject } from "./data";
 import { figmaAssets } from "./figma-assets";
+import step1Img from "@/assets/process/step-1.jpg";
+import step2Img from "@/assets/process/step-2.jpg";
+import step3Img from "@/assets/process/step-3.jpg";
+import step4Img from "@/assets/process/step-4.jpg";
+import step5Img from "@/assets/process/step-5.jpg";
+
+const processPhotos = [step1Img, step2Img, step3Img, step4Img, step5Img];
 
 export function SectionNav() {
   return (
@@ -206,11 +213,29 @@ export function ProcessSteps() {
       <ProcessPreview className="process-image" active={current !== null}>
         <img
           src={figmaAssets.understand}
-          alt="Cravent"
+          alt={current === null ? "Cravent" : ""}
+          width={312}
+          height={364}
           className="fill-image"
+          style={{ opacity: current === null ? 1 : 0, transition: "opacity 220ms ease" }}
+          aria-hidden={current !== null}
           loading="lazy"
           decoding="async"
         />
+        {processSteps.map(([title], index) => (
+          <img
+            key={title}
+            src={processPhotos[index]}
+            alt={current === index ? `Cravent process: ${title}` : ""}
+            width={312}
+            height={364}
+            className="fill-image process-step-image"
+            data-active={current === index}
+            aria-hidden={current !== index}
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
         <figcaption className="sr-only">
           Cravent process: {processSteps[current ?? 0]?.[0] ?? processSteps[0][0]}
         </figcaption>

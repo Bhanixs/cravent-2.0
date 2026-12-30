@@ -10,7 +10,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { motion, MotionConfig } from "motion/react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -145,7 +145,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Cravent is a growth partner combining branding, marketing, strategy, business development, and technology.",
       },
       { name: "author", content: "Cravent" },
-      { name: "theme-color", content: "#f8f9fc" },
+      { name: "theme-color", content: "#F0F0F0" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -156,7 +156,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400..700;1,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,300..1000;1,9..40,300..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..1000;1,9..40,300..1000&family=JetBrains+Mono:ital,wght@0,400..600;1,400..600&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -190,23 +190,31 @@ function RootComponent() {
   }, [pathname]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <GoogleAnalyticsLoader />
-      <Nav />
-      {/* Dynamic top progress pulse on page transitions */}
-      <motion.div
-        key={`nav-line-${pathname}`}
-        initial={{ scaleX: 0, opacity: 1 }}
-        animate={{ scaleX: 1, opacity: [1, 1, 0] }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: "0% 50%" }}
-        className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-primary via-primary-bright to-accent shadow-[0_0_16px_var(--primary)]"
-      />
-      <main className="relative">
-        <Outlet />
-      </main>
-      <Footer />
-      <Toaster />
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:inline-flex focus:min-h-[44px] focus:items-center focus:bg-[#004CE0] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          Skip to main content
+        </a>
+        <GoogleAnalyticsLoader />
+        <Nav />
+        {/* Dynamic top progress pulse on page transitions */}
+        <motion.div
+          key={`nav-line-${pathname}`}
+          initial={{ scaleX: 0, opacity: 1 }}
+          animate={{ scaleX: 1, opacity: [1, 1, 0] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          style={{ transformOrigin: "0% 50%" }}
+          className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[2.5px] bg-gradient-to-r from-primary via-primary-bright to-accent shadow-[0_0_16px_var(--primary)]"
+        />
+        <main id="main-content" tabIndex={-1} className="relative outline-none">
+          <Outlet />
+        </main>
+        <Footer />
+        <Toaster />
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }

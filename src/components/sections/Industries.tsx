@@ -122,7 +122,7 @@ export function Industries({ compact = true, isPage = false }: { compact?: boole
                       key={ind.name}
                       type="button"
                       onClick={() => scrollToCard(i)}
-                      className="group relative flex flex-col justify-between rounded-2xl border border-border bg-surface/30 p-4 sm:p-5 text-left transition-all duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]"
+                      className="group relative flex flex-col justify-between rounded-2xl border border-border bg-surface/30 p-4 sm:p-5 text-left transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]"
                     >
                       <div>
                         <div className="flex items-center justify-between">
@@ -180,7 +180,7 @@ export function Industries({ compact = true, isPage = false }: { compact?: boole
                         type="button"
                         onClick={() => scrollToCard(i)}
                         className={cn(
-                          "group relative flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 sm:px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider transition-all duration-300 shrink-0",
+                          "group relative flex items-center gap-1.5 sm:gap-2 rounded-full border px-3 sm:px-3.5 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 shrink-0",
                           isActive
                             ? "border-primary bg-primary text-primary-foreground shadow-[0_0_20px_var(--primary)] font-bold"
                             : "border-border/80 bg-surface/40 text-muted-foreground hover:border-border hover:text-foreground",
@@ -263,7 +263,7 @@ export function Industries({ compact = true, isPage = false }: { compact?: boole
                         </div>
                         <Link
                           to="/contact"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-600 px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-all hover:bg-blue-500 hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/50 bg-blue-600 px-4 py-2 font-mono text-[10px] uppercase tracking-wider text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition-[background-color,border-color,color,box-shadow,transform,opacity] hover:bg-blue-500 hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]"
                         >
                           <span>Start a Conversation</span>
                           <span>→</span>
@@ -323,7 +323,7 @@ export function Industries({ compact = true, isPage = false }: { compact?: boole
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 className={cn(
-                  "group relative flex w-full items-center justify-between rounded-xl border p-3 text-left transition-all duration-300 md:p-3.5",
+                  "group relative flex w-full items-center justify-between rounded-xl border p-3 text-left transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 md:p-3.5",
                   isActive
                     ? "border-primary bg-primary/10 shadow-[0_0_24px_-6px_var(--primary)] text-foreground"
                     : "border-border bg-surface/30 text-muted-foreground hover:border-border-strong hover:bg-surface/70 hover:text-foreground",
@@ -344,7 +344,7 @@ export function Industries({ compact = true, isPage = false }: { compact?: boole
                 </div>
                 <span
                   className={cn(
-                    "font-mono text-xs transition-all duration-300",
+                    "font-mono text-xs transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300",
                     isActive ? "translate-x-0 text-primary-bright opacity-100" : "-translate-x-2 text-muted-foreground opacity-40 group-hover:translate-x-0 group-hover:opacity-100",
                   )}
                 >

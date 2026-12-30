@@ -716,6 +716,7 @@ body:has(.cb-page dialog[open]) {
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
+  overscroll-behavior: contain;
   box-shadow: 0 1rem 5rem #060d1460;
 }
 

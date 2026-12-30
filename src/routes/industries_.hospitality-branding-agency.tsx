@@ -38,6 +38,8 @@ interface ServiceItem {
   title: string;
   description: ReactNode;
   iconSrc: string;
+  iconW: number;
+  iconH: number;
 }
 
 const services: ServiceItem[] = [
@@ -45,21 +47,29 @@ const services: ServiceItem[] = [
     title: "Positioning and strategy",
     description: "Who you are for, what you stand for and why a guest picks you.",
     iconSrc: iconHosp1,
+    iconW: 139,
+    iconH: 127,
   },
   {
     title: "Naming and identity",
     description: "A name, logo and visual system that suit the place and the crowd.",
     iconSrc: iconHosp2,
+    iconW: 149,
+    iconH: 143,
   },
   {
     title: "Menus, packaging and signage",
     description: "The printed and physical touchpoints guests actually hold.",
     iconSrc: iconHosp3,
+    iconW: 138,
+    iconH: 120,
   },
   {
     title: "Brand guidelines",
     description: "Rules your team can follow so every outlet and every post looks like you.",
     iconSrc: iconHosp4,
+    iconW: 117,
+    iconH: 124,
   },
   {
     title: "Digital marketing",
@@ -73,6 +83,8 @@ const services: ServiceItem[] = [
       </>
     ),
     iconSrc: iconHosp5,
+    iconW: 123,
+    iconH: 139,
   },
   {
     title: "Website and booking journey",
@@ -86,6 +98,8 @@ const services: ServiceItem[] = [
       </>
     ),
     iconSrc: iconHosp6,
+    iconW: 124,
+    iconH: 138,
   },
 ];
 
@@ -95,6 +109,8 @@ const processSteps = [
     title: "UNDERSTAND",
     copy: "Your guests, your place and your competitors.",
     image: processStep1,
+    imageW: 311,
+    imageH: 364,
     imageAlt: "Guests checking in at a warm hospitality reception desk",
   },
   {
@@ -102,6 +118,8 @@ const processSteps = [
     title: "DEFINE",
     copy: "The positioning and the personality.",
     image: processStep2,
+    imageW: 312,
+    imageH: 364,
     imageAlt: "Hospitality interior materials moodboard with marble, wood, and brass",
   },
   {
@@ -109,6 +127,8 @@ const processSteps = [
     title: "BUILD",
     copy: "Name, identity, menu and touchpoints.",
     image: processStep3,
+    imageW: 311,
+    imageH: 364,
     imageAlt: "Printed minibar menu and branded room keychain touchpoint",
   },
   {
@@ -116,6 +136,8 @@ const processSteps = [
     title: "LAUNCH",
     copy: "Roll out across venue, print and digital.",
     image: processStep4,
+    imageW: 311,
+    imageH: 365,
     imageAlt: "Boutique property entrance featuring clean exterior brand signage",
   },
   {
@@ -123,6 +145,8 @@ const processSteps = [
     title: "IMPROVE",
     copy: "Review how guests respond and refine.",
     image: processStep5,
+    imageW: 312,
+    imageH: 365,
     imageAlt: "Hospitality host delivering attentive dining service",
   },
 ];
@@ -329,7 +353,7 @@ function HospitalityBrandingPage() {
         )}
       </div>
 
-      <main>
+      <div>
         {/* 1. HERO SECTION */}
         <section className="sb-hero" aria-labelledby="page-title">
           <div className="sb-wrap">
@@ -498,7 +522,7 @@ function HospitalityBrandingPage() {
                       <p>{service.description}</p>
                     </div>
                     <div className="sb-service-icon-box" aria-hidden="true">
-                      <img src={service.iconSrc} alt="" />
+                      <img src={service.iconSrc} alt="" width={service.iconW} height={service.iconH} />
                     </div>
                   </div>
                 </article>
@@ -571,6 +595,8 @@ function HospitalityBrandingPage() {
                   style={{ maxWidth: "190px", filter: "brightness(0) invert(1)" }}
                   src={divyamImage}
                   alt="Divyam logo"
+                  width={684}
+                  height={820}
                 />
               </div>
               <div>
@@ -607,6 +633,8 @@ function HospitalityBrandingPage() {
                   style={{ maxWidth: "240px", borderRadius: "10px" }}
                   src={travellersTriibeImage}
                   alt="Travellers Triibe logo"
+                  width={268}
+                  height={346}
                 />
               </div>
             </article>
@@ -647,13 +675,15 @@ function HospitalityBrandingPage() {
                   data-active={current === null}
                   aria-hidden={current !== null}
                 >
-                  <img src={craventImage} alt="Cravent" />
+                  <img src={craventImage} alt="Cravent" width={1232} height={1184} />
                 </div>
                 {processSteps.map((step, index) => (
                   <img
                     key={step.title}
                     src={step.image}
                     alt={step.imageAlt}
+                    width={step.imageW}
+                    height={step.imageH}
                     className="sb-process-step-img"
                     data-active={current === index}
                     aria-hidden={current !== index}
@@ -718,7 +748,7 @@ function HospitalityBrandingPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

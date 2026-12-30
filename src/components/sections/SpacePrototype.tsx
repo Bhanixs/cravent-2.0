@@ -68,7 +68,7 @@ export function SpacePrototype() {
                   key={f}
                   onClick={() => setFloor(f)}
                   className={cn(
-                    "w-12 border px-2 py-2 font-mono text-[11px] transition-all duration-300",
+                    "w-12 border px-2 py-2 font-mono text-[11px] transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300",
                     floor === f
                       ? "border-primary bg-primary/10 text-primary-bright"
                       : "border-border text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -101,7 +101,7 @@ export function SpacePrototype() {
                       key={f}
                       onClick={() => setFloor(f)}
                       className={cn(
-                        "absolute inset-x-0 top-1/2 h-24 w-56 border transition-all duration-500",
+                        "absolute inset-x-0 top-1/2 h-24 w-56 border transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-500",
                         floor === f
                           ? "border-primary bg-primary/25 shadow-[0_0_60px_-6px_var(--primary)]"
                           : "border-border-strong/70 bg-surface-2/50 hover:bg-surface-2",
@@ -129,7 +129,7 @@ export function SpacePrototype() {
                   key={u.id}
                   onClick={() => setUnitIdx(i)}
                   className={cn(
-                    "flex w-full items-center justify-between border px-4 py-3 text-left transition-all duration-300",
+                    "flex w-full items-center justify-between border px-4 py-3 text-left transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300",
                     unitIdx === i
                       ? "border-primary bg-primary/10"
                       : "border-border hover:border-border-strong",

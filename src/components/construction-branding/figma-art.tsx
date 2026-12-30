@@ -47,6 +47,8 @@ export function HeroArt() {
           decoding="async"
           src={`${CONSTRUCTION_ASSET_BASE}/hero.webp`}
           alt=""
+          width={440}
+          height={425}
           className="fill-image"
           loading="eager"
           fetchPriority="high"

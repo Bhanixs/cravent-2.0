@@ -242,6 +242,7 @@ body:has(.fb-page dialog[open]) { overflow: hidden; }
 .fb-page .site-dialog {
   color: var(--ink); background: var(--white); border: 1px solid var(--blue-border); border-radius: var(--radius);
   width: min(calc(38 * var(--fb-unit)), calc(100% - calc(2 * var(--fb-unit)))); max-height: calc(100dvh - calc(2 * var(--fb-unit))); margin: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 calc(1 * var(--fb-unit)) calc(5 * var(--fb-unit)) #060d1460;
 }
 .fb-page .site-dialog::backdrop { background: #060d14b8; }

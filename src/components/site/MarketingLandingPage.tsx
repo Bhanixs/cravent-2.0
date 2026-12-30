@@ -453,7 +453,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
         )}
       </div>
 
-      <main>
+      <div>
         {/* 1. HERO */}
         <section className="sb-hero" aria-labelledby="page-title">
           <div className="sb-wrap">
@@ -855,7 +855,7 @@ export function MarketingLandingPage(props: MarketingLandingPageProps) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

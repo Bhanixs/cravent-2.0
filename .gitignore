@@ -34,3 +34,4 @@ dist-ssr
 .lovable
 .env
 .env.local
+.vercel

@@ -696,6 +696,7 @@ body:has(.sb-page dialog[open]) {
   width: min(38rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
   margin: auto;
+  overscroll-behavior: contain;
   box-shadow: 0 1rem 5rem #060d1460;
 }
 

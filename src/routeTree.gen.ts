@@ -31,6 +31,10 @@ import { Route as WorkRouteImport } from './routes/work'
 import { Route as IndustriesConstructionBrandingAgencyRouteImport } from './routes/industries_.construction-branding-agency'
 import { Route as IndustriesFashionBrandingAgencyRouteImport } from './routes/industries_.fashion-branding-agency'
 import { Route as IndustriesHospitalityBrandingAgencyRouteImport } from './routes/industries_.hospitality-branding-agency'
+import { Route as ServicesBrandingDesignRouteImport } from './routes/services_.branding-design'
+import { Route as ServicesBusinessStrategyRouteImport } from './routes/services_.business-strategy'
+import { Route as ServicesMarketingGrowthRouteImport } from './routes/services_.marketing-growth'
+import { Route as ServicesTechnologySolutionsRouteImport } from './routes/services_.technology-solutions'
 import { Route as WorkSlugRouteImport } from './routes/work_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -153,6 +157,28 @@ const IndustriesHospitalityBrandingAgencyRoute =
     path: '/industries/hospitality-branding-agency',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesBrandingDesignRoute = ServicesBrandingDesignRouteImport.update({
+  id: '/services_/branding-design',
+  path: '/services/branding-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesBusinessStrategyRoute =
+  ServicesBusinessStrategyRouteImport.update({
+    id: '/services_/business-strategy',
+    path: '/services/business-strategy',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesMarketingGrowthRoute = ServicesMarketingGrowthRouteImport.update({
+  id: '/services_/marketing-growth',
+  path: '/services/marketing-growth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesTechnologySolutionsRoute =
+  ServicesTechnologySolutionsRouteImport.update({
+    id: '/services_/technology-solutions',
+    path: '/services/technology-solutions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const WorkSlugRoute = WorkSlugRouteImport.update({
   id: '/work_/$slug',
   path: '/work/$slug',
@@ -182,6 +208,10 @@ export interface FileRoutesByFullPath {
   '/industries/construction-branding-agency': typeof IndustriesConstructionBrandingAgencyRoute
   '/industries/fashion-branding-agency': typeof IndustriesFashionBrandingAgencyRoute
   '/industries/hospitality-branding-agency': typeof IndustriesHospitalityBrandingAgencyRoute
+  '/services/branding-design': typeof ServicesBrandingDesignRoute
+  '/services/business-strategy': typeof ServicesBusinessStrategyRoute
+  '/services/marketing-growth': typeof ServicesMarketingGrowthRoute
+  '/services/technology-solutions': typeof ServicesTechnologySolutionsRoute
   '/work/$slug': typeof WorkSlugRoute
 }
 export interface FileRoutesByTo {
@@ -207,6 +237,10 @@ export interface FileRoutesByTo {
   '/industries/construction-branding-agency': typeof IndustriesConstructionBrandingAgencyRoute
   '/industries/fashion-branding-agency': typeof IndustriesFashionBrandingAgencyRoute
   '/industries/hospitality-branding-agency': typeof IndustriesHospitalityBrandingAgencyRoute
+  '/services/branding-design': typeof ServicesBrandingDesignRoute
+  '/services/business-strategy': typeof ServicesBusinessStrategyRoute
+  '/services/marketing-growth': typeof ServicesMarketingGrowthRoute
+  '/services/technology-solutions': typeof ServicesTechnologySolutionsRoute
   '/work/$slug': typeof WorkSlugRoute
 }
 export interface FileRoutesById {
@@ -233,6 +267,10 @@ export interface FileRoutesById {
   '/industries_/construction-branding-agency': typeof IndustriesConstructionBrandingAgencyRoute
   '/industries_/fashion-branding-agency': typeof IndustriesFashionBrandingAgencyRoute
   '/industries_/hospitality-branding-agency': typeof IndustriesHospitalityBrandingAgencyRoute
+  '/services_/branding-design': typeof ServicesBrandingDesignRoute
+  '/services_/business-strategy': typeof ServicesBusinessStrategyRoute
+  '/services_/marketing-growth': typeof ServicesMarketingGrowthRoute
+  '/services_/technology-solutions': typeof ServicesTechnologySolutionsRoute
   '/work_/$slug': typeof WorkSlugRoute
 }
 export interface FileRouteTypes {
@@ -260,6 +298,10 @@ export interface FileRouteTypes {
     | '/industries/construction-branding-agency'
     | '/industries/fashion-branding-agency'
     | '/industries/hospitality-branding-agency'
+    | '/services/branding-design'
+    | '/services/business-strategy'
+    | '/services/marketing-growth'
+    | '/services/technology-solutions'
     | '/work/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -285,6 +327,10 @@ export interface FileRouteTypes {
     | '/industries/construction-branding-agency'
     | '/industries/fashion-branding-agency'
     | '/industries/hospitality-branding-agency'
+    | '/services/branding-design'
+    | '/services/business-strategy'
+    | '/services/marketing-growth'
+    | '/services/technology-solutions'
     | '/work/$slug'
   id:
     | '__root__'
@@ -310,6 +356,10 @@ export interface FileRouteTypes {
     | '/industries_/construction-branding-agency'
     | '/industries_/fashion-branding-agency'
     | '/industries_/hospitality-branding-agency'
+    | '/services_/branding-design'
+    | '/services_/business-strategy'
+    | '/services_/marketing-growth'
+    | '/services_/technology-solutions'
     | '/work_/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -336,6 +386,10 @@ export interface RootRouteChildren {
   IndustriesConstructionBrandingAgencyRoute: typeof IndustriesConstructionBrandingAgencyRoute
   IndustriesFashionBrandingAgencyRoute: typeof IndustriesFashionBrandingAgencyRoute
   IndustriesHospitalityBrandingAgencyRoute: typeof IndustriesHospitalityBrandingAgencyRoute
+  ServicesBrandingDesignRoute: typeof ServicesBrandingDesignRoute
+  ServicesBusinessStrategyRoute: typeof ServicesBusinessStrategyRoute
+  ServicesMarketingGrowthRoute: typeof ServicesMarketingGrowthRoute
+  ServicesTechnologySolutionsRoute: typeof ServicesTechnologySolutionsRoute
   WorkSlugRoute: typeof WorkSlugRoute
 }
 
@@ -495,6 +549,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesHospitalityBrandingAgencyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services_/branding-design': {
+      id: '/services_/branding-design'
+      path: '/services/branding-design'
+      fullPath: '/services/branding-design'
+      preLoaderRoute: typeof ServicesBrandingDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/business-strategy': {
+      id: '/services_/business-strategy'
+      path: '/services/business-strategy'
+      fullPath: '/services/business-strategy'
+      preLoaderRoute: typeof ServicesBusinessStrategyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/marketing-growth': {
+      id: '/services_/marketing-growth'
+      path: '/services/marketing-growth'
+      fullPath: '/services/marketing-growth'
+      preLoaderRoute: typeof ServicesMarketingGrowthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/technology-solutions': {
+      id: '/services_/technology-solutions'
+      path: '/services/technology-solutions'
+      fullPath: '/services/technology-solutions'
+      preLoaderRoute: typeof ServicesTechnologySolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work_/$slug': {
       id: '/work_/$slug'
       path: '/work/$slug'
@@ -532,6 +614,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndustriesFashionBrandingAgencyRoute: IndustriesFashionBrandingAgencyRoute,
   IndustriesHospitalityBrandingAgencyRoute:
     IndustriesHospitalityBrandingAgencyRoute,
+  ServicesBrandingDesignRoute: ServicesBrandingDesignRoute,
+  ServicesBusinessStrategyRoute: ServicesBusinessStrategyRoute,
+  ServicesMarketingGrowthRoute: ServicesMarketingGrowthRoute,
+  ServicesTechnologySolutionsRoute: ServicesTechnologySolutionsRoute,
   WorkSlugRoute: WorkSlugRoute,
 }
 export const routeTree = rootRouteImport

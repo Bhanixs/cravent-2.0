@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { motion, useInView } from "motion/react";
-import { Maximize2, Minimize2, Download, FileText } from "lucide-react";
+import { Maximize2, Minimize2, FileText } from "lucide-react";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 
@@ -101,15 +101,6 @@ export function PortfolioPdfViewer({ pdfUrl, projectName }: PortfolioPdfViewerPr
         <p className="font-mono text-sm text-muted-foreground">
           Portfolio PDF could not be loaded in-browser.
         </p>
-        <a
-          href={pdfUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-primary hover:text-primary-bright"
-        >
-          <Download className="h-3.5 w-3.5" />
-          Download PDF Document
-        </a>
       </div>
     );
   }
@@ -124,7 +115,7 @@ export function PortfolioPdfViewer({ pdfUrl, projectName }: PortfolioPdfViewerPr
       }`}
     >
       {/* Floating Control Toolbar */}
-      <div className="sticky top-16 sm:top-20 z-30 mb-6 sm:mb-12 flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-border/80 bg-background/80 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md shadow-lg transition-all">
+      <div className="sticky top-16 sm:top-20 z-30 mb-6 sm:mb-12 flex items-center justify-between gap-2 sm:gap-3 rounded-full border border-border/80 bg-background/80 px-3 sm:px-4 py-2 sm:py-2.5 backdrop-blur-md shadow-lg transition-[background-color,border-color,color,box-shadow,transform,opacity]">
         <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
           <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary shrink-0" />
           <span className="font-mono text-[9px] sm:text-xs uppercase tracking-[0.16em] text-foreground font-medium truncate max-w-[120px] sm:max-w-xs md:max-w-md">
@@ -156,24 +147,13 @@ export function PortfolioPdfViewer({ pdfUrl, projectName }: PortfolioPdfViewerPr
               </>
             )}
           </button>
-
-          <a
-            href={pdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-            className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-surface/60 px-2.5 sm:px-3 py-1 sm:py-1.5 font-mono text-[9px] sm:text-[11px] uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary-bright"
-            title="Download PDF"
-          >
-            <Download className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Download</span>
-          </a>
         </div>
       </div>
 
       {/* PDF Document Container */}
       <Document
         file={pdfUrl}
+        suspense={false}
         onLoadSuccess={onDocumentLoadSuccess}
         onLoadError={onDocumentLoadError}
         loading={
@@ -261,10 +241,10 @@ function PdfPageCard({
       className="group/page relative w-full flex justify-center py-2 lg:py-4"
     >
       {/* Subtle ambient lighting effect behind card */}
-      <div className="absolute inset-0 translate-y-3 rounded-2xl sm:rounded-3xl bg-primary/5 blur-2xl transition-all duration-500 group-hover/page:translate-y-5 group-hover/page:blur-3xl group-hover/page:bg-primary/10 pointer-events-none" />
+      <div className="absolute inset-0 translate-y-3 rounded-2xl sm:rounded-3xl bg-primary/5 blur-2xl transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-500 group-hover/page:translate-y-5 group-hover/page:blur-3xl group-hover/page:bg-primary/10 pointer-events-none" />
 
       {/* The full-width PDF page card */}
-      <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl border border-border bg-white shadow-xl transition-all duration-500 hover:border-primary/40 hover:shadow-[0_24px_60px_-12px_rgba(37,99,235,0.18)]">
+      <div className="relative w-full overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl border border-border bg-white shadow-xl transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-500 hover:border-primary/40 hover:shadow-[0_24px_60px_-12px_rgba(37,99,235,0.18)]">
         {/* Floating page number badge */}
         <div className="absolute right-3 top-3 sm:right-6 sm:top-6 z-10 rounded-full bg-background/90 px-3 py-1 sm:px-4 sm:py-1.5 font-mono text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-foreground backdrop-blur-md shadow-md border border-border/60">
           {String(pageNumber).padStart(2, "0")}{" "}

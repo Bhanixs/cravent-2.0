@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalLink } from "@/lib/seo";
-import { PageHero } from "@/components/site/PageHero";
-import { Industries as IndustriesSection } from "@/components/sections/Industries";
-import { Contact } from "@/components/sections/Contact";
+import { IndustriesHubPage } from "@/components/industries/IndustriesHubPage";
 
 const title = "Industries We Serve | Branding & Marketing Agency | Cravent";
 const description =
@@ -24,31 +22,6 @@ export const Route = createFileRoute("/industries")({
 });
 
 function IndustriesPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Industries"
-        tag="[ 05 sectors ]"
-        title="Sectors we build in."
-        lead="Deep market immersion across high-growth, capital-intensive, and purpose-driven industries. Different markets, one method: understand the business, define the opportunity, build the system."
-        primaryCta={{
-          label: "Explore Sectors ↓",
-          onClick: () => {
-            const el =
-              document.getElementById("industries-cards") ||
-              document.getElementById("sectors-navigator") ||
-              document.getElementById("industries");
-            el?.scrollIntoView({ behavior: "smooth" });
-          },
-        }}
-        secondaryCta={{
-          label: "Start a Conversation",
-          to: "/contact",
-        }}
-      />
-      <IndustriesSection compact isPage />
-      <Contact />
-    </>
-  );
+  return <IndustriesHubPage />;
 }
 

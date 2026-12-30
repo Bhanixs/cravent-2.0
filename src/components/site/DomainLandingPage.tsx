@@ -302,7 +302,7 @@ export function DomainLandingPage({
                     target="_blank"
                     rel="noreferrer"
                     onClick={trackWhatsAppClick}
-                    className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary-bright"
+                    className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-5 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary-bright"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>WhatsApp</span>
@@ -316,10 +316,12 @@ export function DomainLandingPage({
 
             <div className="relative">
               <Reveal delay={0.16}>
-                <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-2 shadow-2xl transition-all duration-300 hover:border-primary">
+                <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-2 shadow-2xl transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary">
                   <img
                     src={heroImage}
                     alt={heroImageAlt}
+                    width={1376}
+                    height={774}
                     className="h-[340px] w-full rounded-xl object-cover sm:h-[420px]"
                   />
                   <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-background/90 via-transparent to-transparent" />
@@ -376,7 +378,7 @@ export function DomainLandingPage({
             const Icon = item.icon;
             return (
               <Reveal key={item.num} delay={i * 0.04} className="h-full">
-                <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-surface/30 p-6 transition-all duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]">
+                <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-surface/30 p-6 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-surface/70 hover:shadow-[0_0_24px_-6px_var(--primary)]">
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-primary-bright">
@@ -385,7 +387,7 @@ export function DomainLandingPage({
                       <Icon className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary-bright" />
                     </div>
                     <div className="mt-4 h-px w-full bg-border">
-                      <div className="h-px w-1/4 bg-primary transition-all duration-300 group-hover:w-full" />
+                      <div className="h-px w-1/4 bg-primary transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 group-hover:w-full" />
                     </div>
                     <h3 className="mt-4 font-display text-base font-bold uppercase tracking-tight text-foreground transition-colors group-hover:text-primary-bright sm:text-lg">
                       {item.title}
@@ -418,7 +420,7 @@ export function DomainLandingPage({
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {howItWorksSteps.map((step, i) => (
             <Reveal key={step.step} delay={i * 0.05} className="h-full">
-              <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-5 transition-all duration-300 hover:border-primary hover:bg-background hover:shadow-sm">
+              <div className="group relative flex h-full flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-5 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-background hover:shadow-sm">
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold text-primary-bright">
@@ -461,7 +463,7 @@ export function DomainLandingPage({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {whyChooseItems.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.04}>
-                <div className="group relative flex h-full flex-col rounded-xl border border-border bg-surface/30 p-5 transition-all duration-300 hover:border-primary hover:bg-surface/60">
+                <div className="group relative flex h-full flex-col rounded-xl border border-border bg-surface/30 p-5 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-surface/60">
                   <div className="flex items-start gap-3">
                     <div className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary-bright group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                       <CheckCircle2 className="h-3.5 w-3.5" />
@@ -486,7 +488,7 @@ export function DomainLandingPage({
       <Section className="border-b border-border bg-surface/10" fullScreen={false}>
         <div className="mx-auto max-w-4xl py-6">
           <Reveal>
-            <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
+            <div className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 p-6 sm:p-8 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:shadow-[0_0_32px_-6px_var(--primary)]">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="h-px w-8 bg-primary" />
@@ -584,7 +586,7 @@ export function DomainLandingPage({
                 target="_blank"
                 rel="noreferrer"
                 onClick={trackWhatsAppClick}
-                className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-7 py-4 font-mono text-xs uppercase tracking-[0.18em] text-foreground transition-all duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary-bright"
+                className="group relative inline-flex items-center justify-center gap-2 rounded-full border border-border-strong px-7 py-4 font-mono text-xs uppercase tracking-[0.18em] text-foreground transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-primary/5 hover:text-primary-bright"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Us</span>
@@ -593,8 +595,24 @@ export function DomainLandingPage({
           </Reveal>
 
           <Reveal delay={0.18}>
-            <div className="mt-10 border-t border-border/80 pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              <p>Pondicherry, India · info@cravent.in · +91 87783 45901</p>
+            <div className="mt-10 border-t border-border/80 pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                <span>Pondicherry, India</span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="mailto:info@cravent.in"
+                  className="inline-flex min-h-[44px] items-center hover:text-primary transition-colors sm:min-h-0"
+                >
+                  info@cravent.in
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href="tel:+918778345901"
+                  className="inline-flex min-h-[44px] items-center hover:text-primary transition-colors sm:min-h-0"
+                >
+                  +91 87783 45901
+                </a>
+              </p>
             </div>
           </Reveal>
         </div>
@@ -615,7 +633,7 @@ export function DomainLandingPage({
               <Reveal key={ind.url} delay={i * 0.05} className="h-full">
                 <Link
                   to={ind.url}
-                  className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-background/80 p-5 transition-all duration-300 hover:border-primary hover:bg-surface/50"
+                  className="group relative flex h-full flex-col justify-between rounded-xl border border-border bg-background/80 p-5 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-surface/50"
                 >
                   <div>
                     <span className="font-mono text-[10px] uppercase tracking-wider text-primary-bright">

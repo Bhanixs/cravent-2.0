@@ -74,7 +74,7 @@ export function About() {
           ].map((pillar) => (
             <div
               key={pillar.num}
-              className="group flex flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-3.5 transition-all duration-300 hover:border-primary hover:bg-background hover:shadow-sm sm:p-4"
+              className="group flex flex-col justify-between rounded-xl border border-border/80 bg-background/80 p-3.5 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 hover:border-primary hover:bg-background hover:shadow-sm sm:p-4"
             >
               <div>
                 <span className="font-mono text-[10px] font-bold text-primary-bright">{pillar.num}</span>
