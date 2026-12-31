@@ -2,11 +2,18 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * CRAVENT design system — Futuristic Architectural Technology.
- * Electric blue on near-black. Geometric, angular, precise.
+ * CRAVENT design system — Bold, Dynamic, Strategic, Distinctive.
+ * Brand palette extracted from Website Visual Design Audit:
+ *   Blue Cravent:  #004CE0
+ *   Dark Blue:     #111B4B
+ *   Black Cravent: #05121F
+ *   Lilac Cravent: #A7B2F3
+ *   Light Lilac:   #E8EDFF
+ *   White Cravent: #F0F0F0
+ * Typography:
+ *   Display & Headings: Plus Jakarta Sans
+ *   Body, UI & Labels:  DM Sans
  */
 
 @theme inline {
@@ -41,91 +48,68 @@
   --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-display: "Libre Bodoni", "Bodoni MT", "Georgia", ui-serif, serif;
+
+  /* Cravent 6-swatch brand tokens */
+  --color-cravent-blue: var(--cravent-blue);
+  --color-cravent-dark-blue: var(--cravent-dark-blue);
+  --color-cravent-black: var(--cravent-black);
+  --color-cravent-lilac: var(--cravent-lilac);
+  --color-cravent-light-lilac: var(--cravent-light-lilac);
+  --color-cravent-white: var(--cravent-white);
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --radius: 0.875rem;
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.15 0.02 250);
-  --surface: oklch(0.955 0.006 250);
-  --surface-2: oklch(0.92 0.01 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 250);
-  --primary: oklch(0.48 0.24 258);
-  --primary-bright: oklch(0.44 0.24 258);
-  --primary-foreground: oklch(0.99 0.002 250);
-  --secondary: oklch(0.93 0.008 250);
-  --secondary-foreground: oklch(0.15 0.02 250);
-  --muted: oklch(0.94 0.008 250);
-  --muted-foreground: oklch(40.516% 0.03474 228.18);
-  --muted-links: oklch(81.093% 0.00009 271.152);
-  --accent: oklch(0.93 0.02 255);
-  --accent-foreground: oklch(0.44 0.24 258);
-  --destructive: oklch(0.55 0.22 25);
-  --destructive-foreground: oklch(0.99 0.002 250);
-  --border: oklch(0.88 0.012 250);
-  --border-strong: oklch(0.72 0.03 255);
-  --input: oklch(0.88 0.012 250);
-  --ring: oklch(0.48 0.24 258);
+  --radius: 0.75rem;
 
-  --font-display: "Libre Bodoni", "Bodoni MT", "Georgia", ui-serif, serif;
+  /* Cravent Official 6-Swatch Palette */
+  --cravent-blue: #004ce0;
+  --cravent-dark-blue: #111b4b;
+  --cravent-black: #05121f;
+  --cravent-lilac: #a7b2f3;
+  --cravent-light-lilac: #e8edff;
+  --cravent-white: #f0f0f0;
+
+  /* Semantic tokens mapped to Cravent palette */
+  --background: #f0f0f0;
+  --foreground: #05121f;
+  --surface: #ffffff;
+  --surface-2: #e8edff;
+  --card: #ffffff;
+  --card-foreground: #05121f;
+  --popover: #ffffff;
+  --popover-foreground: #05121f;
+  --primary: #004ce0;
+  --primary-bright: #004ce0;
+  --primary-foreground: #ffffff;
+  --secondary: #e8edff;
+  --secondary-foreground: #111b4b;
+  --muted: #e6e9f2;
+  --muted-foreground: #46506b;
+  --muted-links: #a7b2f3;
+  --accent: #e8edff;
+  --accent-foreground: #004ce0;
+  --destructive: #d93829;
+  --destructive-foreground: #ffffff;
+  --border: rgba(5, 18, 31, 0.12);
+  --border-strong: rgba(5, 18, 31, 0.24);
+  --input: rgba(5, 18, 31, 0.16);
+  --ring: #004ce0;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --grid-line: color-mix(in oklab, var(--primary) 10%, transparent);
+  --grid-line: rgba(0, 76, 224, 0.08);
   --glow-blue:
-    0 0 0 1px color-mix(in oklab, var(--primary) 30%, transparent),
-    0 0 32px -6px color-mix(in oklab, var(--primary) 25%, transparent);
-  --gradient-blue: linear-gradient(135deg, var(--primary), var(--primary-bright));
-  --gradient-fade: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in oklab, var(--primary) 6%, transparent)
-  );
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.13 0.014 250);
-  --foreground: oklch(0.98 0.002 250);
-  --surface: oklch(0.17 0.017 250);
-  --surface-2: oklch(0.21 0.021 250);
-  --card: oklch(0.165 0.016 250);
-  --card-foreground: oklch(0.98 0.002 250);
-  --popover: oklch(0.165 0.016 250);
-  --popover-foreground: oklch(0.98 0.002 250);
-  --primary: oklch(0.63 0.23 258);
-  --primary-bright: oklch(0.74 0.19 250);
-  --primary-foreground: oklch(0.13 0.014 250);
-  --secondary: oklch(0.24 0.02 250);
-  --secondary-foreground: oklch(0.98 0.002 250);
-  --muted: oklch(0.22 0.018 250);
-  --muted-foreground: oklch(0.72 0.017 250);
-  --accent: oklch(0.63 0.23 258);
-  --accent-foreground: oklch(0.13 0.014 250);
-  --destructive: oklch(0.6 0.22 25);
-  --destructive-foreground: oklch(0.98 0.002 250);
-  --border: oklch(0.28 0.02 252);
-  --border-strong: oklch(0.42 0.06 255);
-  --input: oklch(0.28 0.02 252);
-  --ring: oklch(0.63 0.23 258);
-
-  --grid-line: color-mix(in oklab, var(--primary) 12%, transparent);
-  --glow-blue:
-    0 0 0 1px color-mix(in oklab, var(--primary) 45%, transparent),
-    0 0 40px -8px color-mix(in oklab, var(--primary) 60%, transparent);
-  --gradient-blue: linear-gradient(135deg, var(--primary), var(--primary-bright));
-  --gradient-fade: linear-gradient(
-    180deg,
-    transparent,
-    color-mix(in oklab, var(--primary) 8%, transparent)
-  );
+    0 0 0 1px rgba(0, 76, 224, 0.28),
+    0 0 32px -6px rgba(0, 76, 224, 0.25);
+  --gradient-blue: linear-gradient(135deg, #004ce0, #111b4b);
+  --gradient-fade: linear-gradient(180deg, transparent, rgba(0, 76, 224, 0.06));
 }
 
 @layer base {
@@ -137,17 +121,19 @@
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     scrollbar-width: thin;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    letter-spacing: 0.015em;
+    letter-spacing: -0.005em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scrollbar-width: thin;
+    overflow-x: clip;
   }
 
   h1,
@@ -155,18 +141,53 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: 0.05em;
-    line-height: 1.04;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
     font-optical-sizing: auto;
     font-feature-settings:
       "kern" 1,
       "liga" 1,
-      "calt" 1,
-      "dlig" 1;
+      "calt" 1;
     text-rendering: optimizeLegibility;
+    text-wrap: balance;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
   }
 }
 
+/* Sharp Relay-inspired glass-pane button sweep */
+.btn-glass-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-glass-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(232, 237, 255, 0.28) 48%,
+    rgba(167, 178, 243, 0.18) 54%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-glass-sweep:hover::before {
+    transform: translateX(115%);
+  }
+}
+
+/* Architectural hairline grid overlay */
 @utility grid-bg {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -175,11 +196,12 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.28em;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--primary-bright);
+  color: var(--cravent-blue);
 }
 
 @utility clip-angle {
@@ -223,14 +245,25 @@
   }
 }
 
+@keyframes cravent-revolve-3d {
+  from {
+    transform: rotateX(10deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(10deg) rotateY(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html {
     scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  }
+
+  .animate-marquee,
+  .animate-pulse-line,
+  .animate-float-slow,
+  [style*="cravent-revolve-3d"] {
+    animation: none !important;
   }
 }
 

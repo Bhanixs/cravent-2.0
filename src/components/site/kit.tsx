@@ -13,11 +13,12 @@ type BtnProps = {
   href?: string;
   className?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
   onClick?: (() => void) | undefined;
 };
 
 const btnBase =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full font-mono text-[11px] uppercase tracking-[0.18em] transition-all duration-300";
+  "group relative inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-full font-mono text-[11px] uppercase tracking-[0.18em] transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60";
 
 const btnVariants = {
   primary:
@@ -37,29 +38,30 @@ export function Btn({
   href,
   className,
   type = "button",
+  disabled = false,
   onClick,
 }: BtnProps) {
   const cls = cn(btnBase, btnVariants[variant], btnSizes[size], className);
   const inner = (
     <>
       <span>{children}</span>
-      <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">→</span>
     </>
   );
   if (to)
     return (
-      <Link to={to} className={cls}>
+      <Link to={to} className={cls} onClick={onClick}>
         {inner}
       </Link>
     );
   if (href)
     return (
-      <a href={href} className={cls}>
+      <a href={href} className={cls} onClick={onClick}>
         {inner}
       </a>
     );
   return (
-    <button type={type} onClick={onClick} className={cls}>
+    <button type={type} disabled={disabled} onClick={onClick} className={cls}>
       {inner}
     </button>
   );
@@ -209,6 +211,10 @@ export function Counter({ to, suffix = "" }: { to: number; suffix?: string }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(to);
+      return;
+    }
     let raf = 0;
     const start = performance.now();
     const tick = (t: number) => {
@@ -241,7 +247,7 @@ export function Panel({
   return (
     <div
       className={cn(
-        "relative rounded-xl border border-border bg-surface/50 backdrop-blur-sm transition-all duration-500",
+        "relative rounded-xl border border-border bg-surface/50 backdrop-blur-sm transition-[background-color,border-color] duration-200",
         hover && "hover:border-border-strong hover:bg-surface",
         className,
       )}

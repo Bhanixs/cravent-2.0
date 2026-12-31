@@ -1,9 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { canonicalLink } from "@/lib/seo";
-import { PageHero } from "@/components/site/PageHero";
-import { Services as ServicesSection } from "@/components/sections/Services";
-import { Contact } from "@/components/sections/Contact";
-import { servicesHeading, services } from "@/content/cravent";
+import { ServicesHubPage } from "@/components/services/ServicesHubPage";
 
 const title = "Branding, Digital Marketing & Web Development Services | Cravent";
 const description =
@@ -25,30 +23,26 @@ export const Route = createFileRoute("/services")({
 });
 
 function ServicesPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Branding, Digital Marketing & Web Development Services"
-        tag={`[ 0${services.length} disciplines ]`}
-        title={servicesHeading.title}
-        lead={`${servicesHeading.lead} Based in Puducherry, we deliver branding, digital marketing, website development and business strategy for clients across India.`}
-        primaryCta={{
-          label: "Explore Disciplines ↓",
-          onClick: () => {
-            const el =
-              document.getElementById("services-cards") ||
-              document.getElementById("disciplines-navigator") ||
-              document.getElementById("services");
-            el?.scrollIntoView({ behavior: "smooth" });
-          },
-        }}
-        secondaryCta={{
-          label: "Book a Growth Audit",
-          to: "/contact",
-        }}
-      />
-      <ServicesSection compact isPage />
-      <Contact />
-    </>
-  );
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const hashRouteMap: Record<
+      string,
+      | "/services/branding-design"
+      | "/services/marketing-growth"
+      | "/services/business-strategy"
+      | "/services/technology-solutions"
+    > = {
+      "#branding-design": "/services/branding-design",
+      "#marketing-growth": "/services/marketing-growth",
+      "#business-strategy": "/services/business-strategy",
+      "#technology-solutions": "/services/technology-solutions",
+    };
+    const target = hashRouteMap[window.location.hash];
+    if (target) {
+      void navigate({ to: target, replace: true });
+    }
+  }, [navigate]);
+
+  return <ServicesHubPage />;
 }

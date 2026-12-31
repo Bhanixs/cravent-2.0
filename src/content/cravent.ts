@@ -164,7 +164,7 @@ export const serviceSections: ServiceSection[] = [
     discipline: "Technology Solutions",
     heading: "Build the systems behind growth.",
     description:
-      "Technology should make your business easier to operate, easier to access, and easier to scale. Cravent works with businesses to plan and build practical digital solutions — from a highconverting landing page to a complete web, CRM, or app ecosystem.",
+      "Technology should make your business easier to operate, easier to access, and easier to scale. Cravent works with businesses to plan and build practical digital solutions — from a high-converting landing page to a complete web, CRM, or app ecosystem.",
     items: [
       "Website design and development",
       "Landing pages",
@@ -224,7 +224,7 @@ export const industries = [
   },
   {
     name: "Hospitality, Travel & Tourism",
-    body: "We support resorts, hotels, travel companies, experience providers, and tourism businesses with positioning, content, digital marketing, booking journeys, partnerships, and guestexperience communication.",
+    body: "We support resorts, hotels, travel companies, experience providers, and tourism businesses with positioning, content, digital marketing, booking journeys, partnerships, and guest-experience communication.",
   },
   {
     name: "Education",

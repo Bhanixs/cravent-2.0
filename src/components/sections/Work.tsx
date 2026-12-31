@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Reveal, Section, SectionHeading, XMark } from "@/components/site/kit";
 import { work } from "@/content/cravent";
@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 
 const categories = ["Branding", "Marketing", "Business Development", "Technology"] as const;
-type Category = (typeof categories)[number];
+export type WorkCategory = (typeof categories)[number];
+type Category = WorkCategory;
 
 const projectLogoMap: Record<string, string> = {
   arkisan: "/assets/logos/arkisan.png",
@@ -49,8 +50,20 @@ const categoryDescriptions: Record<Category, string> = {
   Technology: "Explore modern digital platforms, interactive web experiences, and scalable cloud architectures.",
 };
 
-export function Work({ limit }: { limit?: number }) {
-  const [filter, setFilter] = useState<Category>("Branding");
+export function Work({
+  limit,
+  initialCategory,
+}: {
+  limit?: number;
+  initialCategory?: Category | undefined;
+}) {
+  const [filter, setFilter] = useState<Category>(initialCategory ?? "Branding");
+
+  useEffect(() => {
+    if (initialCategory) {
+      setFilter(initialCategory);
+    }
+  }, [initialCategory]);
 
   const filteredItems = work.filter((p) => p.domain === filter);
   const displayedItems = limit ? filteredItems.slice(0, limit) : filteredItems;
@@ -77,7 +90,7 @@ export function Work({ limit }: { limit?: number }) {
                 type="button"
                 onClick={() => setFilter(cat)}
                 className={cn(
-                  "relative flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-4 py-1 sm:py-1.5 font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.16em] transition-all duration-300",
+                  "relative flex items-center gap-1.5 sm:gap-2 rounded-full border px-2.5 sm:px-4 py-1 sm:py-1.5 font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.16em] transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300",
                   isActive
                     ? "border-primary bg-primary text-primary-foreground shadow-[0_0_18px_var(--primary)] font-bold"
                     : "border-border bg-background/80 text-muted-foreground hover:border-border-strong hover:text-foreground",
@@ -124,7 +137,7 @@ export function Work({ limit }: { limit?: number }) {
               <article
                 key={p.slug}
                 className={cn(
-                  "group relative flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-white shadow-xs transition-all duration-500",
+                  "group relative flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-white shadow-xs transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-500",
                   "hover:-translate-y-1.5 hover:border-primary/50 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.18)]",
                 )}
               >
@@ -158,7 +171,7 @@ export function Work({ limit }: { limit?: number }) {
                 </div>
 
                 {/* --- BOTTOM SECTION: Light-Themed Name Section with Electric Blue Hover Effect --- */}
-                <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-4.5 bg-white transition-all duration-500 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-primary">
+                <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-4.5 bg-white transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-500 group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-primary">
                   {/* Subtle top indicator line on hover */}
                   <span className="absolute left-0 top-0 h-0.5 w-full bg-blue-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
@@ -177,7 +190,7 @@ export function Work({ limit }: { limit?: number }) {
                     <span className="font-mono text-[7.5px] sm:text-[8.5px] uppercase tracking-wider text-slate-400 transition-colors duration-300 group-hover:text-blue-100 truncate max-w-[90px] sm:max-w-[120px]">
                       {p.scope.split("·")[0]?.trim() || p.scope}
                     </span>
-                    <div className="inline-flex items-center gap-1 font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider font-semibold text-primary transition-all duration-300 group-hover:text-white group-hover:translate-x-1 shrink-0">
+                    <div className="inline-flex items-center gap-1 font-mono text-[8px] sm:text-[8.5px] uppercase tracking-wider font-semibold text-primary transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 group-hover:text-white group-hover:translate-x-1 shrink-0">
                       <span>{p.domain === "Business Development" ? "Open Business Dev" : `Open ${p.domain}`}</span>
                       <span>→</span>
                     </div>

@@ -178,9 +178,11 @@ export function WorkButton({ project }: { project: Work }) {
     >
       {project.services && <p className="work-tags">{project.services}</p>}
       <p>{project.description}</p>
-      <Link to="/work/$slug" params={{ slug: "valonk-branding" }}>
-        View case study
-      </Link>
+      {project.caseStudySlug && (
+        <Link to="/work/$slug" params={{ slug: project.caseStudySlug }}>
+          View case study
+        </Link>
+      )}
     </DialogButton>
   );
 }

@@ -1,10 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalLink } from "@/lib/seo";
-import { Hero } from "@/components/sections/Hero";
-import { Services } from "@/components/sections/Services";
-import { Industries } from "@/components/sections/Industries";
-import { Contact } from "@/components/sections/Contact";
-import { Marquee } from "@/components/site/kit";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeScrollStory } from "@/components/home/HomeScrollStory";
+import { HomeApproachShowcase } from "@/components/home/HomeApproachShowcase";
+import { HomeWork } from "@/components/home/HomeWork";
+import { HomeDisciplines } from "@/components/home/HomeDisciplines";
+import { HomeIndustries } from "@/components/home/HomeIndustries";
+import { HomeAboutInsights } from "@/components/home/HomeAboutInsights";
+import { HomeCta } from "@/components/home/HomeCta";
 
 const title = "Branding & Digital Marketing Agency in Puducherry | Cravent";
 const description =
@@ -28,19 +31,14 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <Hero />
-      <Marquee
-        items={["Branding", "Marketing", "Strategy", "Business Development", "Technology"]}
-      />
-
-      {/* Disciplines Showcase with Full-Page Intro + Full-Screen Cards */}
-      <Services compact />
-
-      {/* Sectors Showcase with Full-Page Intro + Full-Screen Cards */}
-      <Industries compact />
-
-      {/* Growth Audit & Conversation */}
-      <Contact />
+      <HomeHero />
+      <HomeScrollStory />
+      <HomeApproachShowcase />
+      <HomeWork />
+      <HomeDisciplines />
+      <HomeIndustries />
+      <HomeAboutInsights />
+      <HomeCta />
     </>
   );
 }

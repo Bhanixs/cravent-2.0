@@ -212,9 +212,6 @@ function Work() {
 export default function BrandingPage() {
   return (
     <div className="fb-page service-page" id="top">
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
       <SectionNav />
       <div id="main" tabIndex={-1}>
         <Hero />

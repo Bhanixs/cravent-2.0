@@ -45,10 +45,11 @@ export type Work = {
   description: string;
   services?: string;
   image?: string;
+  caseStudySlug?: string;
 };
 
 export const projects: readonly Work[] = [
-  { name: "Valonk", slug: "valonk", services: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling", description: "Valonk, a fashion brand Cravent built.", image: "/assets/fashion-branding/fashion-valonk.png" },
+  { name: "Valonk", slug: "valonk", services: "Strategy, logo, identity, digital assets, UI/UX, motion storytelling", description: "Valonk, a fashion brand Cravent built.", image: "/assets/fashion-branding/fashion-valonk.png", caseStudySlug: "valonk-branding" },
 ];
 
 export const process = [

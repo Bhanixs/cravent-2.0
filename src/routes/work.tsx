@@ -1,15 +1,32 @@
+import { useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { canonicalLink } from "@/lib/seo";
-import { PageHero } from "@/components/site/PageHero";
-import { Work as WorkSection } from "@/components/sections/Work";
-import { Contact } from "@/components/sections/Contact";
-import { work } from "@/content/cravent";
+import type { WorkCategory } from "@/components/sections/Work";
+import { WorkHubPage } from "@/components/work/WorkHubPage";
 
 const title = "Branding & Website Portfolio | Cravent, Puducherry";
 const description =
   "Branding, digital marketing and website projects by Cravent, a Puducherry agency: brand identities, growth campaigns and web platforms for businesses across India.";
 
+const validDomains: readonly WorkCategory[] = [
+  "Branding",
+  "Marketing",
+  "Business Development",
+  "Technology",
+];
+
+type WorkSearch = {
+  domain?: WorkCategory;
+};
+
 export const Route = createFileRoute("/work")({
+  validateSearch: (search: Record<string, unknown>): WorkSearch => {
+    const raw = search["domain"];
+    if (typeof raw === "string" && validDomains.includes(raw as WorkCategory)) {
+      return { domain: raw as WorkCategory };
+    }
+    return {};
+  },
   head: () => ({
     links: [canonicalLink("/work")],
     meta: [
@@ -25,28 +42,16 @@ export const Route = createFileRoute("/work")({
 });
 
 function WorkPage() {
-  return (
-    <>
-      <PageHero
-        eyebrow="Branding & Website Portfolio"
-        tag={`[ ${work.length} project showcases ]`}
-        title="Work that connects ideas to outcomes."
-        lead="Brand systems, performance marketing engines, business development strategies, and robust digital platforms built for organisations leading their markets."
-        primaryCta={{
-          label: "Explore Showcases",
-          onClick: () => {
-            const el = document.getElementById("work-portfolio");
-            el?.scrollIntoView({ behavior: "smooth" });
-          },
-        }}
-        secondaryCta={{
-          label: "Ready to Build? Let's Talk",
-          to: "/contact",
-        }}
-      />
-      <WorkSection />
-      <Contact />
-    </>
-  );
-}
+  const { domain } = Route.useSearch();
 
+  useEffect(() => {
+    if (!domain) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById("work-portfolio");
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [domain]);
+
+  return <WorkHubPage initialCategory={domain} />;
+}

@@ -5,8 +5,8 @@ import { industries } from "@/content/cravent";
 import { LEAD_SENT_KEY, captureAttribution, submitLead } from "@/lib/leads";
 
 const field =
-  "w-full rounded-xl border border-border bg-surface/40 px-3.5 py-2.5 text-sm sm:text-xs text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:bg-surface";
-const label = "font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground";
+  "w-full min-h-[44px] rounded-xl border border-border bg-surface/40 px-3.5 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1";
+const label = "font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground";
 
 /**
  * CTA Section displayed across all pages (Home, About, Services, Industries, Work, Insights, etc.)
@@ -49,8 +49,24 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.18}>
-          <div className="mt-10 border-t border-border/80 pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-            <p>Puducherry, India · info@cravent.in · +91 87783 45901</p>
+          <div className="mt-10 border-t border-border/80 pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+              <span>Puducherry, India</span>
+              <span aria-hidden="true">·</span>
+              <a
+                href="mailto:info@cravent.in"
+                className="inline-flex min-h-[44px] items-center hover:text-primary transition-colors sm:min-h-0"
+              >
+                info@cravent.in
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="tel:+918778345901"
+                className="inline-flex min-h-[44px] items-center hover:text-primary transition-colors sm:min-h-0"
+              >
+                +91 87783 45901
+              </a>
+            </p>
           </div>
         </Reveal>
       </div>
@@ -140,24 +156,27 @@ export function ContactForm() {
           <Reveal delay={0.14}>
             <div className="mt-8 space-y-4 border-t border-border/80 pt-6">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-bright">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-primary-bright">
                   Direct Inquiries
                 </span>
                 <p className="mt-1 font-mono text-sm text-foreground">
-                  <a href="mailto:info@cravent.in" className="hover:text-primary transition-colors">
+                  <a
+                    href="mailto:info@cravent.in"
+                    className="inline-flex min-h-[44px] items-center hover:text-primary transition-colors"
+                  >
                     info@cravent.in
                   </a>
                 </p>
               </div>
 
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary-bright">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-primary-bright">
                   Direct Phone / WhatsApp
                 </span>
-                <div className="mt-1 flex flex-col gap-1">
+                <div className="mt-1 flex flex-col gap-0.5">
                   <a
-                    href="tel:8778345901"
-                    className="font-mono text-sm text-foreground hover:text-primary transition-colors"
+                    href="tel:+918778345901"
+                    className="inline-flex min-h-[44px] items-center font-mono text-sm text-foreground hover:text-primary transition-colors"
                   >
                     +91 87783 45901
                   </a>
@@ -165,7 +184,7 @@ export function ContactForm() {
                     href="https://wa.me/918778345901?text=Hello%20Cravent"
                     target="_blank"
                     rel="noreferrer"
-                    className="font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
+                    className="inline-flex min-h-[44px] items-center font-mono text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
                   >
                     Connect on WhatsApp →
                   </a>
@@ -191,10 +210,10 @@ export function ContactForm() {
             className="rounded-2xl border border-border bg-background/90 p-5 sm:p-7 md:p-8 backdrop-blur-md shadow-xl"
           >
             <div className="border-b border-border/80 pb-4 mb-5">
-              <h3 className="font-display text-lg font-bold uppercase tracking-tight text-foreground sm:text-xl">
-                Project & Growth Inquiry
-              </h3>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              <h2 className="font-display text-lg font-bold uppercase tracking-tight text-foreground sm:text-xl">
+                Project &amp; Growth Inquiry
+              </h2>
+              <p className="mt-1 font-mono text-xs uppercase tracking-wider text-muted-foreground">
                 All fields help us prepare tailored insights
               </p>
             </div>
@@ -214,9 +233,11 @@ export function ContactForm() {
                 </label>
                 <input
                   id="name"
+                  name="name"
+                  autoComplete="name"
                   required
                   className={`${field} mt-1`}
-                  placeholder="Your full name"
+                  placeholder="Your full name…"
                 />
               </div>
               <div>
@@ -225,9 +246,11 @@ export function ContactForm() {
                 </label>
                 <input
                   id="company"
+                  name="company"
+                  autoComplete="organization"
                   required
                   className={`${field} mt-1`}
-                  placeholder="Organisation name"
+                  placeholder="Organisation name…"
                 />
               </div>
               <div>
@@ -236,10 +259,13 @@ export function ContactForm() {
                 </label>
                 <input
                   id="email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   required
                   className={`${field} mt-1`}
-                  placeholder="you@company.com"
+                  placeholder="you@company.com…"
                 />
               </div>
               <div>
@@ -248,18 +274,20 @@ export function ContactForm() {
                 </label>
                 <input
                   id="phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   className={`${field} mt-1`}
-                  placeholder="e.g. +91 87783 45901"
+                  placeholder="e.g. +91 87783 45901…"
                 />
               </div>
               <div>
                 <label className={label} htmlFor="industry">
                   Industry / Sector
                 </label>
-                <select id="industry" className={`${field} mt-1`} defaultValue="">
+                <select id="industry" name="industry" autoComplete="off" className={`${field} mt-1`} defaultValue="">
                   <option value="" disabled>
-                    Select industry
+                    Select industry…
                   </option>
                   {industries.map((i) => (
                     <option key={i.name} value={i.name}>
@@ -273,9 +301,9 @@ export function ContactForm() {
                 <label className={label} htmlFor="need">
                   Primary Focus
                 </label>
-                <select id="need" className={`${field} mt-1`} defaultValue="">
+                <select id="need" name="need" autoComplete="off" className={`${field} mt-1`} defaultValue="">
                   <option value="" disabled>
-                    Select capability focus
+                    Select capability focus…
                   </option>
                   <option>Branding & Design</option>
                   <option>Marketing & Growth</option>
@@ -288,9 +316,9 @@ export function ContactForm() {
                 <label className={label} htmlFor="timeline">
                   Target Timeline
                 </label>
-                <select id="timeline" className={`${field} mt-1`} defaultValue="">
+                <select id="timeline" name="timeline" autoComplete="off" className={`${field} mt-1`} defaultValue="">
                   <option value="" disabled>
-                    Select timeline
+                    Select timeline…
                   </option>
                   <option>Immediate (Under 30 days)</option>
                   <option>1–3 months</option>
@@ -302,9 +330,9 @@ export function ContactForm() {
                 <label className={label} htmlFor="budget">
                   Budget Allocation
                 </label>
-                <select id="budget" className={`${field} mt-1`} defaultValue="">
+                <select id="budget" name="budget" autoComplete="off" className={`${field} mt-1`} defaultValue="">
                   <option value="" disabled>
-                    Select range
+                    Select range…
                   </option>
                   <option>Under ₹1L</option>
                   <option>₹1L – ₹5L</option>
@@ -314,24 +342,26 @@ export function ContactForm() {
               </div>
               <div className="sm:col-span-2">
                 <label className={label} htmlFor="message">
-                  What are you building & where are you stuck? *
+                  What are you building &amp; where are you stuck? *
                 </label>
                 <textarea
                   id="message"
+                  name="message"
+                  autoComplete="off"
                   required
                   rows={4}
                   className={`${field} mt-1 resize-none`}
-                  placeholder="Tell us what you are building, where you are stuck, and what growth would look like for your business."
+                  placeholder="Tell us what you are building, where you are stuck, and what growth would look like…"
                 />
               </div>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border/80 pt-4">
-              <Btn type="submit" size="lg">
-                {submitting ? "Sending…" : "Submit Inquiry →"}
+              <Btn type="submit" size="lg" disabled={submitting}>
+                {submitting ? "Sending…" : "Submit Inquiry"}
               </Btn>
               {error && (
-                <p role="alert" className="w-full text-xs text-red-500">
+                <p role="alert" aria-live="polite" className="w-full text-xs text-red-600">
                   {error}
                 </p>
               )}
